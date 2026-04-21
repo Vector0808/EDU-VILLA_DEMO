@@ -18,7 +18,7 @@ const TSidemenu = () => {
 
   const HandleLogout = () => {
     localStorage.clear();
-    sessionStorage.clear();
+    sessionStorage.clear(); 
     navigate("/");
   };
 
@@ -34,6 +34,7 @@ const TSidemenu = () => {
         </div>
 
         <div className="flex-1 overflow-y-auto">
+          <NavItem img= "/teacher-16 1.svg" label="Dashboard" to="/teacher" />
           <NavItem img= "/teacher-16 1.svg" label="Teacher Details" to="/teacherdetails" />
           <NavItem img= "/calendar-29 1.svg" label="Mark Attendance" to="/teacherattendance" />
           <NavItem img= "/Bug 2 1.svg" label="Assign Work" to="/teacherassign" />
@@ -64,6 +65,7 @@ const TSidemenu = () => {
       <div className="sm:hidden  sticky top-0 left-0 w-[65px] bg-[#586734] h-screen flex flex-col items-center justify-between py-4">
         <div className="flex flex-col gap-3">
           <img src="/Group 27.png" alt=""  className="h-[35px] w-[35px] ml-2 " />
+          <MobileIcon to="/teacher" img="/teacher-16 1.svg"  />
           <MobileIcon to="/teacherdetails" img="/teacher-16 1.svg"  />
           <MobileIcon to="/teacherattendance" img="/calendar-29 1.svg" />
           <MobileIcon to="/teacherassign" img="/Bug 2 1.svg" />

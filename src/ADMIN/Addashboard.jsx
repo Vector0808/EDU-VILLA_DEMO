@@ -45,6 +45,16 @@ const Addashboard = () => {
   const [teacherData, setTeacherData] = useState(new Array(12).fill(0));
   const [studentData, setStudentData] = useState(new Array(12).fill(0));
 
+  // 🔥 Fee Analytics States
+  const [feeStatus, setFeeStatus] = useState("paid");
+  const [feeMonth, setFeeMonth] = useState("");
+  const [feeData, setFeeData] = useState([]);
+  const [feeTotalAmount, setFeeTotalAmount] = useState(0);
+
+  // 🔥 Approvals States
+  const [approvalsData, setApprovalsData] = useState([]);
+  const [selectedApproval, setSelectedApproval] = useState(null);
+
   const [allLabels, setAllLabels] = useState([
     "JAN",
     "FEB",
@@ -117,16 +127,16 @@ const Addashboard = () => {
     const fetchTabData = async () => {
       let endpoint = "";
       if (activeTab === "Live Classes") endpoint = "/api/admin/dashboard/live-classes";
-      else if (activeTab === "Notices") endpoint = "/api/admin/notices";
-      else if (activeTab === "Exam Links") endpoint = "/api/admin/exam-links";
+      else if (activeTab === "Notices") endpoint = "/api/admin/dashboard/notices";
+      else if (activeTab === "Exam Links") endpoint = "/api/admin/dashboard/exam-links";
       else if (activeTab === "Competition")
-        endpoint = "/api/admin/competitions";
+        endpoint = "/api/admin/dashboard/competitions";
 
       if (!endpoint) return;
 
       try {
         const res = await API.get(endpoint);
-        setTabData(res.data || []);
+        setTabData(res.data.data || []);
       } catch (err) {
         console.log(`${activeTab} API FAILED`, err);
         setTabData([]);
@@ -198,6 +208,66 @@ const Addashboard = () => {
 
     fetchData();
   }, []);
+
+  // 🔥 Fee Analytics API CALL
+  useEffect(() => {
+    const fetchFeeAnalytics = async () => {
+      try {
+        let url = `/api/admin/dashboard/analytics?status=${feeStatus}`;
+        if (feeMonth && feeMonth !== "Month") {
+          url += `&month=${feeMonth}`;
+        }
+        const res = await API.get(url);
+        if (res.data.success) {
+          setFeeData(res.data.table_data || []);
+          setFeeTotalAmount(res.data.total_amount || 0);
+        }
+      } catch (err) {
+        console.log("Fee Analytics API FAILED", err);
+      }
+    };
+    fetchFeeAnalytics();
+  }, [feeStatus, feeMonth]);
+
+  // 🔥 Approvals API CALL
+  useEffect(() => {
+    const fetchApprovals = async () => {
+      
+      const dummyData = [
+        { id: 1, student_name: "Alvina Firdos", file_url: "" },
+        { id: 2, student_name: "Shagufta Sakahawat", file_url: "" },
+        { id: 3, student_name: "Oniba Naaz", file_url: "" },
+        { id: 4, student_name: "Sayma Naaz", file_url: "" },
+        { id: 5, student_name: "Maryam G", file_url: "" },
+      ];
+
+      try {
+        const res = await API.get("/api/admin/dashboard/approvals");
+        if (res.data && res.data.success && res.data.data && res.data.data.length > 0) {
+          setApprovalsData(res.data.data);
+        } else {
+          // Setting dummy data if API succeeds but data is empty
+          setApprovalsData(dummyData);
+        }
+      } catch (err) {
+        console.log("Approvals API FAILED", err);
+        // Setting dummy data on API failure for testing
+        setApprovalsData(dummyData);
+      }
+    };
+    fetchApprovals();
+  }, []);
+
+  const handleApprovalAction = async (action) => {
+    if (!selectedApproval) return;
+    try {
+      await API.post(`/api/admin/dashboard/approvals/${selectedApproval.id}`, { action });
+      setApprovalsData((prev) => prev.filter((s) => s.id !== selectedApproval.id));
+      setSelectedApproval(null);
+    } catch (err) {
+      console.log("Approval Action FAILED", err);
+    }
+  };
 
   // 🔥 Dynamic dataset based on dropdown
   const allEnrolled = selectedType === "Students" ? studentData : teacherData;
@@ -564,9 +634,7 @@ const Addashboard = () => {
                         href={item.link || "#"}
                         className="flex-1 text-center text-blue-500 text-[11px] font-medium hover:underline px-4 truncate"
                       >
-                        {item.link
-                          ? `"${item.link}"`
-                          : item.description || "View Details"}
+                      {item.message || "View Details"}
                       </a>
                       <button className="bg-[#586734] text-white px-5 py-1.5 rounded-md text-xs font-bold shadow-sm hover:opacity-90 shrink-0 w-24">
                         {activeTab === "Live Classes" ? "Join Now" : "View"}
@@ -666,16 +734,30 @@ const Addashboard = () => {
                     Fee Analytics
                   </h2>
                   <div className="flex items-center gap-2">
-                    <select className="border border-gray-200 rounded bg-white text-gray-500 text-[10px] px-2 py-1 outline-none shadow-sm cursor-pointer">
-                      <option>Unpaid</option>
+                    <select
+                      value={feeStatus}
+                      onChange={(e) => setFeeStatus(e.target.value)}
+                      className="border border-gray-200 rounded bg-white text-gray-500 text-[10px] px-2 py-1 outline-none shadow-sm cursor-pointer"
+                    >
+                      <option value="paid">Paid</option>
+                      <option value="unpaid">Unpaid</option>
                     </select>
-                    <select className="border border-gray-200 rounded bg-white text-gray-500 text-[10px] px-2 py-1 outline-none shadow-sm cursor-pointer">
-                      <option>Month</option>
+                    <select
+                      value={feeMonth}
+                      onChange={(e) => setFeeMonth(e.target.value)}
+                      className="border border-gray-200 rounded bg-white text-gray-500 text-[10px] px-2 py-1 outline-none shadow-sm cursor-pointer"
+                    >
+                      <option value="">Month</option>
+                      {allLabels.map((m) => (
+                        <option key={"fee-" + m} value={m}>
+                          {m}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
-                <span className="text-[#22C55E] font-bold text-[15px] tracking-wide">
-                  ₹54,0000
+                <span className="text-[#586734] font-bold text-[15px] tracking-wide">
+                  ₹{feeTotalAmount.toLocaleString()}
                 </span>
               </div>
               <div className="flex flex-col flex-1 overflow-hidden">
@@ -687,55 +769,38 @@ const Addashboard = () => {
                   <div className="w-[15%] text-center">Status</div>
                 </div>
                 <div className="flex-1 overflow-y-auto no-scrollbar pb-2">
-                  {[
-                    {
-                      n: "Modi-ur-Rehman",
-                      c: "Bidaya",
-                      t: "10:00 AM",
-                      a: "15,000",
-                      s: "Paid",
-                    },
-                    {
-                      n: "Oggy Adityanath",
-                      c: "Uoola",
-                      t: "10:00 AM",
-                      a: "11,000",
-                      s: "Paid",
-                    },
-                    {
-                      n: "Sharjeel Imam",
-                      c: "Uliya",
-                      t: "10:00 AM",
-                      a: "13,000",
-                      s: "Paid",
-                    },
-                    {
-                      n: "Umar Khalid",
-                      c: "Bidaya",
-                      t: "10:00 AM",
-                      a: "15,000",
-                      s: "Paid",
-                    },
-                  ].map((r, i) => (
-                    <div
-                      key={i}
-                      className="flex items-center px-5 py-3.5 border-b border-gray-50 text-[11px] hover:bg-gray-50"
-                    >
-                      <div className="w-[28%] font-semibold text-black pl-2 truncate pr-2">
-                        {r.n}
+                  {feeData.length > 0 ? (
+                    feeData.map((r, i) => (
+                      <div
+                        key={`fee-${i}`}
+                        className="flex items-center px-5 py-3.5 border-b border-gray-50 text-[11px] hover:bg-gray-50"
+                      >
+                        <div className="w-[28%] font-semibold text-black pl-2 truncate pr-2">
+                          {r.student_name}
+                        </div>
+                        <div className="w-[20%] text-gray-600 truncate pr-2">{r.class}</div>
+                        <div className="w-[20%] text-gray-600">{r.time}</div>
+                        <div className="w-[17%] text-gray-800 font-medium">
+                          ₹{parseInt(r.amount).toLocaleString()}
+                        </div>
+                        <div className="w-[15%] flex justify-center">
+                          <span
+                            className={`px-3.5 py-1 rounded-full font-bold shadow-sm text-[9px] ${
+                              r.status.toLowerCase() === "paid"
+                                ? "bg-[#DCFCE7] text-[#22C55E]"
+                                : "bg-[#FEE2E2] text-[#EF4444]"
+                            }`}
+                          >
+                            {r.status}
+                          </span>
+                        </div>
                       </div>
-                      <div className="w-[20%] text-gray-600">{r.c}</div>
-                      <div className="w-[20%] text-gray-600">{r.t}</div>
-                      <div className="w-[17%] text-gray-800 font-medium">
-                        {r.a}
-                      </div>
-                      <div className="w-[15%] flex justify-center">
-                        <span className="bg-[#DCFCE7] text-[#22C55E] px-3.5 py-1 rounded-full font-bold shadow-sm text-[9px]">
-                          {r.s}
-                        </span>
-                      </div>
+                    ))
+                  ) : (
+                    <div className="text-center text-xs text-gray-400 mt-10">
+                      No fee records found.
                     </div>
-                  ))}
+                  )}
                 </div>
               </div>
             </div>
@@ -751,32 +816,84 @@ const Addashboard = () => {
                   <div className="w-20 text-center">Status</div>
                 </div>
                 <div className="flex-1 overflow-y-auto no-scrollbar pb-2">
-                  {[
-                    "Alvina Firdos",
-                    "Shagufta Sakahawat",
-                    "Sara Choudhry",
-                    "Sayma Naaz",
-                  ].map((r, i) => (
-                    <div
-                      key={i}
-                      className="flex items-center px-5 py-3.5 border-b border-gray-50 text-[11px] hover:bg-gray-50"
-                    >
-                      <div className="flex-1 font-semibold text-black pl-2 truncate pr-2">
-                        {r}
+                  {approvalsData.length > 0 ? (
+                    approvalsData.map((r, i) => (
+                      <div
+                        key={r.id || i}
+                        className="flex items-center px-5 py-3.5 border-b border-gray-50 text-[11px] hover:bg-gray-50"
+                      >
+                        <div className="flex-1 font-semibold text-black pl-2 truncate pr-2">
+                          {r.student_name}
+                        </div>
+                        <div className="w-20 flex justify-center">
+                          <button 
+                            onClick={() => setSelectedApproval(r)}
+                            className="border border-gray-200 bg-white text-gray-600 rounded px-2.5 py-1 flex items-center gap-1.5 text-[9px] shadow-sm hover:bg-gray-50 font-bold transition-colors"
+                          >
+                            <FaEye size={10} className="text-gray-400" /> View
+                          </button>
+                        </div>
                       </div>
-                      <div className="w-20 flex justify-center">
-                        <button className="border border-gray-200 bg-white text-gray-600 rounded px-2.5 py-1 flex items-center gap-1.5 text-[9px] shadow-sm hover:bg-gray-50 font-bold transition-colors">
-                          <FaEye size={10} className="text-gray-400" /> View
-                        </button>
-                      </div>
+                    ))
+                  ) : (
+                    <div className="text-center text-xs text-gray-400 mt-10">
+                      No approvals pending.
                     </div>
-                  ))}
+                  )}
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      {/* APPROVAL OVERLAY */}
+      {selectedApproval && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
+          <div className="bg-white rounded-xl shadow-xl w-[90%] max-w-[450px] overflow-hidden flex flex-col">
+            <div className="px-5 py-4 border-b border-gray-100 flex justify-between items-center bg-[#F8F6FC]">
+              <h3 className="font-bold text-gray-700">Approval Details</h3>
+              <button onClick={() => setSelectedApproval(null)} className="text-gray-400 hover:text-gray-600 font-bold text-xl leading-none">
+                &times;
+              </button>
+            </div>
+            
+            <div className="p-5 flex flex-col gap-4">
+              <div className="flex justify-between items-center text-sm">
+                <span className="text-gray-500">Student Name:</span>
+                <span className="font-bold text-black">{selectedApproval.student_name}</span>
+              </div>
+              
+              <div className="w-full h-[250px] bg-gray-100 rounded-lg flex flex-col items-center justify-center border border-dashed border-gray-300 relative overflow-hidden">
+                {/* Fallback layout if specific file URL isn't defined explicitly */}
+                {selectedApproval.file_url ? (
+                  <img src={selectedApproval.file_url} alt="Payment Proof" className="w-full h-full object-contain" />
+                ) : (
+                  <>
+                    <FaFileInvoice className="text-gray-300 text-5xl mb-2" />
+                    <span className="text-xs text-gray-400 font-medium">Payment Screenshot</span>
+                  </>
+                )}
+              </div>
+            </div>
+
+            <div className="px-5 py-4 bg-gray-50 border-t border-gray-100 flex gap-4">
+              <button 
+                onClick={() => handleApprovalAction('decline')}
+                className="flex-1 bg-white border border-red-500 text-red-500 font-bold py-2 rounded shadow-sm hover:bg-red-50 transition-colors"
+              >
+                DECLINE
+              </button>
+              <button 
+                onClick={() => handleApprovalAction('accept')}
+                className="flex-1 bg-[#22C55E] text-white font-bold py-2 rounded shadow-sm hover:bg-[#1DA851] transition-colors"
+              >
+                ACCEPT
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

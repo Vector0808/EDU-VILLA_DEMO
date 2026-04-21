@@ -13,7 +13,7 @@ const Sidemenu = () => {
   const [activeClass, setActiveClass] = useState(null);
 
   const classes = [
-    "Class 1",
+    "Class 1", 
     "Class 2",
     "Class 3",
     "Class 4",
@@ -51,6 +51,17 @@ const Sidemenu = () => {
 
         {/* Main Navigation (scrollable section) */}
         <div className="flex-1 overflow-y-auto overflow-x-hidden">
+          <NavItem
+            img={
+              <img
+                src="/profile-analysis-41 1.svg"
+                alt="Dashboard"
+                className="h-10 w-10"
+              />
+            }
+            label="Dashboard"
+            to="/student"
+          />
           <NavItem
             img={
               <img
@@ -129,6 +140,7 @@ const Sidemenu = () => {
             alt="logo"
             className="h-[35px] w-[35px] ml-2"
           />
+          <MobileIcon to="/student" img="/profile-analysis-41 1.svg" />
           <MobileIcon to="/dashboard" img="/profile-analysis-41 1.svg" />
           <MobileIcon to="/attendance" img="/calendar-55 1.svg" />
           <MobileIcon to="/assignment" img="/checklist-1-7 1.svg" />

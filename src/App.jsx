@@ -40,6 +40,7 @@ import Dashboard from "./Pages/DashBoard";
 import Payment1 from "./Pages/Payment1";
 import Payments2 from "./Pages/Payments2";
 import Sidemenu from "./Pages/Sidemenu";
+import Students from "./Pages/Students";
 
 //extra routes
  import ProtectedRoutes from "./ProtectedRoutes";
@@ -193,6 +194,7 @@ const { id } = useParams();
         <Route path="/payment1" element={<Payment1 />} />
         <Route path="/payments2" element={<Payments2 />} />
         <Route path="/sidemenu" element={<Sidemenu />} />
+        <Route path="/student" element={<Students/>} />
 
         <Route path="*" element={<Error />} />
         <Route path="/updatestudent/:Id" element ={<UpdateStudent />} />

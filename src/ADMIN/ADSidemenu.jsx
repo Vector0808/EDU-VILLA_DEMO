@@ -15,7 +15,7 @@ const ADSidemenu = () => {
   const navigate = useNavigate();
   const [sectionsByClass, setsectionsByClass] = useState({})
   const [openClass, setopenClass] = useState(null);
-  const [checkInOpen, setCheckInOpen] = useState(
+  const [checkInOpen, setCheckInOpen] = useState( 
     localStorage.getItem("checkInOpen") === "true"
   );
   const [classMenu, setClassMenu] = useState(
@@ -93,6 +93,11 @@ const ADSidemenu = () => {
 
       {/* Main Navigation (scrollable section) */}
       <div className="flex-1 overflow-y-auto overflow-x-hidden">
+        <NavItem
+          img={<img src={Ghulam} alt="Ghulam" className="h-10 w-10" />}
+          label="Dashboard"
+          to="/admin"
+        />
         <NavItem
           img={<img src={Ghulam} alt="Ghulam" className="h-10 w-10" />}
           label="Enroll Students"
