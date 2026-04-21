@@ -1,0 +1,147 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
+import React, { useEffect, useState } from "react";
+import API from "../API/axiosConfig";
+import { Link, useParams } from "react-router-dom";
+import ADSidemenu from "./ADSidemenu";
+
+const MainCheckIn = () => {
+  const [students, setStudents] = useState([]);
+  const { classname, Id, section } = useParams();
+  const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
+
+  // Sample fallback data
+  const fallbackStudents = Array.from({ length: 50 }, (_, i) => ({
+    id: i + 1,
+    name: `STUDENT ${i + 1}`,
+  }));
+
+  useEffect(() => {
+    const fetchStudents = async () => {
+      try {
+        const res = await API.get(
+          `/api/admin/class/${classname}/section/${section}/students`
+        );
+        setStudents(res.data.length > 0 ? res.data : fallbackStudents);
+      } catch (err) {
+        console.warn("API failed, using fallback");
+        setStudents(fallbackStudents);
+      }
+    };
+    fetchStudents();
+  }, [classname, section]);
+
+  const handleCheckIn = async (id) => {
+    try {
+      await API.post(`/api/students/${id}/checkin`);
+      alert(`Checked in student ${id}`);
+    } catch (err) {
+      alert("Failed to check in");
+    }
+  };
+
+  // Split into two columns
+  const half = Math.ceil(students.length / 2);
+  const column1 = students.slice(0, half);
+  const column2 = students.slice(half);
+
+  return (
+    <div className="flex h-screen  ">
+      <aside className="w-[270px] grid-cols-[270px_1fr]  h-screen bg-[#586734] sticky top-0 left-0">
+        <ADSidemenu />
+      </aside>
+
+      <main className="overflow-x-auto w-[100vw]  h-screen bg-white">
+        <div className="bg-[#F0EADC]   min-h-screen ">
+          {/* Header */}
+          <div className="flex justify-between items-center ]  mb-[10px]  ">
+            <h1 className="text-3xl font-bold ml-[48px] mt-[10px] text-[#576238]">
+              CHECK IN
+            </h1>
+            <div className="flex items-center mt-[10px] ">
+              <div className="bg-[#576238] text-white w-10 h-10 rounded-full flex items-center justify-center">
+                👤
+              </div>
+              <div className="text-sm ml-[15px] text-[#576238] mr-[15px]">
+                <div className="font-semibold">{admininfo?.name}</div>
+                <div className="text-xs">{admininfo?.email}</div>
+              </div>
+            </div>
+          </div>
+          <div className="border-b -mx-0.25 mb-[30px] border-[#A3A68A]"></div>
+          {/* Top Buttons */}
+          <div className="flex pl-[30px] gap-3 mb-6">
+            <button className=" text-black inline-flex justify-center items-center gap-2 h-[36px] w-[121px] px-3.5 py-2 bg-[#FFD95D] rounded-[5px] font-bold">
+              {" "}
+              {classname}
+              {section}
+            </button>
+            <Link
+              to={`/checkinfee/${classname.replace(
+                " ",
+                ""
+              )}/section/${section}`}
+              className="border border-black h-[36px] flex justify-center items-center w-[140px] px-3.5 py-2 hover:cursor-pointer rounded font-bold"
+            >
+              FEE LOOKUP
+            </Link>
+            <Link
+              to={`/studentattendance/${classname.replace(
+                " ",
+                ""
+              )}/section/${section}`}
+              className="border border-black h-[36px] flex justify-center items-center w-[246px] px-3.5 py-2 hover:cursor-pointer rounded font-bold"
+            >
+              Attendance LOOKUP
+            </Link>
+          </div>
+
+          {/* Student List in Two Columns */}
+          <div className=" pl-[30px] grid grid-cols-2  mt-[30px]">
+            {/* Column 1 */}
+            <div className="space-y">
+              {column1.map((student) => (
+                <div
+                  key={student.id}
+                  className="flex jjustify-center gap-[100px] border-b-2  border-[#C9C8B3] py-1 items-center"
+                >
+                  <span className="font-bold h-[42px] w-[142px] ">
+                    {student.name}
+                  </span>
+                  <Link
+                    to={`/checkinclass/${student.id}`}
+                    className="text-white  font-semibold font-['Poppins']  py-1  text-sm w-[100px] h-[32px] p-2 bg-[#005596] rounded-[5px] inline-flex justify-center items-center gap-2"
+                  >
+                    Check in
+                  </Link>
+                </div>
+              ))}
+            </div>
+
+            {/* Column 2 */}
+            <div className="space-y- gap-[100px]">
+              {column2.map((student) => (
+                <div
+                  key={student.id}
+                  className="flex justify-center gap-[100px] border-b-2 border-[#C9C8B3] py-1  items-center"
+                >
+                  <span className="font-bold h-[42px] w-[142px]">
+                    {student.name}
+                  </span>
+                  <Link
+                    to={`/checkinclass/${student.id}`}
+                    className="text-white  font-semibold font-['Poppins']  py-1  text-sm w-[100px] h-[32px] p-2 bg-[#005596] rounded-[5px] inline-flex justify-center items-center gap-2"
+                  >
+                    Check in
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default MainCheckIn;

@@ -1,0 +1,504 @@
+index.css
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+
+app.css
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+
+
+v0 dashboard 
+"use client"
+
+import { useState } from "react"
+import { User, Calendar, BookOpen, CreditCard, LogOut, Edit2, Save, X, Camera } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+
+export default function StudentDashboard() {
+  const [isEditing, setIsEditing] = useState(false)
+  const [activeTab, setActiveTab] = useState("Student Details")
+
+  const [studentData, setStudentData] = useState({
+    name: "Raihan Raza",
+    phone: "9556842525",
+    class: "IX",
+    email: "mdraihanraza88@gmail.com",
+    dateOfBirth: "",
+    admissionNo: "",
+    gender: "",
+    idMark: "",
+    bloodGroup: "",
+    village: "",
+    po: "",
+    ps: "",
+    pinCode: "",
+    district: "",
+    state: "",
+    profileImage: "",
+  })
+
+  const [editData, setEditData] = useState(studentData)
+
+  const menuItems = [
+    { name: "Dashboard", icon: User, active: false },
+    { name: "Student Details", icon: User, active: true },
+    { name: "Attendance", icon: Calendar, active: false },
+    { name: "Academic Update", icon: BookOpen, active: false },
+    { name: "Payments", icon: CreditCard, active: false },
+  ]
+
+  const handleEdit = () => {
+    setEditData(studentData)
+    setIsEditing(true)
+  }
+
+  const handleSave = () => {
+    setStudentData(editData)
+    setIsEditing(false)
+  }
+
+  const handleCancel = () => {
+    setEditData(studentData)
+    setIsEditing(false)
+  }
+
+  const handleInputChange = (field, value) => {
+    setEditData((prev) => ({
+      ...prev,
+      [field]: value,
+    }))
+  }
+
+  const handleImageUpload = (event) => {
+    const file = event.target.files?.[0]
+    if (file) {
+      const reader = new FileReader()
+      reader.onload = (e) => {
+        const imageUrl = e.target?.result
+        handleInputChange("profileImage", imageUrl)
+      }
+      reader.readAsDataURL(file)
+    }
+  }
+
+  return (
+    <div className="flex h-screen bg-gray-100">
+      {/* Sidebar */}
+      <div className="w-64 bg-gradient-to-b from-green-700 to-green-800 text-white">
+        <div className="p-6">
+          <h1 className="text-xl font-bold">DASHBOARD</h1>
+        </div>
+
+        <nav className="mt-8">
+          {menuItems.map((item) => {
+            const Icon = item.icon
+            return (
+              <button
+                key={item.name}
+                onClick={() => setActiveTab(item.name)}
+                className={`w-full flex items-center px-6 py-3 text-left hover:bg-green-600 transition-colors ${
+                  item.name === activeTab ? "bg-green-600 border-r-4 border-white" : ""
+                }`}
+              >
+                <Icon className="w-5 h-5 mr-3" />
+                {item.name}
+              </button>
+            )
+          })}
+        </nav>
+
+        <div className="absolute bottom-6 left-6">
+          <button className="flex items-center text-white hover:text-gray-200 transition-colors">
+            <LogOut className="w-5 h-5 mr-2" />
+            Log Out
+          </button>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="flex-1 p-8 overflow-auto">
+        {/* Header */}
+        <div className="flex justify-between items-start mb-8">
+          <div className="flex items-center space-x-6">
+            {/* Profile Picture */}
+            <div className="relative">
+              <Avatar className="w-20 h-20">
+                <AvatarImage src={isEditing ? editData.profileImage : studentData.profileImage} />
+                <AvatarFallback className="bg-gray-300 text-gray-600">
+                  <User className="w-8 h-8" />
+                </AvatarFallback>
+              </Avatar>
+              {isEditing && (
+                <label className="absolute bottom-0 right-0 bg-green-600 rounded-full p-1 cursor-pointer hover:bg-green-700 transition-colors">
+                  <Camera className="w-4 h-4 text-white" />
+                  <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
+                </label>
+              )}
+            </div>
+
+            {/* Basic Info */}
+            <div className="grid grid-cols-2 gap-x-8 gap-y-2">
+              <div>
+                <Label className="text-sm font-medium text-gray-600">Name:</Label>
+                {isEditing ? (
+                  <Input
+                    value={editData.name}
+                    onChange={(e) => handleInputChange("name", e.target.value)}
+                    className="mt-1"
+                  />
+                ) : (
+                  <p className="font-semibold">{studentData.name}</p>
+                )}
+              </div>
+              <div>
+                <Label className="text-sm font-medium text-gray-600">Ph No:</Label>
+                {isEditing ? (
+                  <Input
+                    value={editData.phone}
+                    onChange={(e) => handleInputChange("phone", e.target.value)}
+                    className="mt-1"
+                  />
+                ) : (
+                  <p className="font-semibold">{studentData.phone}</p>
+                )}
+              </div>
+              <div>
+                <Label className="text-sm font-medium text-gray-600">Class:</Label>
+                {isEditing ? (
+                  <Input
+                    value={editData.class}
+                    onChange={(e) => handleInputChange("class", e.target.value)}
+                    className="mt-1"
+                  />
+                ) : (
+                  <p className="font-semibold">{studentData.class}</p>
+                )}
+              </div>
+              <div>
+                <Label className="text-sm font-medium text-gray-600">Email:</Label>
+                {isEditing ? (
+                  <Input
+                    value={editData.email}
+                    onChange={(e) => handleInputChange("email", e.target.value)}
+                    className="mt-1"
+                  />
+                ) : (
+                  <p className="font-semibold">{studentData.email}</p>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Edit Controls */}
+          <div className="flex space-x-2">
+            {isEditing ? (
+              <>
+                <Button onClick={handleSave} className="bg-green-600 hover:bg-green-700">
+                  <Save className="w-4 h-4 mr-2" />
+                  Save
+                </Button>
+                <Button onClick={handleCancel} variant="outline">
+                  <X className="w-4 h-4 mr-2" />
+                  Cancel
+                </Button>
+              </>
+            ) : (
+              <Button onClick={handleEdit} className="bg-green-600 hover:bg-green-700">
+                <Edit2 className="w-4 h-4 mr-2" />
+                Edit Profile
+              </Button>
+            )}
+          </div>
+        </div>
+
+        {/* Personal Information Section */}
+        <div className="bg-white rounded-lg shadow-sm mb-6">
+          <div className="bg-green-700 text-white px-6 py-3 rounded-t-lg">
+            <h2 className="font-semibold">Personal Information</h2>
+          </div>
+          <div className="p-6">
+            <div className="grid grid-cols-2 gap-6">
+              <div>
+                <Label className="text-sm font-medium text-gray-700">Date Of Birth:</Label>
+                {isEditing ? (
+                  <Input
+                    type="date"
+                    value={editData.dateOfBirth}
+                    onChange={(e) => handleInputChange("dateOfBirth", e.target.value)}
+                    className="mt-1"
+                  />
+                ) : (
+                  <div className="mt-1 p-2 border rounded-md bg-gray-50 min-h-[40px]">
+                    {studentData.dateOfBirth || ""}
+                  </div>
+                )}
+              </div>
+              <div>
+                <Label className="text-sm font-medium text-gray-700">Admission No:</Label>
+                {isEditing ? (
+                  <Input
+                    value={editData.admissionNo}
+                    onChange={(e) => handleInputChange("admissionNo", e.target.value)}
+                    className="mt-1"
+                  />
+                ) : (
+                  <div className="mt-1 p-2 border rounded-md bg-gray-50 min-h-[40px]">
+                    {studentData.admissionNo || ""}
+                  </div>
+                )}
+              </div>
+              <div>
+                <Label className="text-sm font-medium text-gray-700">Gender:</Label>
+                {isEditing ? (
+                  <Select value={editData.gender} onValueChange={(value) => handleInputChange("gender", value)}>
+                    <SelectTrigger className="mt-1">
+                      <SelectValue placeholder="Select gender" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="male">Male</SelectItem>
+                      <SelectItem value="female">Female</SelectItem>
+                      <SelectItem value="other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <div className="mt-1 p-2 border rounded-md bg-gray-50 min-h-[40px]">{studentData.gender || ""}</div>
+                )}
+              </div>
+              <div>
+                <Label className="text-sm font-medium text-gray-700">ID Mark:</Label>
+                {isEditing ? (
+                  <Input
+                    value={editData.idMark}
+                    onChange={(e) => handleInputChange("idMark", e.target.value)}
+                    className="mt-1"
+                  />
+                ) : (
+                  <div className="mt-1 p-2 border rounded-md bg-gray-50 min-h-[40px]">{studentData.idMark || ""}</div>
+                )}
+              </div>
+              <div>
+                <Label className="text-sm font-medium text-gray-700">Blood Group:</Label>
+                {isEditing ? (
+                  <Select value={editData.bloodGroup} onValueChange={(value) => handleInputChange("bloodGroup", value)}>
+                    <SelectTrigger className="mt-1">
+                      <SelectValue placeholder="Select blood group" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="A+">A+</SelectItem>
+                      <SelectItem value="A-">A-</SelectItem>
+                      <SelectItem value="B+">B+</SelectItem>
+                      <SelectItem value="B-">B-</SelectItem>
+                      <SelectItem value="AB+">AB+</SelectItem>
+                      <SelectItem value="AB-">AB-</SelectItem>
+                      <SelectItem value="O+">O+</SelectItem>
+                      <SelectItem value="O-">O-</SelectItem>
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <div className="mt-1 p-2 border rounded-md bg-gray-50 min-h-[40px]">
+                    {studentData.bloodGroup || ""}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Address Section */}
+        <div className="bg-white rounded-lg shadow-sm">
+          <div className="bg-green-700 text-white px-6 py-3 rounded-t-lg">
+            <h2 className="font-semibold">Address</h2>
+          </div>
+          <div className="p-6">
+            <div className="grid grid-cols-2 gap-6">
+              <div>
+                <Label className="text-sm font-medium text-gray-700">Village:</Label>
+                {isEditing ? (
+                  <Input
+                    value={editData.village}
+                    onChange={(e) => handleInputChange("village", e.target.value)}
+                    className="mt-1"
+                  />
+                ) : (
+                  <div className="mt-1 p-2 border rounded-md bg-gray-50 min-h-[40px]">{studentData.village || ""}</div>
+                )}
+              </div>
+              <div>
+                <Label className="text-sm font-medium text-gray-700">P.O.:</Label>
+                {isEditing ? (
+                  <Input
+                    value={editData.po}
+                    onChange={(e) => handleInputChange("po", e.target.value)}
+                    className="mt-1"
+                  />
+                ) : (
+                  <div className="mt-1 p-2 border rounded-md bg-gray-50 min-h-[40px]">{studentData.po || ""}</div>
+                )}
+              </div>
+              <div>
+                <Label className="text-sm font-medium text-gray-700">P.S.:</Label>
+                {isEditing ? (
+                  <Input
+                    value={editData.ps}
+                    onChange={(e) => handleInputChange("ps", e.target.value)}
+                    className="mt-1"
+                  />
+                ) : (
+                  <div className="mt-1 p-2 border rounded-md bg-gray-50 min-h-[40px]">{studentData.ps || ""}</div>
+                )}
+              </div>
+              <div>
+                <Label className="text-sm font-medium text-gray-700">Pin Code:</Label>
+                {isEditing ? (
+                  <Input
+                    value={editData.pinCode}
+                    onChange={(e) => handleInputChange("pinCode", e.target.value)}
+                    className="mt-1"
+                  />
+                ) : (
+                  <div className="mt-1 p-2 border rounded-md bg-gray-50 min-h-[40px]">{studentData.pinCode || ""}</div>
+                )}
+              </div>
+              <div>
+                <Label className="text-sm font-medium text-gray-700">District:</Label>
+                {isEditing ? (
+                  <Input
+                    value={editData.district}
+                    onChange={(e) => handleInputChange("district", e.target.value)}
+                    className="mt-1"
+                  />
+                ) : (
+                  <div className="mt-1 p-2 border rounded-md bg-gray-50 min-h-[40px]">{studentData.district || ""}</div>
+                )}
+              </div>
+              <div>
+                <Label className="text-sm font-medium text-gray-700">State:</Label>
+                {isEditing ? (
+                  <Input
+                    value={editData.state}
+                    onChange={(e) => handleInputChange("state", e.target.value)}
+                    className="mt-1"
+                  />
+                ) : (
+                  <div className="mt-1 p-2 border rounded-md bg-gray-50 min-h-[40px]">{studentData.state || ""}</div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

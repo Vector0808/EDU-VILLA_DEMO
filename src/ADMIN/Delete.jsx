@@ -1,0 +1,68 @@
+/* eslint-disable no-unused-vars */
+import React from 'react'
+import { motion } from 'motion/react'
+import { useState } from 'react';
+import { useNavigate} from 'react-router';
+import API from "../API/axiosConfig"
+
+const Delete = ({ studentID,onClose }) => {
+    const [loading, setLoading] = useState(false);
+    const navigate = useNavigate();
+
+  const handleDelete = async () => {
+      const ID = studentID;
+      if (!ID) return alert("No user selected!");
+    try {
+      setLoading(true);
+
+    const response = await API.delete(`/api/admin/student/${ID}/delete`); 
+    //console.log("Delete Response:", response.data);
+      alert("User deleted successfully"); // (optional)
+      onClose(); // close modal after success
+      navigate(-1)
+
+    } catch (error) {
+       console.error("Delete Error:", error);
+      alert("Failed to delete user");
+    } finally {
+      setLoading(false);
+    }
+  };
+  return (
+    <div className='fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm  bg-black/20 backdrop-blur-sm">
+ '>
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+        className='w-[500px] h-48 relative border border-black bg-[#F0EADC] rounded-2xl p-6 text-white flex flex-col items-center'
+      >
+        <p className="justify-start text-black text-base mb-5 font-bold font-['Inter']">
+          By selecting delete, all data of this ID will be deleted from all across the app.
+
+          <br />
+          <br />
+           Are you sure you want to delete it!!!
+        </p>
+
+      
+
+       <div className='flex  items-center justify-center gap-[100px]'>
+        <button            onClick={handleDelete}
+            disabled={loading} className='w-36 cursor-pointer h-10 px-2.5 py-2 bg-red-700 rounded-[100px]  outline-[1.50px] outline-offset-[-1.50px] outline-[#576238] inline-flex justify-center items-center gap-2'>
+            <span className='text-center justify-start text-white text-xl font-bold font-["Poppins"]'>  {loading ? "Deleting..." : "Delete"}</span>
+        </button>
+
+        <button className='w-36 h-10 cursor-pointer px-2.5 py-2 bg-sky-800 rounded-full  outline-[1.50px] outline-offset-[-1px] outline-black inline-flex justify-center items-center gap-2' onClick={() => onClose()}>
+            <span className='text-center justify-start text-white text-xl font-bold font-["Poppins"]'>Cancel</span>
+        </button>
+       </div>
+
+
+    
+      </motion.div>
+    </div>
+  )
+}
+
+export default Delete

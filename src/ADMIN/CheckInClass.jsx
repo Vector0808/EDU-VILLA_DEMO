@@ -1,0 +1,508 @@
+import React, { useEffect, useState } from "react";
+import API from "../API/axiosConfig.js";
+import { Check, Trash } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
+import ADSidemenu from "./ADSidemenu";
+import { ArrowLeft } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { MdDelete } from "react-icons/md";
+import Delete from "./Delete.jsx";
+
+const CheckInClass = () => {
+  const [student, setStudent] = useState("");
+  console.log(student.id);
+  const [examName, setExamName] = useState("Select Term");
+  const [active, setActive] = useState(null);
+
+  const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
+  const { Id } = useParams();
+
+  const [remarks, setRemarks] = useState("");
+  const [attendance, setAttendance] = useState(0); // dummy percentage
+  const [fee, setFee] = useState({
+    monthly: 0,
+    sports: 0,
+    others: 0,
+    total: 0,
+  });
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchStudent = async () => {
+      const ID = localStorage.getItem("student_Id"); // Default to 1 if not set
+      try {
+        const res = await API.get(`/api/admin/student/checkin/${Id}/detail`);
+        setStudent(res.data);
+        setAttendance(res.data.attendance_percentage); // Use actual data if available
+      } catch (err) {
+        console.error("Error fetching student:", err);
+      }
+    };
+    fetchStudent();
+  }, [Id]);
+
+  const handleRemarksSubmit = async (student_Id) => {
+    setRemarks("");
+    try {
+      if (!student || !student_Id) {
+        alert("Invalid student or ID");
+        return;
+      }
+      if (!examName) {
+        alert("Please select an exam name");
+        return;
+      }
+      await API.post(`/api/admin/student/${Id}/remarks`, {
+        remarks,
+        exam_name: examName,
+      });
+      alert("Remarks submitted!");
+      setRemarks("");
+    } catch (err) {
+      console.error("Error uploading remarks:", err);
+    }
+  };
+
+  const handlepaid = async (student_Id) => {
+    if (!selectedMonth || selectedMonth === "Month") {
+      alert("Please select a month first");
+      return;
+    }
+
+    try {
+      await API.post("/api/admin/cash/mark-paid", {
+        student_id: student_Id,
+        month: selectedMonth,
+      });
+
+      alert(`Fee marked as PAID for ${selectedMonth}`);
+    } catch (err) {
+      console.error("Error marking fee as paid:", err.response?.data || err);
+      alert("Failed to mark fee as paid");
+    }
+  };
+
+  // eslint-disable-next-line no-unused-vars
+  const handleFileUpload = async (e, type, student_id) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("exam_name", examName);
+    formData.append("student_id", String(student.id));
+    // formData.append("type", type);
+
+    try {
+      await API.post(`/api/admin/upload/${type}`, formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+      alert(`${type} uploaded successfully!`);
+    } catch (err) {
+      console.error("File upload error:", err);
+    }
+  };
+
+  const [selectedMonth, setSelectedMonth] = useState("Month");
+  const handleFeePayment = async () => {
+    if (!selectedMonth) {
+      alert("Please select a month!");
+      return;
+    }
+
+    try {
+      // Step 1: Create order from backend
+      const res = await API.post("/api/admin/proceedToPay/forStudent", {
+        student_id: student.id,
+        month: selectedMonth,
+        upi_id: "tausif@upi",
+      });
+
+      const { order_id, razorpay_key, amount, currency } = res.data;
+
+      // Step 2: Initialize Razorpay payment
+      const options = {
+        key: razorpay_key,
+        amount: amount,
+        currency: currency,
+        name: "School Fee Payment",
+        description: `Fee payment for ${selectedMonth}`,
+        order_id: order_id,
+        handler: async function (response) {
+          try {
+            const verifyRes = await API.post("/api/admin/verify-payment", {
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+              month: selectedMonth,
+            });
+            alert("✅ Payment successful and verified!");
+            console.warn("Verify Response:", verifyRes.data);
+          } catch (verifyErr) {
+            console.error(
+              "Verification failed:",
+              verifyErr.response?.data || verifyErr
+            );
+            alert("❌ Payment verification failed!");
+          }
+        },
+        prefill: {
+          name: student.name,
+          email: admininfo?.email,
+        },
+        theme: {
+          color: "#3399cc",
+        },
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.open();
+
+      rzp.on("payment.failed", function (response) {
+        console.error("Payment failed:", response.error);
+        alert("❌ Payment failed. Please try again.");
+      });
+    } catch (err) {
+      console.error("Fee payment error:", err.response?.data || err);
+      alert("Failed to create order. Please try again.");
+    }
+  };
+
+  useEffect(() => {
+    const fetchFeeDetails = async () => {
+      if (!selectedMonth || !student?.id) return;
+      try {
+        const res = await API.get(
+          `/api/admin/collect-fee/${selectedMonth}?student_id=${student.id}`
+        );
+        const data = res.data.fee_structure;
+
+        setFee({
+          monthly: data.school_fee,
+          sports: data.sports_fee,
+          others: data.other_fee,
+          total: data.total,
+        });
+      } catch (err) {
+        console.error("Fee fetch error:", err.response?.data || err);
+      }
+    };
+
+    fetchFeeDetails();
+  }, [selectedMonth, student]);
+ 
+  if (!student) return <div>Loading...</div>;
+
+  return (
+    <div className=" mx-  flex h-screen ">
+      <aside className="w-[270px] grid-cols-[270px_1fr]  h-screen bg-[#586734] sticky top-0 left-0">
+        <ADSidemenu />
+      </aside>
+      <main className="overflow-y-auto h-screen bg-white">
+        <div className="bg-[#F0EADC] w-full min-h-screen ">
+          {/* Header */}
+          <div className="flex justify-between items-center mb-[10px]">
+            <h1 className="text-4xl font-semibold ml-[48px] mt-[10px] font-['Poppins'] text-[#576238]">
+              CHECK IN
+            </h1>
+            <div className="flex items-center mt-[10px]">
+              <div className="bg-[#576238] text-white w-10 h-10 rounded-full flex items-center justify-center">
+                👤
+              </div>
+              <div className="text-sm ml-[15px] text-[#576238] mr-[15px]">
+                <div className="font-semibold">{admininfo?.name}</div>
+                <div className="text-xs">{admininfo?.email}</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="border-b mb-[30px] border-[#A3A68A]"></div>
+
+          {/* Student Header */}
+          <div className="flex items-center gap-3 ml-[10px] mb-[30px]">
+            {/* Back Arrow */}
+            <button
+              onClick={() => navigate(-1)}
+              className="bg-[#576238] hover:bg-[#4b582e] text-white rounded-full w-10 h-10 flex items-center justify-center shadow-md transition-all"
+            >
+              <ArrowLeft size={22} />
+            </button>
+
+            {/* Student Button */}
+            <button className="text-black text-2xl font-semibold font-['Poppins'] capitalize flex justify-center items-center gap-2 h-[52px] w-auto px-3.5 py-2 bg-[#FFD95D] rounded-[5px]">
+              {student.name}
+            </button>
+          </div>
+
+          {/* Personal Info */}
+          <div className="h-[300px] w-auto  mr-[10px] ml-[10px] mb-6 bg-transparent rounded-4xl border border-[#CAC8B3] ">
+            <table className="w-full  border-collapse">
+              <thead className="">
+                <tr className="bg-[#576238] text-[#FFFFFF]">
+                  <th className="px-4 py-2 text-left text-xl font-semibold font-['Poppins'] capitalize">
+                    Personal Information
+                  </th>
+                  <th className="px-4 py-2 text-left text-xl font-semibold font-['Poppins'] capitalize">
+                    <div className="flex justify-between items-center">
+                      <span>Address</span>
+                      <div className="flex justify-center items-center gap-[15px]">
+                        <button
+                          onClick={() => setActive("delete")}
+                          className="cursor-pointer flex items-center gap-1 justify-center "
+                        >
+                          <MdDelete /> <span>Delete</span>
+                        </button>
+
+                        <Link
+                          to={`/updatestudent/${student.id}`}
+                          className="cursor-pointer"
+                        >
+                          ✎ Edit
+                        </Link>
+                      </div>
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="text-black text-base font-semibold font-['Poppins'] capitalize">
+                <tr className="border-b border-[#DDD9C8]">
+                  <td className="px-4 py-2">Date of Birth: {student.dob}</td>
+                  <td className="px-4 py-2">Village: {student.village}</td>
+                </tr>
+                <tr className="border-b border-[#DDD9C8]">
+                  <td className="px-4 py-2">
+                    Admission No: {student.admissionNo}
+                  </td>
+                  <td className="px-4 py-2">P.O: {student.po}</td>
+                </tr>
+                <tr className="border-b border-[#DDD9C8]">
+                  <td className="px-4 py-2">Class: {student.classname}</td>
+                  <td className="px-4 py-2">P.S: {student.ps}</td>
+                </tr>
+                <tr className="border-b border-[#DDD9C8]">
+                  <td className="px-4 py-2">Gender: {student.gender}</td>
+                  <td className="px-4 py-2">Pin Code: {student.pinCode}</td>
+                </tr>
+                <tr className="border-b border-[#DDD9C8]">
+                  <td className="px-4 py-2">ID Mark: {student.idMark}</td>
+                  <td className="px-4 py-2">District: {student.district}</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-2">
+                    Blood Group: {student.bloodgroup}
+                  </td>
+                  <td className="px-4 py-2">State: {student.state}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {/* Attendance */}
+          <div className="  border-t border-b border-[#B6B79E] justify-between items-center flex flex-row   ">
+            <h3 className="text-[#576238] pt-[15px] text-6xl  ml-[30px] font-semibold font-['Poppins'] capitalize mb-2">
+              ATTENDANCE
+            </h3>
+            <div className="flex gap-[80px]">
+              <img
+                src="/Data_Analysis.png"
+                alt="attendance"
+                className="w-[150px]  "
+              />
+              <span className="text-8xl mt-7 mr-[30px] font-extrabold font-['Poppins'] capitalize   text-[#576238]">
+                {attendance}
+              </span>
+            </div>
+          </div>
+
+          {/* Result Section */}
+          <div className=" ml-[30px]     mt-[38px] mb-[18px] mr-[95px]">
+            <table className="w-full  ">
+              <thead>
+                <tr>
+                  <span className="">
+                    {" "}
+                    <th className=" justify-start  text-black text-left text-2xl font-semibold font-['Poppins']">
+                      Academic
+                    </th>{" "}
+                  </span>
+                  <th className="  ">
+                    <select
+                      value={examName}
+                      onChange={(e) => setExamName(e.target.value)}
+                      className="mr-[680px] ml-[3px]"
+                    >
+                      <option value="Select term">Select Term</option>
+                      <option value="Term 1">Term 1</option>
+                      <option value="Half Yearly">Half Yearly</option>
+                      <option value="Final">Final</option>
+                    </select>
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody className="text-sm  font-['Poppins']">
+                <tr className="border-t   border-[#C8C3B8]">
+                  <td className=" justify-start  text-black text-3xl font-semibold font-['Poppins']">
+                    {examName}
+                  </td>
+                  <td className="py-3 flex gap-2 justify-end">
+                    <input
+                      type="text"
+                      placeholder="Remarks"
+                      value={remarks}
+                      onChange={(e) => setRemarks(e.target.value)}
+                      className=" opacity-70 text-center mr-[7px] text-Moss text-xl font-bold font-['Poppins'] w-36 h-10 px-2.5 py-2 bg-neutral-200 rounded-[10px] outline-[1px] outline-[#576238]  outline-offset-[-1.50px] outline-Moss inline-flex justify-center items-center gap-2"
+                    />
+                    <button
+                      onClick={handleRemarksSubmit}
+                      className="bg-[#005596] cursor-pointer w-10 h-10 text-white p-2 bg-Download-button rounded-[10px] inline-flex justify-center items-center gap-3.5"
+                    >
+                      <img src="/done-ring-round_svgrepo.com.png" alt="" />
+                    </button>
+                  </td>
+                </tr>
+
+                <tr className="border-t border-[#C8C3B8]">
+                  <td className="justify-start text-black text-2xl font-semibold font-['Poppins']">
+                    Upload Result
+                  </td>
+                  <td className="py-3 text-right">
+                    <input
+                      type="file"
+                      onChange={(e) => handleFileUpload(e, "result")}
+                      className="hidden"
+                      id="resultUpload"
+                    />
+                    <label
+                      htmlFor="resultUpload"
+                      className="w-48 p-2  font-semibold font-['Poppins'] text-[#ffffff] bg-[#005596] rounded-[10px] inline-flex justify-center items-center gap-3.5 cursor-pointer"
+                    >
+                      Upload{" "}
+                      <img src="/Upload.png" alt="" className="w-5 h-5" />
+                    </label>
+                  </td>
+                </tr>
+
+                <tr className="border-t  border-[#C8C3B8]">
+                  <td className=" justify-start text-black text-2xl font-semibold font-['Poppins']">
+                    Admit Card
+                  </td>
+                  <td className="py-3   text-right">
+                    <input
+                      type="file"
+                      onChange={(e) => handleFileUpload(e, "admit")}
+                      className="hidden"
+                      id="admitUpload"
+                    />
+                    <label
+                      htmlFor="admitUpload"
+                      className="w-48 pb-2 py-3   font-semibold font-['Poppins'] text-[#ffffff] bg-[#005596] rounded-[10px] inline-flex justify-center items-center gap-3.5 cursor-pointer"
+                    >
+                      Upload{" "}
+                      <img src="/Upload.png" alt="" className="w-5 h-5" />
+                    </label>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="border-b border-[#C8C3B8]"></div>
+
+          {/* Collect Fee */}
+          <div className="bg-transparent   ml-[30px]  ">
+            {/* Header */}
+            <div className="flex mt-[30px] gap-[117px] items-center mb-6">
+              <h4 className="text-[#3f5327]  text-4xl font-semibold font-['Poppins'] capitalize ">
+                COLLECT FEE
+              </h4>
+              <select
+                value={selectedMonth}
+                onChange={(e) => setSelectedMonth(e.target.value)}
+                className="border px-3 py-1 p-2 outline outline-[#C8C3B8] outline-offset-[-1px] outline-Moss inline-flex justify-center items-center gap-2 text-sm"
+              >
+                <option>Month</option>
+                <option>January</option>
+                <option>February</option>
+                <option>March</option>
+                <option>April</option>
+                <option>May</option>
+                <option>June</option>
+                <option>July</option>
+                <option>August</option>
+                <option>September</option>
+                <option>October</option>
+                <option>November</option>
+                <option>December</option>
+              </select>
+            </div>
+
+            {/* Two Column Layout */}
+            <div className="grid grid-cols-2 ">
+              {/* Left Side - Fee Breakdown */}
+              <div>
+                <h5 className=" justify-star ml-[52px] text-black text-lg font-semibold font-['Poppins'] mb-2">
+                  FEE BREAKDOWN
+                </h5>
+                <table className="w-full ml-[67px] justify-start text-black text-lg font-semibold   font-['Poppins']">
+                  <tbody>
+                    <tr className="border-b  border-[#C8C3B8]">
+                      <td className="py-2">School monthly fee</td>
+                      <td className="py-2 text-right">{fee.monthly}</td>
+                    </tr>
+                    <tr className="border-b border-[#C8C3B8]">
+                      <td className="py-2">Sports fee</td>
+                      <td className="py-2 text-right">{fee.sports}</td>
+                    </tr>
+                    <tr className="border-b border-[#C8C3B8]">
+                      <td className="py-2">Others</td>
+                      <td className="py-2 text-right">{fee.others}</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2 font-bold">TOTAL AMOUNT</td>
+                      <td className="py-2 text-right font-bold">{fee.total}</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <button
+                  onClick={handleFeePayment}
+                  className="w-[539px] ml-[80px] mt-[10px] text-white font-semibold font-['Poppins']  h-11  bg-black rounded-[10px] flex  justify-center items-center "
+                >
+                  <span className="m-[137px]">
+                    Proceed to Pay - {fee.total}$
+                  </span>
+                </button>
+              </div>
+
+              {/* Right Side - Caution */}
+              <div className="text-sm ml-[103px] mb-[63px] mr-[30px] mt-[95px] text-[#2c2c2c] ">
+                <p className="w-24 text-center justify-start text-black text-xl font-bold font-['Poppins'] underline">
+                  CAUTION
+                </p>
+                <p className="mb-4 w-96 justify-start text-black text-lg font-semibold font-['Poppins']">
+                  If fees has been paid by cash then just click on the paid
+                  button and the data will be saved.
+                </p>
+                <button
+                  onClick={() => handlepaid(student.id)}
+                  className=" rounded-[10px] w-96 h-11 bg-[#59BE4C] text-white font-semibold py-3 "
+                >
+                  PAID ✓
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      {active === "delete" && (
+        <Delete
+          studentID={student.id}
+          onClose={() => {
+            setActive(null);
+          }}
+        />
+      )}
+    </div>
+  );
+};
+
+export default CheckInClass;
