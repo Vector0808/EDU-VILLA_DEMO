@@ -4,7 +4,7 @@ import axios from "axios";
 const BASE_URL =
   window.location.hostname === "localhost"
     ? "http://192.168.43.7:5001"
-    : "https://erp-backend-2-rajv.onrender.com";
+    : "https://erp2-0-2.onrender.com";
 
 const API = axios.create({
   baseURL: BASE_URL,

@@ -167,7 +167,7 @@ const RegisterStudent = () => {
       }
 
       const response = await fetch(
-        "http://192.168.43.7:5001/api/students/register-student",
+        "https://erp2-0-2.onrender.com",
         {
           method: "POST",
           headers: {
