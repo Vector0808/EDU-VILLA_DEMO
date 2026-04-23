@@ -165,7 +165,7 @@ const RegisterStudent = () => {
       if (studentImage) {
         formPayload.append("image", studentImage); // add the image file
       }
-
+ 
       const response = await fetch(
         "https://erp2-0-2.onrender.com",
         {

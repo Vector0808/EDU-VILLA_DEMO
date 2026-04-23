@@ -38,29 +38,22 @@ const Sidemenu = () => {
     <>
       <div className=" hidden sm:flex w-[270px] text-white sticky bg-[#586734] top-0 h-screen  flex-col">
         {/* Header */}
-        <div className="border-b-3 h-[62px] pr-[32px] pl-[32px] items-center justify-center border-white flex gap-[8px]">
-          <img
-            src="/Group 27.png"
-            alt="icon"
-            className=" bg-transparent w-6 h-6 "
-          />
-          <span className="text-white text-2xl pt-[20px]  mb-[20px] font-semibold font-['Poppins']">
-            DASHBOARD
-          </span>
-        </div>
+      
 
         {/* Main Navigation (scrollable section) */}
         <div className="flex-1 overflow-y-auto overflow-x-hidden">
-          <NavItem
-            img={
-              <img
-                src="/profile-analysis-41 1.svg"
-                alt="Dashboard"
-                className="h-10 w-10"
-              />
-            }
-            label="Dashboard"
-            to="/student"
+        
+          <NavItem 
+          to="/student" 
+          label = "Dashboard"
+          img={
+           <img
+            src="/dashboard.svg"
+            alt="icon"
+            className=" w-7 h-7 mr-2 ml-1.5 "
+          
+            />
+          }
           />
           <NavItem
             img={
@@ -135,12 +128,8 @@ const Sidemenu = () => {
       </div>
       <div className="sm:hidden sticky top-0 left-0 w-[65px] bg-[#586734] h-screen flex flex-col items-center justify-between py-4">
         <div className="flex flex-col gap-3">
-          <img
-            src="/Group 27.png"
-            alt="logo"
-            className="h-[35px] w-[35px] ml-2"
-          />
-          <MobileIcon to="/student" img="/profile-analysis-41 1.svg" />
+         
+          <MobileIcon to="/student" img="/dashboard.svg" />
           <MobileIcon to="/dashboard" img="/profile-analysis-41 1.svg" />
           <MobileIcon to="/attendance" img="/calendar-55 1.svg" />
           <MobileIcon to="/assignment" img="/checklist-1-7 1.svg" />

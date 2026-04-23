@@ -79,7 +79,7 @@ const ADSidemenu = () => {
 
   return (
     <div className="w-[270px] text-white sticky bg-[#586734] left-0 top-0 h-screen flex flex-col">
-      {/* Header */}
+      {/* Header 
       <div className="border-b-3 h-[62px] border-white flex gap-[8px]">
         <img
           src="/Manager 1-Photoroom.png"
@@ -89,12 +89,12 @@ const ADSidemenu = () => {
         <span className="text-white text-2xl pt-[16px] mb-[20px] font-semibold font-['Poppins']">
           OFFICE ADMIN
         </span>
-      </div>
+      </div> */}
 
       {/* Main Navigation (scrollable section) */}
       <div className="flex-1 overflow-y-auto overflow-x-hidden">
         <NavItem
-          img={<img src={Ghulam} alt="Ghulam" className="h-10 w-10" />}
+          img={<img src="dashboard.svg" alt="Ghulam" className="h-7 w-7 mr-2 ml-1.5" />}
           label="Dashboard"
           to="/admin"
         />
@@ -207,7 +207,7 @@ const ADSidemenu = () => {
           )}
         </div>
 
-        {/*} <NavItem img={<img src={Fee} alt="Fee" className="h-10 w-10" />} label="Payments" to = "/salary" /> */}
+        <NavItem img={<img src={Fee} alt="notice" className="h-10 w-10" />} label="Notices" to = "/notices" /> 
       </div>
 
       {/* Bottom Buttons */}

@@ -11,7 +11,7 @@ const TeacherSelfat = () => {
     name: "",
     phone: "",
     email: "",
-  });
+  }); 
 
  
   const [attendanceData, setAttendanceData] = useState([]);

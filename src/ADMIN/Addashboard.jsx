@@ -344,6 +344,7 @@ const Addashboard = () => {
     totalSalary > 0 ? Math.round((salaryStats.paid / totalSalary) * 100) : 0;
   const duesPercent =
     totalSalary > 0 ? Math.round((salaryStats.dues / totalSalary) * 100) : 0;
+     const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
 
   return (
     <div className="flex h-screen bg-[#F0EADC] font-['Poppins']">
@@ -351,20 +352,18 @@ const Addashboard = () => {
 
       <div className="flex-1 flex flex-col min-w-0">
         {/* HEADER */}
-        <div className="h-[70px] flex items-center justify-between px-8 border-b border-[#DCD3C0] shrink-0">
+        <div className="h-[60px] flex items-center justify-between px-8 border-b border-[#DCD3C0] shrink-0">
           <h1 className="text-3xl font-bold text-[#586734]">DASHBOARD</h1>
 
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-[#586734] flex items-center justify-center text-white">
-              <FiUser size={16} />
-            </div>
-            <div className="text-right">
-              <p className="text-xs font-bold uppercase text-gray-800">
-                ADMIN USER
-              </p>
-              <p className="text-[11px] text-gray-600">
-                mdraihanraza@admin.com
-              </p>
+              <div className="flex items-center  space-x-[15px]">
+              <div className="bg-green-900 text-white w-[40px] h-[40px] rounded-full flex items-center justify-center">
+                👤
+              </div>
+              <div className="text-sm text-">
+                <div className="font-semibold">{admininfo?.name}</div>
+                <div className="text-xs">{admininfo?.email}</div>
+              </div>
             </div>
           </div>
         </div>
