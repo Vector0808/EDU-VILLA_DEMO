@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useEffect, useState } from 'react';
 import TSidemenu from './TSidemenu';
 import { FaPlus, FaLink, FaPaperPlane, FaRegImage } from 'react-icons/fa';
@@ -15,16 +16,129 @@ const Teacher = () => {
     const [activeTabCenter, setActiveTabCenter] = useState('links');
     const [activeTabRight, setActiveTabRight] = useState('Admin');
 
+    const [issueMsg, setIssueMsg] = useState('');
+    const [issueFile, setIssueFile] = useState(null);
+
+    const [liveClasses, setLiveClasses] = useState([]);
+    const [examLinks, setExamLinks] = useState([]);
+    const [competitions, setCompetitions] = useState([]);
+    const [notices, setNotices] = useState([]);
+
+    const [liveClassData, setLiveClassData] = useState({
+      class_id: '',
+      subject: '',
+      date: '',
+      time: ''
+    });
+
+    const [examLinkData, setExamLinkData] = useState({
+      class_id: '',
+      subject: '',
+      date: '',
+      time: ''
+    });
+
+    const handleLiveClassChange = (e) => {
+      setLiveClassData({ ...liveClassData, [e.target.name]: e.target.value });
+    };
+
+    const handleExamLinkChange = (e) => {
+      setExamLinkData({ ...examLinkData, [e.target.name]: e.target.value });
+    };
+
+    const handleGenerateLiveClass = async () => {
+      if (!liveClassData.class_id || !liveClassData.subject || !liveClassData.date || !liveClassData.time) {
+        alert("Please fill all fields");
+        return;
+      }
+      try {
+        const start_time = `${liveClassData.date}T${liveClassData.time}:00`;
+        const res = await API.post('/api/teachers/dashboard/create-live-class', {
+          class_id: liveClassData.class_id,
+          subject: liveClassData.subject,
+          start_time: start_time
+        });
+        alert('Live class link generated successfully!');
+        setLiveClassData({ class_id: '', subject: '', date: '', time: '' });
+      } catch (error) {
+        console.error(error);
+        alert(error.response?.data?.error || 'Error generating live class link');
+      }
+    };
+
+    const handleGenerateExamLink = async () => {
+      if (!examLinkData.class_id || !examLinkData.subject || !examLinkData.date || !examLinkData.time) {
+        alert("Please fill all fields");
+        return;
+      }
+      try {
+        const exam_time = `${examLinkData.date}T${examLinkData.time}:00`;
+        const res = await API.post('/api/teachers/dashboard/generate-exam-link', {
+          class_id: examLinkData.class_id,
+          subject: examLinkData.subject,
+          exam_time: exam_time
+        });
+        alert('Exam link generated successfully!');
+        setExamLinkData({ class_id: '', subject: '', date: '', time: '' });
+      } catch (error) {
+        console.error(error);
+        alert(error.response?.data?.error || 'Error generating exam link');
+      }
+    };
+
+    const handleRaiseIssue = async () => {
+      if (!issueMsg) {
+        alert("Please enter application details");
+        return;
+      }
+      const formData = new FormData();
+      formData.append('sender_id', teacher.id || 1); 
+      formData.append('sender_role', 'teacher');
+      formData.append('receiver_id', 1);
+      formData.append('receiver_role', 'admin');
+      formData.append('message', issueMsg);
+      if (issueFile) {
+        formData.append('attachment', issueFile);
+      }
+
+      try {
+        await API.post('/api/teachers/dashboard/raise-issue', formData, {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        });
+        alert('Issue raised successfully!');
+        setIssueMsg('');
+        setIssueFile(null);
+      } catch (error) {
+        console.error(error);
+        alert(error.response?.data?.error || 'Error raising issue');
+      }
+    };
+
     useEffect(() => {
-      const teacherData = async () => {
+      const fetchData = async () => {
         try {
           const res = await API.get("/api/teachers/profile");
           setTeacher(res.data);
         } catch (error) {
-          console.log(error);
+          console.log("Error fetching profile", error);
         }
+
+        try {
+          const liveRes = await API.get("/api/teachers/dashboard/my-live-classes");
+          setLiveClasses(liveRes.data);
+        } catch(e) { console.log("Error fetching live classes", e); }
+
+        try {
+          const examRes = await API.get("/api/teachers/dashboard/my-exams");
+          setExamLinks(examRes.data);
+        } catch(e) { console.log("Error fetching exam links", e); }
+
+        try {
+          const noticeRes = await API.get("/api/teachers/dashboard/notices");
+          setNotices(noticeRes.data);
+        } catch(e) { console.log("Error fetching notices", e); }
       };
-      teacherData();
+      fetchData();
     }, []);
 
   return (
@@ -71,14 +185,23 @@ const Teacher = () => {
               <div className="grid grid-cols-1 gap-4">
                 <div>
                   <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Class</label>
-                  <select className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-white">
-                    <option>Select</option>
+                  <select name="class_id" value={liveClassData.class_id} onChange={handleLiveClassChange} className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-white">
+                    <option value="">Select</option>
+                    <option value="1">Class 1</option>
+                    <option value="2">Class 2</option>
+                    <option value="3">Class 3</option>
+                    <option value="4">Class 4</option>
+                    <option value="5">Class 5</option>
                   </select>
                 </div>
                 <div>
                   <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Subject</label>
-                  <select className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-white">
-                    <option>Select</option>
+                  <select name="subject" value={liveClassData.subject} onChange={handleLiveClassChange} className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-white">
+                    <option value="">Select</option>
+                    <option value="Math">Math</option>
+                    <option value="Science">Science</option>
+                    <option value="English">English</option>
+                    <option value="History">History</option>
                   </select>
                 </div>
               </div>
@@ -88,6 +211,9 @@ const Teacher = () => {
                   <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Date</label>
                   <input 
                     type="date" 
+                    name="date"
+                    value={liveClassData.date}
+                    onChange={handleLiveClassChange}
                     className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm" 
                   />
                 </div>
@@ -95,12 +221,15 @@ const Teacher = () => {
                   <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Time</label>
                   <input 
                     type="time" 
+                    name="time"
+                    value={liveClassData.time}
+                    onChange={handleLiveClassChange}
                     className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm" 
                   />
                 </div>
               </div>
               <div className="mt-auto pt-2">
-                  <button className="w-full bg-[#7C85A3] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[#68708C] transition-colors text-[13px] sm:text-sm">
+                  <button onClick={handleGenerateLiveClass} className="w-full bg-[#7C85A3] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[#68708C] transition-colors text-[13px] sm:text-sm">
                     Generate Link <FaLink className="ml-1" />
                   </button>
               </div>
@@ -117,17 +246,20 @@ const Teacher = () => {
               <div className="flex flex-col flex-1">
                 <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Application Details</label>
                 <textarea 
+                  value={issueMsg}
+                  onChange={(e) => setIssueMsg(e.target.value)}
                   className="w-full border border-gray-300 rounded p-3 text-gray-500 outline-none focus:border-purple-300 text-[12px] sm:text-sm resize-none flex-1 placeholder:text-gray-400" 
                   placeholder="Type here..."
                 ></textarea>
               </div>
               
-              <div className="border border-dashed border-[#8E9B71] rounded-md py-2.5 flex items-center justify-center gap-2 text-[#58633F] font-bold cursor-pointer hover:bg-gray-50 text-[13px] sm:text-[14px]">
-                 Select Attachment <FaRegImage className="text-lg mt-0.5" />
-              </div>
+              <label className="border border-dashed border-[#8E9B71] rounded-md py-2.5 flex items-center justify-center gap-2 text-[#58633F] font-bold cursor-pointer hover:bg-gray-50 text-[13px] sm:text-[14px]">
+                 {issueFile ? issueFile.name : 'Select Attachment'} <FaRegImage className="text-lg mt-0.5" />
+                 <input type="file" className="hidden" onChange={(e) => setIssueFile(e.target.files[0])} />
+              </label>
               
               <div className="mt-1">
-                 <button className="w-full bg-[#7C85A3] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[#68708C] transition-colors text-[13px] sm:text-sm">
+                 <button onClick={handleRaiseIssue} className="w-full bg-[#7C85A3] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[#68708C] transition-colors text-[13px] sm:text-sm">
                    Send To Admin <FaPaperPlane className="text-sm shadow-sm" />
                  </button>
               </div>
@@ -144,14 +276,23 @@ const Teacher = () => {
               <div className="grid grid-cols-1 gap-4">
                 <div>
                   <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Class</label>
-                  <select className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-white">
-                    <option>Select</option>
+                  <select name="class_id" value={examLinkData.class_id} onChange={handleExamLinkChange} className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-white">
+                    <option value="">Select</option>
+                    <option value="1">Class 1</option>
+                    <option value="2">Class 2</option>
+                    <option value="3">Class 3</option>
+                    <option value="4">Class 4</option>
+                    <option value="5">Class 5</option>
                   </select>
                 </div>
                 <div>
                   <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Subject</label>
-                  <select className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-white">
-                    <option>Select</option>
+                  <select name="subject" value={examLinkData.subject} onChange={handleExamLinkChange} className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-white">
+                    <option value="">Select</option>
+                    <option value="Math">Math</option>
+                    <option value="Science">Science</option>
+                    <option value="English">English</option>
+                    <option value="History">History</option>
                   </select>
                 </div>
               </div>
@@ -161,6 +302,9 @@ const Teacher = () => {
                   <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Date</label>
                   <input 
                     type="date" 
+                    name="date"
+                    value={examLinkData.date}
+                    onChange={handleExamLinkChange}
                     className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm uppercase" 
                   />
                 </div>
@@ -168,12 +312,15 @@ const Teacher = () => {
                   <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Time</label>
                   <input 
                     type="time" 
+                    name="time"
+                    value={examLinkData.time}
+                    onChange={handleExamLinkChange}
                     className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm" 
                   />
                 </div>
               </div>
               <div className="mt-auto pt-2">
-                  <button className="w-full bg-[#7C85A3] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[#68708C] transition-colors text-[13px] sm:text-sm">
+                  <button onClick={handleGenerateExamLink} className="w-full bg-[#7C85A3] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[#68708C] transition-colors text-[13px] sm:text-sm">
                     Generate Link <FaLink className="ml-1" />
                   </button>
               </div>
@@ -201,23 +348,20 @@ const Teacher = () => {
             </div>
             
             <div className="p-4 sm:p-5 flex-1 flex flex-col space-y-4">
-               {[
-                 { name: 'Class 1', url: 'https://meet.jit.st........' },
-                 { name: 'Class 2', url: 'https://meet.jit.st........' },
-                 { name: 'Class 3', url: 'https://meet.jit.st........' },
-                 { name: 'Class 4', url: 'https://meet.jit.st........' },
-                 { name: 'Class 5', url: 'https://meet.jit.st........' }
-               ].map((item, i) => (
+               {(activeTabLeft === 'Live Classes' ? liveClasses : examLinks).map((item, i) => (
                   <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-1 border-b sm:border-none border-gray-100 pb-3 sm:pb-0">
                      <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-1 sm:gap-2 w-full sm:w-auto overflow-hidden">
-                        <span className="font-bold text-black text-[12px] sm:text-[13px] whitespace-nowrap">{item.name}</span>
-                        <span className="text-[#007BFF] text-[12px] sm:text-[13px] tracking-widest font-semibold truncate w-full sm:w-auto">'{item.url}'</span>
+                        <span className="font-bold text-black text-[12px] sm:text-[13px] whitespace-nowrap">Class {item.class_id} - {item.subject}</span>
+                        <span className="text-[#007BFF] text-[12px] sm:text-[13px] tracking-widest font-semibold truncate w-full sm:w-auto">'{item.link}'</span>
                      </div>
-                     <button className="bg-[#586734] text-white px-5 py-1.5 text-[12px] font-semibold hover:bg-[#4a572c] transition-colors w-full sm:w-auto mt-2 sm:mt-0">
+                     <button onClick={() => window.open(item.link, '_blank')} className="bg-[#586734] text-white px-5 py-1.5 text-[12px] font-semibold hover:bg-[#4a572c] transition-colors w-full sm:w-auto mt-2 sm:mt-0">
                        Join Now
                      </button>
                   </div>
                ))}
+               {(activeTabLeft === 'Live Classes' ? liveClasses : examLinks).length === 0 && (
+                 <div className="text-gray-400 text-sm text-center py-4">No links found.</div>
+               )}
             </div>
           </div>
 
@@ -237,22 +381,20 @@ const Teacher = () => {
             
             <div className="px-4 sm:px-5 pb-5 flex-1 flex flex-col space-y-4">
               <div className="border border-gray-300 p-4 flex-1 flex flex-col space-y-4 rounded">
-                 {[
-                   { name: 'Class 1', url: 'https://meet.jit.st........' },
-                   { name: 'Class 1', url: 'https://meet.jit.st........' },
-                   { name: 'Class 1', url: 'https://meet.jit.st........' },
-                   { name: 'Class 1', url: 'https://meet.jit.st........' }
-                 ].map((item, i) => (
+                 {competitions.map((item, i) => (
                     <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-1 border-b sm:border-none border-gray-100 pb-3 sm:pb-0 last:border-0 last:pb-0">
                        <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-1 sm:gap-2 w-full sm:w-auto overflow-hidden">
                           <span className="font-bold text-black text-[12px] sm:text-[13px] whitespace-nowrap">{item.name}</span>
-                          <span className="text-[#007BFF] text-[12px] sm:text-[13px] tracking-widest font-semibold truncate w-full sm:w-auto">'{item.url}'</span>
+                          <span className="text-[#007BFF] text-[12px] sm:text-[13px] tracking-widest font-semibold truncate w-full sm:w-auto">'{item.link}'</span>
                        </div>
-                       <button className="bg-[#586734] text-white px-5 py-1.5 text-[12px] font-semibold hover:bg-[#4a572c] transition-colors w-full sm:w-auto mt-2 sm:mt-0">
+                       <button onClick={() => window.open(item.link, '_blank')} className="bg-[#586734] text-white px-5 py-1.5 text-[12px] font-semibold hover:bg-[#4a572c] transition-colors w-full sm:w-auto mt-2 sm:mt-0">
                          Join Now
                        </button>
                     </div>
                  ))}
+                 {competitions.length === 0 && (
+                   <div className="text-gray-400 text-sm text-center py-4">No competitions found.</div>
+                 )}
               </div>
             </div>
           </div>
@@ -273,28 +415,21 @@ const Teacher = () => {
                 Student
               </button>
             </div>
-            <div className="p-4 sm:p-5 flex-1 flex flex-col space-y-4">
-               {/* Notice 1 */}
-               <div className="border border-gray-100 rounded shadow-sm p-4 flex flex-col sm:flex-row gap-4 sm:items-center">
-                  <div className="h-[46px] w-[46px] text-green-700 bg-white rounded-full flex-shrink-0 flex items-center justify-center border border-gray-300 overflow-hidden p-0.5">
-                     <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Teacher" alt="Avatar" className="w-full h-full object-cover" />
-                  </div>
-                  <div className="flex flex-col justify-center">
-                    <span className="font-bold text-black text-[12px] sm:text-[13px] mb-1">TEACHER MEETIN</span>
-                    <p className="text-[11px] sm:text-[12px] font-medium text-gray-900 leading-tight">Each Notices sending by Admin will appear here, even students issue notices send by them will appear here</p>
-                  </div>
-               </div>
-
-               {/* Notice 2 */}
-               <div className="border border-gray-100 rounded shadow-sm p-4 flex flex-col sm:flex-row gap-4 sm:items-center">
-                  <div className="h-[46px] w-[46px] text-green-700 bg-white rounded-full flex-shrink-0 flex items-center justify-center border border-gray-300 overflow-hidden p-0.5">
-                     <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Teacher2" alt="Avatar" className="w-full h-full object-cover" />
-                  </div>
-                  <div className="flex flex-col justify-center">
-                    <span className="font-bold text-black text-[12px] sm:text-[13px] mb-1">HOLIDAY</span>
-                    <p className="text-[11px] sm:text-[12px] font-medium text-gray-900 leading-tight">Each Notices sending by Admin will appear here, even students issue notices send by them will appear here</p>
-                  </div>
-               </div>
+            <div className="p-4 sm:p-5 flex-1 flex flex-col space-y-4 overflow-y-auto">
+               {notices.filter(n => activeTabRight === 'Admin' ? (n.target === 'teacher' || n.target === 'all' || !n.target) : (n.target === 'student')).map((notice, i) => (
+                 <div key={i} className="border border-gray-100 rounded shadow-sm p-4 flex flex-col sm:flex-row gap-4 sm:items-center">
+                    <div className="h-[46px] w-[46px] text-green-700 bg-white rounded-full flex-shrink-0 flex items-center justify-center border border-gray-300 overflow-hidden p-0.5">
+                       <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${notice.title}&backgroundColor=ffffff`} alt="Avatar" className="w-full h-full object-cover" />
+                    </div>
+                    <div className="flex flex-col justify-center">
+                      <span className="font-bold text-black text-[12px] sm:text-[13px] mb-1">{notice.title || "NOTICE"}</span>
+                      <p className="text-[11px] sm:text-[12px] font-medium text-gray-900 leading-tight">{notice.message}</p>
+                    </div>
+                 </div>
+               ))}
+               {notices.filter(n => activeTabRight === 'Admin' ? (n.target === 'teacher' || n.target === 'all' || !n.target) : (n.target === 'student')).length === 0 && (
+                 <div className="text-gray-400 text-sm text-center py-4">No notices found.</div>
+               )}
             </div>
           </div>
 

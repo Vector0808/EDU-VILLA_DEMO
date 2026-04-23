@@ -104,9 +104,7 @@ const TSidemenu = () => {
 
 const NavItem = ({ img, label, to }) => {
   const location = useLocation();
-  const normalize = (path) => path.replace(/\/+$/, "");
-
-const isActive = normalize(location.pathname) === normalize(to);
+  const isActive = location.pathname === to;
 
   return (
     <Link
