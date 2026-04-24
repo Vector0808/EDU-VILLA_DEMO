@@ -1,10 +1,108 @@
-import React, { useState } from 'react';
+/* eslint-disable no-unused-vars */
+import React, { useEffect, useState } from 'react';
 import Sidemenu from './Sidemenu';
-import { FaPlus, FaPaperPlane, FaRegImage } from 'react-icons/fa';
+import { FaPlus, FaPaperPlane, FaRegImage, FaTrophy } from 'react-icons/fa';
+import API from '../API/axiosConfig';
 
 const Students = () => {
   const [activeTabLeft, setActiveTabLeft] = useState('Live Classes');
   const [activeTabRight, setActiveTabRight] = useState('Links');
+
+  const [liveClasses, setLiveClasses] = useState([]);
+  const [examLinks, setExamLinks] = useState([]);
+  const [notices, setNotices] = useState([]);
+  const [links, setLinks] = useState([]);
+  const [leaderboard, setLeaderboard] = useState([
+    { rank: "1st", name: "Ruqayya Begum" },
+    { rank: "2nd", name: "Rehan Raza" }
+  ]);
+
+  const [adminIssueSubject, setAdminIssueSubject] = useState('');
+  const [adminIssueMsg, setAdminIssueMsg] = useState('');
+  const [adminIssueFile, setAdminIssueFile] = useState(null);
+  const [selectedAdmin, setSelectedAdmin] = useState('');
+
+  const [teacherIssueSubject, setTeacherIssueSubject] = useState('');
+  const [teacherIssueMsg, setTeacherIssueMsg] = useState('');
+  const [teacherIssueFile, setTeacherIssueFile] = useState(null);
+  const [selectedTeacher, setSelectedTeacher] = useState('');
+  const [teachersList, setTeachersList] = useState([]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const liveRes = await API.get("/api/student/dashboard/live-classes-view");
+        setLiveClasses(liveRes.data);
+      } catch(e) { console.log("Error fetching live classes", e); }
+
+      try {
+        const examRes = await API.get("/api/student/dashboard/exam-links");
+        setExamLinks(examRes.data);
+      } catch(e) { console.log("Error fetching exam links", e); }
+
+      try {
+        const noticeRes = await API.get("/api/student/dashboard/notices");
+        setNotices(noticeRes.data);
+      } catch(e) { console.log("Error fetching notices", e); }
+      
+      setTeachersList([{id: 1, name: 'Teacher 1'}, {id: 2, name: 'Teacher 2'}]);
+    };
+    fetchData();
+  }, []);
+
+  const handleRaiseIssueAdmin = async () => {
+    if (!adminIssueSubject || !adminIssueMsg) {
+      alert("Please fill subject and message");
+      return;
+    }
+    const formData = new FormData();
+    formData.append('receiver_role', 'admin');
+    formData.append('subject', adminIssueSubject);
+    formData.append('message', adminIssueMsg);
+    if (adminIssueFile) {
+      formData.append('attachment', adminIssueFile);
+    }
+    try {
+      await API.post('/api/student/dashboard/raise-issue', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
+      alert('Issue raised to Admin successfully!');
+      setAdminIssueSubject('');
+      setAdminIssueMsg('');
+      setAdminIssueFile(null);
+    } catch(e) {
+      console.log(e);
+      alert(e.response?.data?.error || 'Error raising issue');
+    }
+  };
+
+  const handleRaiseIssueTeacher = async () => {
+    if (!teacherIssueSubject || !teacherIssueMsg || !selectedTeacher) {
+      alert("Please select a teacher, fill subject and message");
+      return;
+    }
+    const formData = new FormData();
+    formData.append('receiver_role', 'teacher');
+    formData.append('receiver_id', selectedTeacher);
+    formData.append('subject', teacherIssueSubject);
+    formData.append('message', teacherIssueMsg);
+    if (teacherIssueFile) {
+      formData.append('attachment', teacherIssueFile);
+    }
+    try {
+      await API.post('/api/student/dashboard/raise-issue', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
+      alert('Issue raised to Teacher successfully!');
+      setTeacherIssueSubject('');
+      setTeacherIssueMsg('');
+      setTeacherIssueFile(null);
+      setSelectedTeacher('');
+    } catch(e) {
+      console.log(e);
+      alert(e.response?.data?.error || 'Error raising issue');
+    }
+  };
 
   return (
     <div className="flex h-screen bg-[#EBE5D9] font-['Poppins',sans-serif] overflow-hidden">
@@ -56,24 +154,21 @@ const Students = () => {
               </button>
             </div>
             
-            <div className="p-5 flex-1 flex flex-col space-y-4">
-               {[
-                 { name: 'Quran', url: 'https://meet.jit.st........................' },
-                 { name: 'English', url: 'https://meet.jit.st........................' },
-                 { name: 'Arabic', url: 'https://meet.jit.st........................' },
-                 { name: 'Farsi', url: 'https://meet.jit.st........................' },
-                 { name: 'Hikmot', url: 'https://meet.jit.st........................' }
-               ].map((item, i) => (
+            <div className="p-5 flex-1 flex flex-col space-y-4 overflow-y-auto">
+               {(activeTabLeft === 'Live Classes' ? liveClasses : examLinks).map((item, i) => (
                   <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-1 border-b sm:border-none border-gray-100 pb-3 sm:pb-0">
                      <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-1 sm:gap-2 w-full sm:w-auto overflow-hidden">
-                        <span className="font-bold text-black text-[13px] w-14">{item.name}</span>
-                        <span className="text-[#007BFF] text-[13px] tracking-widest font-semibold truncate w-full sm:w-auto">'{item.url}'</span>
+                        <span className="font-bold text-black text-[13px] whitespace-nowrap">Class {item.class_id} - {item.subject}</span>
+                        <span className="text-[#007BFF] text-[13px] tracking-widest font-semibold truncate w-full sm:w-auto">'{item.link}'</span>
                      </div>
-                     <button className="bg-[#586734] text-white px-5 py-1.5 text-[12px] font-semibold hover:bg-[#4a572c] transition-colors w-full sm:w-auto mt-2 sm:mt-0">
+                     <button onClick={() => window.open(item.link, '_blank')} className="bg-[#586734] text-white px-5 py-1.5 text-[12px] font-semibold hover:bg-[#4a572c] transition-colors w-full sm:w-auto mt-2 sm:mt-0">
                        Join Now
                      </button>
                   </div>
                ))}
+               {(activeTabLeft === 'Live Classes' ? liveClasses : examLinks).length === 0 && (
+                 <div className="text-gray-400 text-sm text-center py-4">No links found.</div>
+               )}
             </div>
           </div>
 
@@ -82,27 +177,26 @@ const Students = () => {
             <div className="bg-[#A471E2] text-black font-bold text-[14px] px-5 py-2.5 w-max">
               Admin
             </div>
-            <div className="p-5 flex-1 flex flex-col space-y-3">
-               {[
-                 { title: 'Competition 2k26', time: '22 hrs ago' },
-                 { title: 'HOLIDAY', time: '22 hrs ago' },
-                 { title: 'HOLIDAY', time: '22 hrs ago' }
-               ].map((item, i) => (
+            <div className="p-5 flex-1 flex flex-col space-y-3 overflow-y-auto">
+               {notices.map((item, i) => (
                  <div key={i} className="flex gap-4 border border-gray-200 rounded p-3">
-                   <div className="w-10 h-10 bg-white rounded-full flex-shrink-0 flex items-center justify-center border border-gray-300 overflow-hidden">
-                     <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Admin1&backgroundColor=ffffff" className="w-full h-full object-cover" alt="Admin" />
+                   <div className="w-10 h-10 bg-white rounded-full flex-shrink-0 flex items-center justify-center border border-gray-300 overflow-hidden p-0.5">
+                     <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${item.title}&backgroundColor=ffffff`} className="w-full h-full object-cover" alt="Admin" />
                    </div>
                    <div className="flex-1">
                      <div className="flex justify-between w-full mb-1">
-                       <h4 className="font-bold text-black text-[12px]">{item.title}</h4>
-                       <span className="text-[9px] text-gray-400 font-semibold">{item.time}</span>
+                       <h4 className="font-bold text-black text-[12px]">{item.title || "NOTICE"}</h4>
+                       <span className="text-[9px] text-gray-400 font-semibold">{item.created_at}</span>
                      </div>
                      <p className="text-[10px] font-bold text-gray-700 leading-tight">
-                       Each Notices sending by Admin will appear here, even students issue notices send by them will appear here
+                       {item.message}
                      </p>
                    </div>
                  </div>
                ))}
+               {notices.length === 0 && (
+                 <div className="text-gray-400 text-sm text-center py-4">No notices found.</div>
+               )}
             </div>
           </div>
 
@@ -115,22 +209,25 @@ const Students = () => {
                {/* Admin Form */}
                <div className="flex-1 flex flex-col gap-3">
                  <div className="relative">
-                   <select className="border border-gray-300 rounded p-2 text-[11px] font-semibold text-gray-500 w-full outline-none bg-white appearance-none">
-                     <option>Select Admin</option>
+                   <select value={selectedAdmin} onChange={(e) => setSelectedAdmin(e.target.value)} className="border border-gray-300 rounded p-2 text-[11px] font-semibold text-gray-500 w-full outline-none bg-white appearance-none">
+                     <option value="">Select Admin</option>
+                     <option value="1">Admin 1</option>
+                     <option value="2">Admin 2</option>
                    </select>
                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500">
                      <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
                    </div>
                  </div>
-                 <input type="text" placeholder="Subject" className="border border-gray-300 rounded p-2 text-[11px] font-semibold w-full outline-none placeholder-gray-400" />
-                 <textarea placeholder="Type here..." className="border border-gray-300 rounded p-2 text-[11px] font-semibold w-full h-[60px] outline-none resize-none placeholder-gray-400"></textarea>
+                 <input type="text" placeholder="Subject" value={adminIssueSubject} onChange={(e) => setAdminIssueSubject(e.target.value)} className="border border-gray-300 rounded p-2 text-[11px] font-semibold w-full outline-none placeholder-gray-400" />
+                 <textarea placeholder="Type here..." value={adminIssueMsg} onChange={(e) => setAdminIssueMsg(e.target.value)} className="border border-gray-300 rounded p-2 text-[11px] font-semibold w-full h-[60px] outline-none resize-none placeholder-gray-400"></textarea>
                  
-                 <div className="border-2 border-dashed border-gray-300 rounded p-2.5 flex items-center justify-center gap-2 cursor-pointer hover:bg-gray-50">
-                    <span className="text-[12px] font-bold text-gray-700">Select Attachment</span>
-                    <FaRegImage className="text-gray-500 text-sm" />
-                 </div>
+                 <label className="border-2 border-dashed border-gray-300 rounded p-2.5 flex items-center justify-center gap-2 cursor-pointer hover:bg-gray-50">
+                    <span className="text-[12px] font-bold text-gray-700 truncate">{adminIssueFile ? adminIssueFile.name : 'Select Attachment'}</span>
+                    <FaRegImage className="text-gray-500 text-sm flex-shrink-0" />
+                    <input type="file" className="hidden" onChange={(e) => setAdminIssueFile(e.target.files[0])} />
+                 </label>
                  
-                 <button className="bg-[#7C85A3] text-white py-2 rounded text-[12px] flex items-center justify-center gap-2 font-bold hover:bg-[#68708c] transition-colors mt-1">
+                 <button onClick={handleRaiseIssueAdmin} className="bg-[#7C85A3] text-white py-2 rounded text-[12px] flex items-center justify-center gap-2 font-bold hover:bg-[#68708c] transition-colors mt-1">
                     Send To Admin
                     <FaPaperPlane className="text-[10px]" />
                  </button>
@@ -139,22 +236,24 @@ const Students = () => {
                {/* Teacher Form */}
                <div className="flex-1 flex flex-col gap-3">
                  <div className="relative">
-                   <select className="border border-gray-300 rounded p-2 text-[11px] font-semibold text-gray-500 w-full outline-none bg-white appearance-none">
-                     <option>Select Teacher</option>
+                   <select value={selectedTeacher} onChange={(e) => setSelectedTeacher(e.target.value)} className="border border-gray-300 rounded p-2 text-[11px] font-semibold text-gray-500 w-full outline-none bg-white appearance-none">
+                     <option value="">Select Teacher</option>
+                     {teachersList.map((t, i) => <option key={i} value={t.id}>{t.name}</option>)}
                    </select>
                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500">
                      <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
                    </div>
                  </div>
-                 <input type="text" placeholder="Subject" className="border border-gray-300 rounded p-2 text-[11px] font-semibold w-full outline-none placeholder-gray-400" />
-                 <textarea placeholder="Type here..." className="border border-gray-300 rounded p-2 text-[11px] font-semibold w-full h-[60px] outline-none resize-none placeholder-gray-400"></textarea>
+                 <input type="text" placeholder="Subject" value={teacherIssueSubject} onChange={(e) => setTeacherIssueSubject(e.target.value)} className="border border-gray-300 rounded p-2 text-[11px] font-semibold w-full outline-none placeholder-gray-400" />
+                 <textarea placeholder="Type here..." value={teacherIssueMsg} onChange={(e) => setTeacherIssueMsg(e.target.value)} className="border border-gray-300 rounded p-2 text-[11px] font-semibold w-full h-[60px] outline-none resize-none placeholder-gray-400"></textarea>
                  
-                 <div className="border-2 border-dashed border-gray-300 rounded p-2.5 flex items-center justify-center gap-2 cursor-pointer hover:bg-gray-50">
-                    <span className="text-[12px] font-bold text-gray-700">Select Attachment</span>
-                    <FaRegImage className="text-gray-500 text-sm" />
-                 </div>
+                 <label className="border-2 border-dashed border-gray-300 rounded p-2.5 flex items-center justify-center gap-2 cursor-pointer hover:bg-gray-50">
+                    <span className="text-[12px] font-bold text-gray-700 truncate">{teacherIssueFile ? teacherIssueFile.name : 'Select Attachment'}</span>
+                    <FaRegImage className="text-gray-500 text-sm flex-shrink-0" />
+                    <input type="file" className="hidden" onChange={(e) => setTeacherIssueFile(e.target.files[0])} />
+                 </label>
                  
-                 <button className="bg-[#7C85A3] text-white py-2 rounded text-[12px] flex items-center justify-center gap-2 font-bold hover:bg-[#68708c] transition-colors mt-1">
+                 <button onClick={handleRaiseIssueTeacher} className="bg-[#7C85A3] text-white py-2 rounded text-[12px] flex items-center justify-center gap-2 font-bold hover:bg-[#68708c] transition-colors mt-1">
                     Send To Teacher
                     <FaPaperPlane className="text-[10px]" />
                  </button>
@@ -179,24 +278,41 @@ const Students = () => {
               </button>
             </div>
             
-            <div className="p-4 pt-0 flex-1">
-              <div className="bg-white border border-gray-300 p-5 h-full flex flex-col space-y-4">
-                 {[
-                   { name: 'Team Barcelona', url: 'https://meet.jit.st........................' },
-                   { name: 'Team Uhud', url: 'https://meet.jit.st........................' },
-                   { name: 'Team Fukrey', url: 'https://meet.jit.st........................' },
-                   { name: 'Team Muziris', url: 'https://meet.jit.st........................' }
-                 ].map((item, i) => (
-                    <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-1 border-b sm:border-none border-gray-100 pb-3 sm:pb-0 last:border-0 last:pb-0">
-                       <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-1 sm:gap-2 w-full sm:w-auto overflow-hidden">
-                          <span className="font-bold text-black text-[13px] whitespace-nowrap">{item.name}</span>
-                          <span className="text-[#007BFF] text-[13px] tracking-widest font-semibold truncate w-full sm:w-auto">'{item.url}'</span>
-                       </div>
-                       <button className="bg-[#586734] text-white px-5 py-1.5 text-[12px] font-semibold hover:bg-[#4a572c] transition-colors w-full sm:w-auto mt-2 sm:mt-0">
-                         Join Now
-                       </button>
-                    </div>
-                 ))}
+            <div className="p-4 pt-0 flex-1 overflow-y-auto">
+              <div className="bg-white border border-gray-300 p-5 h-full flex flex-col space-y-4 rounded">
+                 {activeTabRight === 'Links' ? (
+                   links.length > 0 ? links.map((item, i) => (
+                      <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-1 border-b sm:border-none border-gray-100 pb-3 sm:pb-0 last:border-0 last:pb-0">
+                         <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-1 sm:gap-2 w-full sm:w-auto overflow-hidden">
+                            <span className="font-bold text-black text-[13px] whitespace-nowrap">{item.name}</span>
+                            <span className="text-[#007BFF] text-[13px] tracking-widest font-semibold truncate w-full sm:w-auto">'{item.link}'</span>
+                         </div>
+                         <button onClick={() => window.open(item.link, '_blank')} className="bg-[#586734] text-white px-5 py-1.5 text-[12px] font-semibold hover:bg-[#4a572c] transition-colors w-full sm:w-auto mt-2 sm:mt-0">
+                           Join Now
+                         </button>
+                      </div>
+                   )) : (
+                     <div className="text-gray-400 text-sm text-center py-4">No links found.</div>
+                   )
+                 ) : (
+                   <div>
+                     <h4 className="font-bold text-[14px] text-black mb-4">Quran Recitation</h4>
+                     <div className="flex flex-col gap-3">
+                       {leaderboard.map((item, i) => (
+                         <div key={i} className="flex items-center gap-4 border border-gray-100 shadow-sm rounded px-4 py-3">
+                           <div className="relative w-12 h-12 flex-shrink-0 flex items-center justify-center">
+                              <span className="absolute pb-2 flex justify-center items-center font-bold text-yellow-600 z-10 text-[14px]">{i + 1}</span>
+                              <FaTrophy className="text-yellow-400 w-full h-full drop-shadow pb-1" />
+                              <div className="absolute bottom-0 w-8 h-2 bg-blue-800 rounded self-center"></div>
+                           </div>
+                           <div className="font-bold text-[16px] text-black">
+                             {item.rank}: {item.name}
+                           </div>
+                         </div>
+                       ))}
+                     </div>
+                   </div>
+                 )}
               </div>
             </div>
           </div>

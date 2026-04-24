@@ -1,15 +1,21 @@
 import React, { useEffect, useState } from "react";
 import API from "../API/axiosConfig";
 import Sidemenu from "./Sidemenu";
+import { FaPlus, FaMicrophone, FaVideo, FaFilePdf, FaPaperPlane, FaDownload } from 'react-icons/fa';
 
 const mockStudent = {
-  name: "",
-  phone: "",
-  class: "",
-  email: "",
+  name: "Raihan Raza",
+  phone: "9556842525",
+  class: "IX",
+  rollNo: "01",
 };
 
-const mockAssignments = [];
+const mockAssignments = [
+  { subject: 'English', title: 'Essay Writing', description: '1. Write an essay on our beloved Prophet Muhammad(PBUH) in 100 words.' },
+  { subject: 'History', title: 'Home Work', description: '1. Write aal question answers from the chapter 1 task no, 3 and read the passages.' },
+  { subject: 'Maths', title: 'PDF Assignment', download_url: '#' },
+  { subject: 'Arabic', title: 'PDF Assignment', download_url: '#' },
+];
 
 const Assignment = () => {
   const useMock = false;
@@ -57,101 +63,109 @@ const Assignment = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F2EBD9] flex items-center justify-center">
-        <div className="text-gray-700">Loading...</div>
+      <div className="min-h-screen bg-[#EBE5D9] flex items-center justify-center">
+        <div className="text-gray-700 font-bold">Loading...</div>
       </div>
     );
   }
 
   return (
-    <div className="flex h-screen">
+    <div className="flex h-screen bg-[#EBE5D9] font-['Poppins',sans-serif] overflow-hidden">
       <Sidemenu />
 
-      <main className="overflow-x-auto flex-1 h-screen bg-white">
-        <div className="bg-[#F0EADC] min-h-screen pb-[30px] text-gray-800">
-          {/* ✅ Responsive Student Header Card */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4  ">
-            <div className="flex items-center sm:mt-0 mt-2 sm:mb-0 mb-1 gap-4">
-              <img
-                src={student.photo || "/men.png"}
-                alt="student"
-                className="sm:w-[40px] sm:h-[51px] w-[64px]  h-[84px] ml-[15px] sm:mt-[10px] sm:ml-[30px] sm:pb-[4px] object-cover rounded-xl sm:rounded-full"
-              />
-              <div className="flex flex-col justify-center sm:mt-[2px] sm:gap-[300px]   sm:flex-row">
-                <div>
-                  <p className="sm:text-sm text-xs font-[poppins] font-semibold capitalize">
-                    Name: {student.name}
-                  </p>
-                  <p className="sm:text-sm text-xs font-[poppins] font-semibold capitalize">
-                    Class: {student.class || student.class_id}
-                  </p>
-                </div>
-                <div>
-                  <p className="sm:text-sm text-xs font-[poppins] font-semibold capitalize">
-                    Roll No: {student.rollNo}
-                  </p>
-                  <p className="sm:text-sm text-xs font-[poppins] font-semibold capitalize">
-                    Ph No: {student.phone}
-                  </p>
-                </div>
+      <main className="flex-1 p-6 lg:p-8 overflow-y-auto w-full">
+        {/* Header Information */}
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8 mb-8">
+          <div className="flex flex-col items-center">
+            <div className="relative w-[85px] h-[85px] rounded-full border border-gray-500 bg-[#EBE5D9] flex items-center justify-center p-1">
+              <div className="w-full h-full bg-white rounded-full overflow-hidden border border-gray-200">
+                <img src={student.photo || "https://api.dicebear.com/7.x/avataaars/svg?seed=Student1&backgroundColor=ffffff"} alt="Profile" className="w-full h-full object-cover" />
+              </div>
+              <div className="absolute bottom-0 right-0 w-[26px] h-[26px] rounded-full border border-gray-400 bg-white flex items-center justify-center shadow-sm cursor-pointer hover:bg-gray-50 text-gray-500 font-light">
+                 <FaPlus className="text-[10px]" />
               </div>
             </div>
+            <div className="mt-2 w-16 h-2 bg-white rounded-full shadow-sm"></div>
           </div>
-
-          <div className="border-b mb-6 border-[#A3A68A]" />
-
-          {/* Title */}
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 className="text-3xl sm:text-4xl font-bold font-['Poppins'] mb-6 text-center sm:text-left">
-              ASSIGNMENT
-            </h1>
-
-            {/* Assignment Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {assignments.map((a, index) => (
-                <div
-                  key={index}
-                  className="bg-transparent border border-black rounded-md overflow-hidden"
-                >
-                  {/* Header */}
-                  <div className="flex justify-between items-center bg-[#C4CFB2] px-4 py-2 font-semibold text-sm sm:text-base">
-                    <div>{a.subject}</div>
-                    <div>{a.title}</div>
-                  </div>
-
-                  {/* Description */}
-                  <div className="bg-white p-4 border-t border-gray-200 min-h-[80px]">
-                    {a.description ? (
-                      <p className="text-sm leading-relaxed">{a.description}</p>
-                    ) : (
-                      <p className="text-sm text-gray-600">
-                        No text task. See PDF below.
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Download Button */}
-                  <div className="px-4 py-3">
-                    {a.download_url ? (
-                      <a
-                        href={`http://192.168.1.5:5000${a.download_url}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block w-full text-center text-white font-semibold px-4 py-2 rounded-md bg-[#0A66C2] hover:opacity-90"
-                      >
-                        Download ⬇️
-                      </a>
-                    ) : (
-                      <div className="h-2" />
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-10" />
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 md:gap-x-24 gap-y-3 md:gap-y-6 text-black font-bold text-[14px] sm:text-[16px] text-center md:text-left mt-2 md:mt-4">
+             <div>Name : {student.name || 'Raihan Raza'}</div>
+             <div>Roll no : {student.rollNo || '01'}</div>
+             <div>Class : {student.class || 'IX'}</div>
+             <div>Ph No: {student.phone || '9556842525'}</div>
           </div>
         </div>
+
+        <div className="border-b border-[#A3A68A] mb-8" />
+
+        <div className="max-w-5xl mx-auto">
+          <h1 className="text-[28px] sm:text-[32px] font-bold text-black mb-6 uppercase">
+            ASSIGNMENT
+          </h1>
+
+          {/* Assignment Section */}
+          <div className="bg-white border border-gray-400 rounded overflow-hidden mb-8 shadow-sm">
+             <div className="bg-[#C8D1B7] px-6 py-3 border-b border-gray-400">
+               <h2 className="text-[18px] font-bold text-black uppercase">ASSIGNMENT</h2>
+             </div>
+             
+             <div className="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+               {assignments.map((a, index) => (
+                 <div key={index} className="bg-white border border-gray-200 shadow-sm rounded flex flex-col overflow-hidden min-h-[140px]">
+                   <div className="flex justify-between items-center px-4 py-3 border-b border-gray-200">
+                     <span className="font-bold text-black text-[14px]">{a.subject}</span>
+                     <span className="font-bold text-black text-[14px]">{a.title}</span>
+                   </div>
+                   
+                   {a.description ? (
+                     <div className="px-4 py-4 flex-1">
+                       <p className="text-[13px] text-black font-semibold leading-relaxed">
+                         {a.description}
+                       </p>
+                     </div>
+                   ) : (
+                     <div className="flex-1 flex flex-col justify-end">
+                       <button onClick={() => a.download_url && window.open(`http://192.168.1.5:5000${a.download_url}`, '_blank')} className="bg-[#0A5699] text-white w-full py-3 font-semibold text-[13px] flex items-center justify-center gap-2 hover:bg-[#08457a] transition-colors mt-4">
+                          Download <FaDownload className="text-sm" />
+                       </button>
+                     </div>
+                   )}
+                 </div>
+               ))}
+             </div>
+          </div>
+
+          {/* Submission Section */}
+          <div className="bg-[#F0F0F0] border border-gray-400 rounded overflow-hidden shadow-sm">
+             <div className="bg-[#C8D1B7] px-6 py-3 border-b border-gray-400">
+               <h2 className="text-[18px] font-bold text-black uppercase">SUBMISSION</h2>
+             </div>
+             
+             <div className="p-6 sm:p-8 flex flex-col items-center">
+                <div className="w-full max-w-2xl bg-white rounded border border-gray-200 h-[120px] sm:h-[180px] flex items-center justify-center mb-6">
+                   <span className="text-gray-300 font-bold text-[18px]">Preview</span>
+                </div>
+                
+                <div className="flex flex-wrap justify-center gap-3 mb-4">
+                   <button className="bg-[#5F6B45] text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 hover:bg-[#4d5738] transition-colors shadow-sm">
+                     Voice <FaMicrophone />
+                   </button>
+                   <button className="bg-[#5F6B45] text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 hover:bg-[#4d5738] transition-colors shadow-sm">
+                     Video <FaVideo />
+                   </button>
+                   <button className="bg-[#5F6B45] text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 hover:bg-[#4d5738] transition-colors shadow-sm">
+                     File <FaFilePdf />
+                   </button>
+                </div>
+                
+                <button className="bg-[#0A5699] text-white px-10 py-2.5 rounded text-[14px] font-semibold flex items-center gap-2 hover:bg-[#08457a] transition-colors shadow-sm w-full sm:w-auto justify-center sm:min-w-[250px]">
+                   Send To Homework <FaPaperPlane />
+                </button>
+             </div>
+          </div>
+        </div>
+        
+        <div className="pb-10"></div>
       </main>
     </div>
   );
