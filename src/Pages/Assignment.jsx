@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+/* eslint-disable no-unused-vars */
+import React, { useEffect, useState, useRef } from "react";
 import API from "../API/axiosConfig";
 import Sidemenu from "./Sidemenu";
 import { FaPlus, FaMicrophone, FaVideo, FaFilePdf, FaPaperPlane, FaDownload } from 'react-icons/fa';
@@ -17,9 +18,30 @@ const mockAssignments = [
   { subject: 'Arabic', title: 'PDF Assignment', download_url: '#' },
 ];
 
+const LiveVideo = ({ stream }) => {
+  const videoRef = useRef(null);
+  
+  useEffect(() => {
+    if (videoRef.current && stream) {
+      videoRef.current.srcObject = stream;
+    }
+  }, [stream]);
+
+  return (
+    <video 
+      ref={videoRef} 
+      autoPlay 
+      muted 
+      playsInline 
+      className="max-h-[300px] w-full object-contain bg-black rounded" 
+    />
+  );
+};
+
 const Assignment = () => {
   const useMock = false;
   const [student, setStudent] = useState({
+    id: "",
     name: "",
     phone: "",
     class: "",
@@ -27,6 +49,18 @@ const Assignment = () => {
   });
   const [assignments, setAssignments] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  // Submission States
+  const [file, setFile] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState(null);
+  const [fileType, setFileType] = useState(null); // 'audio', 'video', 'file'
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordingType, setRecordingType] = useState(null); // 'audio', 'video'
+
+  const mediaRecorderRef = useRef(null);
+  const streamRef = useRef(null);
+  const chunksRef = useRef([]);
 
   useEffect(() => {
     if (useMock) {
@@ -45,8 +79,6 @@ const Assignment = () => {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
         });
 
-        //console.log("Fetched assignments:", assignmentsRes.data);
-
         setAssignments(assignmentsRes.data);
         setStudent(assignmentsRes.data.student || mockStudent);
         setAssignments(assignmentsRes.data.assignments || mockAssignments);
@@ -60,6 +92,132 @@ const Assignment = () => {
     };
     fetchData();
   }, [useMock]);
+
+  useEffect(() => {
+    return () => {
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach(track => track.stop());
+      }
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+      }
+    };
+  }, [previewUrl]);
+
+  const startRecording = async (type) => {
+    try {
+      const constraints = type === 'video' ? { video: true, audio: true } : { audio: true };
+      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      streamRef.current = stream;
+
+      const mediaRecorder = new MediaRecorder(stream);
+      mediaRecorderRef.current = mediaRecorder;
+      chunksRef.current = [];
+      
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) {
+          chunksRef.current.push(e.data);
+        }
+      };
+
+      mediaRecorder.onstop = () => {
+        const mimeType = mediaRecorder.mimeType || (type === 'video' ? 'video/webm' : 'audio/webm');
+        const blob = new Blob(chunksRef.current, { type: mimeType });
+        
+        // Backend only allows 'pdf', 'mp3', 'wav', 'mp4', 'mov'. We use mp4 for video and mp3 for audio.
+        const ext = type === 'video' ? "mp4" : "mp3";
+        const fileObj = new File([blob], `recording.${ext}`, { type: blob.type });
+        setFile(fileObj);
+        setPreviewUrl(URL.createObjectURL(blob));
+        setFileType(type);
+        setRecordingType(null);
+        
+        if (streamRef.current) {
+          streamRef.current.getTracks().forEach(track => track.stop());
+          streamRef.current = null;
+        }
+      };
+
+      // Request data every 250ms to ensure chunks are collected
+      mediaRecorder.start(250);
+      setIsRecording(true);
+      setRecordingType(type);
+      setFile(null);
+      setPreviewUrl(null);
+      setFileType(type);
+
+    } catch (err) {
+      console.error("Error accessing media devices.", err);
+      alert("Could not access camera or microphone. Please allow permissions.");
+    }
+  };
+
+  const stopRecording = () => {
+    if (mediaRecorderRef.current && isRecording) {
+      // Request final data before stopping
+      try {
+        mediaRecorderRef.current.requestData();
+      } catch (e) {
+        console.error("Error requesting data:", e);
+      }
+      mediaRecorderRef.current.stop();
+      setIsRecording(false);
+    }
+  };
+
+  const handleFileChange = (e) => {
+    const selectedFile = e.target.files[0];
+    if (selectedFile) {
+      setFile(selectedFile);
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      setPreviewUrl(URL.createObjectURL(selectedFile));
+      setFileType('file');
+      setIsRecording(false);
+      setRecordingType(null);
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach(track => track.stop());
+        streamRef.current = null;
+      }
+    }
+  };
+
+  const handleSubmit = async () => {
+    if (!file) {
+      alert("Please record audio/video or select a file to submit.");
+      return;
+    }
+    
+    try {
+      setSubmitting(true);
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('student_name', student.name || '');
+      
+      // Append student_id if available (using localStorage or student object)
+      const studentId = student.id || localStorage.getItem('user_id') || localStorage.getItem('student_id');
+      if (studentId) {
+        formData.append('student_id', studentId);
+      }
+      
+      // assignment_id is optional as per backend
+      
+      await API.post("/api/student/upload-homework", formData, {
+        headers: { 
+          'Content-Type': 'multipart/form-data',
+          Authorization: `Bearer ${localStorage.getItem("token")}` 
+        },
+      });
+      alert("Homework submitted successfully!");
+      setFile(null);
+      setPreviewUrl(null);
+      setFileType(null);
+    } catch (err) {
+      console.error("Error submitting homework:", err);
+      alert("Failed to submit homework.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   if (loading) {
     return (
@@ -142,24 +300,57 @@ const Assignment = () => {
              </div>
              
              <div className="p-6 sm:p-8 flex flex-col items-center">
-                <div className="w-full max-w-2xl bg-white rounded border border-gray-200 h-[120px] sm:h-[180px] flex items-center justify-center mb-6">
-                   <span className="text-gray-300 font-bold text-[18px]">Preview</span>
+                <div className="w-full max-w-2xl bg-white rounded border border-gray-200 min-h-[180px] p-4 flex items-center justify-center mb-6 relative">
+                   {recordingType === 'video' ? (
+                      <LiveVideo stream={streamRef.current} />
+                   ) : previewUrl ? (
+                     fileType === 'video' ? (
+                       <video src={previewUrl} controls playsInline className="max-h-[300px] w-full object-contain bg-black rounded" />
+                     ) : fileType === 'audio' ? (
+                       <audio src={previewUrl} controls className="w-full max-w-md" />
+                     ) : (
+                       <div className="flex flex-col items-center">
+                         <FaFilePdf className="text-6xl text-gray-400 mb-4" />
+                         <span className="text-gray-600 font-medium text-center break-all">{file?.name}</span>
+                       </div>
+                     )
+                   ) : recordingType === 'audio' ? (
+                     <div className="flex flex-col items-center text-red-500 animate-pulse">
+                        <FaMicrophone className="text-5xl mb-2" />
+                        <span className="font-bold">Recording Audio...</span>
+                     </div>
+                   ) : (
+                     <span className="text-gray-300 font-bold text-[18px]">Preview</span>
+                   )}
                 </div>
                 
                 <div className="flex flex-wrap justify-center gap-3 mb-4">
-                   <button className="bg-[#5F6B45] text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 hover:bg-[#4d5738] transition-colors shadow-sm">
-                     Voice <FaMicrophone />
+                   <button 
+                     onClick={() => isRecording && recordingType === 'audio' ? stopRecording() : startRecording('audio')}
+                     disabled={isRecording && recordingType === 'video'}
+                     className={`${isRecording && recordingType === 'audio' ? 'bg-red-600 hover:bg-red-700' : 'bg-[#5F6B45] hover:bg-[#4d5738]'} disabled:opacity-50 text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 transition-colors shadow-sm`}
+                   >
+                     {isRecording && recordingType === 'audio' ? 'Stop Voice' : 'Voice'} <FaMicrophone />
                    </button>
-                   <button className="bg-[#5F6B45] text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 hover:bg-[#4d5738] transition-colors shadow-sm">
-                     Video <FaVideo />
+                   <button 
+                     onClick={() => isRecording && recordingType === 'video' ? stopRecording() : startRecording('video')}
+                     disabled={isRecording && recordingType === 'audio'}
+                     className={`${isRecording && recordingType === 'video' ? 'bg-red-600 hover:bg-red-700' : 'bg-[#5F6B45] hover:bg-[#4d5738]'} disabled:opacity-50 text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 transition-colors shadow-sm`}
+                   >
+                     {isRecording && recordingType === 'video' ? 'Stop Video' : 'Video'} <FaVideo />
                    </button>
-                   <button className="bg-[#5F6B45] text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 hover:bg-[#4d5738] transition-colors shadow-sm">
+                   <label className={`bg-[#5F6B45] text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 hover:bg-[#4d5738] transition-colors shadow-sm ${isRecording ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}>
                      File <FaFilePdf />
-                   </button>
+                     <input type="file" className="hidden" onChange={handleFileChange} disabled={isRecording} />
+                   </label>
                 </div>
                 
-                <button className="bg-[#0A5699] text-white px-10 py-2.5 rounded text-[14px] font-semibold flex items-center gap-2 hover:bg-[#08457a] transition-colors shadow-sm w-full sm:w-auto justify-center sm:min-w-[250px]">
-                   Send To Homework <FaPaperPlane />
+                <button 
+                  onClick={handleSubmit} 
+                  disabled={submitting || isRecording || !file} 
+                  className="bg-[#0A5699] text-white px-10 py-2.5 rounded text-[14px] font-semibold flex items-center gap-2 hover:bg-[#08457a] disabled:opacity-50 transition-colors shadow-sm w-full sm:w-auto justify-center sm:min-w-[250px]"
+                >
+                   {submitting ? 'Submitting...' : 'Send To Homework'} <FaPaperPlane />
                 </button>
              </div>
           </div>
@@ -172,3 +363,4 @@ const Assignment = () => {
 };
 
 export default Assignment;
+
