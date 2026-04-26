@@ -48,12 +48,12 @@ const Login2 = () => {
           localStorage.setItem("user_Id", res.data.user_id);
           localStorage.setItem("student_Id", res.data.student_id);
 
-          setTimeout(() => navigate("/dashboard"), 600);
+          setTimeout(() => navigate("/student"), 600);
         } else if (res.data.role === "staff") {
           localStorage.setItem("user_Id", res.data.user_id);
           localStorage.setItem("teacher_Id", res.data.teacher_id);
 
-          setTimeout(() => navigate("/teacherdetails"), 600);
+          setTimeout(() => navigate("/teacher"), 600);
         } else if (res.data.role === "admin") {
           localStorage.setItem(
             "adminInfo",
@@ -63,7 +63,7 @@ const Login2 = () => {
             })
           );
 
-          setTimeout(() => navigate("/registerstudent"), 600);
+          setTimeout(() => navigate("/admin"), 600);
         }
       } else {
         setLoading(false);
