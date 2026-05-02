@@ -79,7 +79,7 @@ const DashBoard = () => {
             </div>
           </div>
 
-          <div className="border-b mb-[30px] border-[#A3A68A]" />
+          <div className="border-b sm:mt-[5.7px] mb-[30px] border-[#A3A68A]" />
 
           {/* Personal Info */}
           <section className="rounded-[10px] border border-[#576238] mx-[30px] mb-6">

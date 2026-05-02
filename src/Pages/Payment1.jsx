@@ -117,7 +117,7 @@ const Payment1 = () => {
             </div>
           </div>
 
-          <div className="border-b sm:mt-0 mt-2 mb-[30px] border-[#A3A68A] max-sm:mb-4"></div>
+          <div className="border-b sm:mt-[5.7px] mt-2 mb-[30px] border-[#A3A68A] max-sm:mb-4"></div>
 
           {/* PAGE TITLE */}
           <h2 className="text-black text-5xl font-semibold capitalize mb-[30px] ml-[35px] max-sm:text-2xl max-sm:ml-2 max-sm:text-center">

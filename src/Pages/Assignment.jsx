@@ -1,8 +1,14 @@
- 
 import React, { useEffect, useState, useRef } from "react";
 import API from "../API/axiosConfig";
 import Sidemenu from "./Sidemenu";
-import { FaPlus, FaMicrophone, FaVideo, FaFilePdf, FaPaperPlane, FaDownload } from 'react-icons/fa';
+import {
+  FaPlus,
+  FaMicrophone,
+  FaVideo,
+  FaFilePdf,
+  FaPaperPlane,
+  FaDownload,
+} from "react-icons/fa";
 
 const mockStudent = {
   name: "Raihan Raza",
@@ -12,15 +18,25 @@ const mockStudent = {
 };
 
 const mockAssignments = [
-  { subject: 'English', title: 'Essay Writing', description: '1. Write an essay on our beloved Prophet Muhammad(PBUH) in 100 words.' },
-  { subject: 'History', title: 'Home Work', description: '1. Write aal question answers from the chapter 1 task no, 3 and read the passages.' },
-  { subject: 'Maths', title: 'PDF Assignment', download_url: '#' },
-  { subject: 'Arabic', title: 'PDF Assignment', download_url: '#' },
+  {
+    subject: "English",
+    title: "Essay Writing",
+    description:
+      "1. Write an essay on our beloved Prophet Muhammad(PBUH) in 100 words.",
+  },
+  {
+    subject: "History",
+    title: "Home Work",
+    description:
+      "1. Write aal question answers from the chapter 1 task no, 3 and read the passages.",
+  },
+  { subject: "Maths", title: "PDF Assignment", download_url: "#" },
+  { subject: "Arabic", title: "PDF Assignment", download_url: "#" },
 ];
 
 const LiveVideo = ({ stream }) => {
   const videoRef = useRef(null);
-  
+
   useEffect(() => {
     if (videoRef.current && stream) {
       videoRef.current.srcObject = stream;
@@ -28,12 +44,12 @@ const LiveVideo = ({ stream }) => {
   }, [stream]);
 
   return (
-    <video 
-      ref={videoRef} 
-      autoPlay 
-      muted 
-      playsInline 
-      className="max-h-[300px] w-full object-contain bg-black rounded" 
+    <video
+      ref={videoRef}
+      autoPlay
+      muted
+      playsInline
+      className="max-h-[300px] w-full object-contain bg-black rounded"
     />
   );
 };
@@ -96,7 +112,7 @@ const Assignment = () => {
   useEffect(() => {
     return () => {
       if (streamRef.current) {
-        streamRef.current.getTracks().forEach(track => track.stop());
+        streamRef.current.getTracks().forEach((track) => track.stop());
       }
       if (previewUrl) {
         URL.revokeObjectURL(previewUrl);
@@ -106,14 +122,15 @@ const Assignment = () => {
 
   const startRecording = async (type) => {
     try {
-      const constraints = type === 'video' ? { video: true, audio: true } : { audio: true };
+      const constraints =
+        type === "video" ? { video: true, audio: true } : { audio: true };
       const stream = await navigator.mediaDevices.getUserMedia(constraints);
       streamRef.current = stream;
 
       const mediaRecorder = new MediaRecorder(stream);
       mediaRecorderRef.current = mediaRecorder;
       chunksRef.current = [];
-      
+
       mediaRecorder.ondataavailable = (e) => {
         if (e.data && e.data.size > 0) {
           chunksRef.current.push(e.data);
@@ -121,19 +138,23 @@ const Assignment = () => {
       };
 
       mediaRecorder.onstop = () => {
-        const mimeType = mediaRecorder.mimeType || (type === 'video' ? 'video/webm' : 'audio/webm');
+        const mimeType =
+          mediaRecorder.mimeType ||
+          (type === "video" ? "video/webm" : "audio/webm");
         const blob = new Blob(chunksRef.current, { type: mimeType });
-        
+
         // Backend only allows 'pdf', 'mp3', 'wav', 'mp4', 'mov'. We use mp4 for video and mp3 for audio.
-        const ext = type === 'video' ? "mp4" : "mp3";
-        const fileObj = new File([blob], `recording.${ext}`, { type: blob.type });
+        const ext = type === "video" ? "mp4" : "mp3";
+        const fileObj = new File([blob], `recording.${ext}`, {
+          type: blob.type,
+        });
         setFile(fileObj);
         setPreviewUrl(URL.createObjectURL(blob));
         setFileType(type);
         setRecordingType(null);
-        
+
         if (streamRef.current) {
-          streamRef.current.getTracks().forEach(track => track.stop());
+          streamRef.current.getTracks().forEach((track) => track.stop());
           streamRef.current = null;
         }
       };
@@ -145,7 +166,6 @@ const Assignment = () => {
       setFile(null);
       setPreviewUrl(null);
       setFileType(type);
-
     } catch (err) {
       console.error("Error accessing media devices.", err);
       alert("Could not access camera or microphone. Please allow permissions.");
@@ -171,11 +191,11 @@ const Assignment = () => {
       setFile(selectedFile);
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       setPreviewUrl(URL.createObjectURL(selectedFile));
-      setFileType('file');
+      setFileType("file");
       setIsRecording(false);
       setRecordingType(null);
       if (streamRef.current) {
-        streamRef.current.getTracks().forEach(track => track.stop());
+        streamRef.current.getTracks().forEach((track) => track.stop());
         streamRef.current = null;
       }
     }
@@ -186,25 +206,28 @@ const Assignment = () => {
       alert("Please record audio/video or select a file to submit.");
       return;
     }
-    
+
     try {
       setSubmitting(true);
       const formData = new FormData();
-      formData.append('file', file);
-      formData.append('student_name', student.name || '');
-      
+      formData.append("file", file);
+      formData.append("student_name", student.name || "");
+
       // Append student_id if available (using localStorage or student object)
-      const studentId = student.id || localStorage.getItem('user_id') || localStorage.getItem('student_id');
+      const studentId =
+        student.id ||
+        localStorage.getItem("user_id") ||
+        localStorage.getItem("student_id");
       if (studentId) {
-        formData.append('student_id', studentId);
+        formData.append("student_id", studentId);
       }
-      
+
       // assignment_id is optional as per backend
-      
+
       await API.post("/api/student/upload-homework", formData, {
-        headers: { 
-          'Content-Type': 'multipart/form-data',
-          Authorization: `Bearer ${localStorage.getItem("token")}` 
+        headers: {
+          "Content-Type": "multipart/form-data",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
       });
       alert("Homework submitted successfully!");
@@ -231,131 +254,220 @@ const Assignment = () => {
     <div className="flex h-screen bg-[#EBE5D9] font-['Poppins',sans-serif] overflow-hidden">
       <Sidemenu />
 
-      <main className="flex-1 p-6 lg:p-8 overflow-y-auto w-full">
-        {/* Header Information */}
-        <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8 mb-8">
-          <div className="flex flex-col items-center">
-            <div className="relative w-[85px] h-[85px] rounded-full border border-gray-500 bg-[#EBE5D9] flex items-center justify-center p-1">
-              <div className="w-full h-full bg-white rounded-full overflow-hidden border border-gray-200">
-                <img src={student.photo || "https://api.dicebear.com/7.x/avataaars/svg?seed=Student1&backgroundColor=ffffff"} alt="Profile" className="w-full h-full object-cover" />
+      <main className="flex-1 overflow-y-auto w-full bg-[#EBE5D9]">
+        {/* ===== Desktop Header ===== */}
+        <div className="hidden sm:block">
+          <div className="flex flex-row gap-[30px]">
+            <img
+              src={student.photo || "/men.png"}
+              className="w-[40px] h-[51px] mt-[10px] ml-[30px] pb-[4px] object-cover rounded-full"
+              alt="student"
+            />
+
+            <div className="flex items-center justify-center  mt-[2px] gap-[300px]">
+              <div>
+                <p className="text-black text-sm font-semibold font-['Poppins'] capitalize">
+                  Name: {student.name}
+                </p>
+                <p className="text-black text-sm font-semibold font-['Poppins'] capitalize">
+                  Class: {student.class || student.class_id}
+                </p>
               </div>
-              <div className="absolute bottom-0 right-0 w-[26px] h-[26px] rounded-full border border-gray-400 bg-white flex items-center justify-center shadow-sm cursor-pointer hover:bg-gray-50 text-gray-500 font-light">
-                 <FaPlus className="text-[10px]" />
+              <div>
+                <p className="text-black text-sm font-semibold font-['Poppins'] capitalize">
+                  RollNo: {student.rollNo}
+                </p>
+                <p className="text-black text-sm font-semibold font-['Poppins'] capitalize">
+                  Ph No: {student.phone}
+                </p>
               </div>
             </div>
-            <div className="mt-2 w-16 h-2 bg-white rounded-full shadow-sm"></div>
           </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 md:gap-x-24 gap-y-3 md:gap-y-6 text-black font-bold text-[14px] sm:text-[16px] text-center md:text-left mt-2 md:mt-4">
-             <div>Name : {student.name || 'Raihan Raza'}</div>
-             <div>Roll no : {student.rollNo || '01'}</div>
-             <div>Class : {student.class || 'IX'}</div>
-             <div>Ph No: {student.phone || '9556842525'}</div>
-          </div>
+          <div className="border-b mb-[30px] sm:mt-[5.7px] border-[#A3A68A]"></div>
         </div>
 
-        <div className="border-b border-[#A3A68A] mb-8" />
+        {/* ===== Mobile Header ===== */}
+        <div className="block sm:hidden px-3 py-2">
+          <div className="flex items-center mb-3">
+            <img
+              src={student.photo || "/men.png"}
+              alt="Student"
+              className="w-[64px] h-[84px] rounded-xl object-cover"
+            />
+            <div className="ml-4 text-left">
+              <p className="text-[#000] font-semibold font-[poppins] text-xs">
+                Name: {student.name}
+              </p>
+              <p className="font-semibold font-[poppins] text-xs">
+                Class: {student.class || student.class_id}
+              </p>
+              <p className="font-semibold font-[poppins] text-xs">
+                Ph No: {student.phone}
+              </p>
+              <p className="font-semibold font-[poppins] text-xs">
+                Roll No: {student.rollNo}
+              </p>
+            </div>
+          </div>
 
-        <div className="max-w-5xl mx-auto">
-          <h1 className="text-[28px] sm:text-[32px] font-bold text-black mb-6 uppercase">
+          <div className="border border-[#A3A68A] -mx-3 mb-[15px]"></div>
+        </div>
+
+        <div className="w-full lg:w-[1110px] lg:max-w-none mx-auto px-6 lg:px-0">
+          <h1 className="text-[28px] sm:text-[32px] font-[poppins] font-semibold text-black mb-6 uppercase">
             ASSIGNMENT
           </h1>
 
           {/* Assignment Section */}
-          <div className="bg-white border border-gray-400 rounded overflow-hidden mb-8 shadow-sm">
-             <div className="bg-[#C8D1B7] px-6 py-3 border-b border-gray-400">
-               <h2 className="text-[18px] font-bold text-black uppercase">ASSIGNMENT</h2>
-             </div>
-             
-             <div className="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-               {assignments.map((a, index) => (
-                 <div key={index} className="bg-white border border-gray-200 shadow-sm rounded flex flex-col overflow-hidden min-h-[140px]">
-                   <div className="flex justify-between items-center px-4 py-3 border-b border-gray-200">
-                     <span className="font-bold text-black text-[14px]">{a.subject}</span>
-                     <span className="font-bold text-black text-[14px]">{a.title}</span>
-                   </div>
-                   
-                   {a.description ? (
-                     <div className="px-4 py-4 flex-1">
-                       <p className="text-[13px] text-black font-semibold leading-relaxed">
-                         {a.description}
-                       </p>
-                     </div>
-                   ) : (
-                     <div className="flex-1 flex flex-col justify-end">
-                       <button onClick={() => a.download_url && window.open(`http://192.168.1.5:5000${a.download_url}`, '_blank')} className="bg-[#0A5699] text-white w-full py-3 font-semibold text-[13px] flex items-center justify-center gap-2 hover:bg-[#08457a] transition-colors mt-4">
-                          Download <FaDownload className="text-sm" />
-                       </button>
-                     </div>
-                   )}
-                 </div>
-               ))}
-             </div>
+          <div className="bg-white border border-gray-400 rounded overflow-hidden mb-8 shadow-sm lg:h-[359px] flex flex-col">
+            <div className="bg-[#C8D1B7] px-6 py-3 border-b border-gray-400">
+              <h2 className="text-[18px] font-[poppins] font-semibold text-black uppercase">
+                ASSIGNMENT
+              </h2>
+            </div>
+
+            <div className="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2  gap-4 sm:gap-6 flex-1 overflow-y-auto">
+              {assignments.map((a, index) => (
+                <div
+                  key={index}
+                  className="bg-white border border-gray-200 shadow-sm rounded flex flex-col overflow-hidden min-h-[140px]"
+                >
+                  <div className="flex justify-between items-center px-4 py-3 border-b border-gray-200">
+                    <span className="font-bold text-black text-[14px]">
+                      {a.subject}
+                    </span>
+                    <span className="font-bold text-black text-[14px]">
+                      {a.title}
+                    </span>
+                  </div>
+
+                  {a.description ? (
+                    <div className="px-4 py-4 flex-1">
+                      <p className="text-[13px] text-black font-semibold leading-relaxed">
+                        {a.description}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="flex-1 flex flex-col justify-end">
+                      <button
+                        onClick={() =>
+                          a.download_url &&
+                          window.open(
+                            `http://192.168.1.5:5000${a.download_url}`,
+                            "_blank",
+                          )
+                        }
+                        className="bg-[#0A5699] text-white w-full py-3 font-[poppins] font-semibold text-[13px] flex items-center justify-center gap-2 hover:bg-[#08457a] transition-colors mt-4"
+                      >
+                        Download <FaDownload className="text-sm" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Submission Section */}
-          <div className="bg-[#F0F0F0] border border-gray-400 rounded overflow-hidden shadow-sm">
-             <div className="bg-[#C8D1B7] px-6 py-3 border-b border-gray-400">
-               <h2 className="text-[18px] font-bold text-black uppercase">SUBMISSION</h2>
-             </div>
-             
-             <div className="p-6 sm:p-8 flex flex-col items-center">
-                <div className="w-full max-w-2xl bg-white rounded border border-gray-200 min-h-[180px] p-4 flex items-center justify-center mb-6 relative">
-                   {recordingType === 'video' ? (
-                      <LiveVideo stream={streamRef.current} />
-                   ) : previewUrl ? (
-                     fileType === 'video' ? (
-                       <video src={previewUrl} controls playsInline className="max-h-[300px] w-full object-contain bg-black rounded" />
-                     ) : fileType === 'audio' ? (
-                       <audio src={previewUrl} controls className="w-full max-w-md" />
-                     ) : (
-                       <div className="flex flex-col items-center">
-                         <FaFilePdf className="text-6xl text-gray-400 mb-4" />
-                         <span className="text-gray-600 font-medium text-center break-all">{file?.name}</span>
-                       </div>
-                     )
-                   ) : recordingType === 'audio' ? (
-                     <div className="flex flex-col items-center text-red-500 animate-pulse">
-                        <FaMicrophone className="text-5xl mb-2" />
-                        <span className="font-bold">Recording Audio...</span>
-                     </div>
-                   ) : (
-                     <span className="text-gray-300 font-bold text-[18px]">Preview</span>
-                   )}
-                </div>
-                
-                <div className="flex flex-wrap justify-center gap-3 mb-4">
-                   <button 
-                     onClick={() => isRecording && recordingType === 'audio' ? stopRecording() : startRecording('audio')}
-                     disabled={isRecording && recordingType === 'video'}
-                     className={`${isRecording && recordingType === 'audio' ? 'bg-red-600 hover:bg-red-700' : 'bg-[#5F6B45] hover:bg-[#4d5738]'} disabled:opacity-50 text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 transition-colors shadow-sm`}
-                   >
-                     {isRecording && recordingType === 'audio' ? 'Stop Voice' : 'Voice'} <FaMicrophone />
-                   </button>
-                   <button 
-                     onClick={() => isRecording && recordingType === 'video' ? stopRecording() : startRecording('video')}
-                     disabled={isRecording && recordingType === 'audio'}
-                     className={`${isRecording && recordingType === 'video' ? 'bg-red-600 hover:bg-red-700' : 'bg-[#5F6B45] hover:bg-[#4d5738]'} disabled:opacity-50 text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 transition-colors shadow-sm`}
-                   >
-                     {isRecording && recordingType === 'video' ? 'Stop Video' : 'Video'} <FaVideo />
-                   </button>
-                   <label className={`bg-[#5F6B45] text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 hover:bg-[#4d5738] transition-colors shadow-sm ${isRecording ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}>
-                     File <FaFilePdf />
-                     <input type="file" className="hidden" onChange={handleFileChange} disabled={isRecording} />
-                   </label>
-                </div>
-                
-                <button 
-                  onClick={handleSubmit} 
-                  disabled={submitting || isRecording || !file} 
-                  className="bg-[#0A5699] text-white px-10 py-2.5 rounded text-[14px] font-semibold flex items-center gap-2 hover:bg-[#08457a] disabled:opacity-50 transition-colors shadow-sm w-full sm:w-auto justify-center sm:min-w-[250px]"
+          <div className="bg-[#F0F0F0] border border-gray-400 rounded overflow-hidden shadow-sm lg:h-[450px] flex flex-col">
+            <div className="bg-[#C8D1B7] px-6 py-3 border-b border-gray-400">
+              <h2 className="text-[18px] font-[poppins] font-semibold text-black uppercase">
+                SUBMISSION
+              </h2>
+            </div>
+
+            <div className="p-6 sm:p-8 flex flex-col items-center flex-1 overflow-y-auto">
+              <div className="w-full max-w-2xl bg-white rounded border border-gray-200 min-h-[180px] p-4 flex items-center justify-center mb-6 relative">
+                {recordingType === "video" ? (
+                  <LiveVideo stream={streamRef.current} />
+                ) : previewUrl ? (
+                  fileType === "video" ? (
+                    <video
+                      src={previewUrl}
+                      controls
+                      playsInline
+                      className="max-h-[300px] w-full object-contain bg-black rounded"
+                    />
+                  ) : fileType === "audio" ? (
+                    <audio
+                      src={previewUrl}
+                      controls
+                      className="w-full max-w-md"
+                    />
+                  ) : (
+                    <div className="flex flex-col items-center">
+                      <FaFilePdf className="text-6xl text-gray-400 mb-4" />
+                      <span className="text-gray-600 font-medium text-center break-all">
+                        {file?.name}
+                      </span>
+                    </div>
+                  )
+                ) : recordingType === "audio" ? (
+                  <div className="flex flex-col items-center text-red-500 animate-pulse">
+                    <FaMicrophone className="text-5xl mb-2" />
+                    <span className="font-bold">Recording Audio...</span>
+                  </div>
+                ) : (
+                  <span className="text-gray-300 font-bold text-[18px]">
+                    Preview
+                  </span>
+                )}
+              </div>
+
+              <div className="flex flex-wrap justify-center gap-3 mb-4">
+                <button
+                  onClick={() =>
+                    isRecording && recordingType === "audio"
+                      ? stopRecording()
+                      : startRecording("audio")
+                  }
+                  disabled={isRecording && recordingType === "video"}
+                  className={`${isRecording && recordingType === "audio" ? "bg-red-600 hover:bg-red-700" : "bg-[#5F6B45] hover:bg-[#4d5738]"} disabled:opacity-50 text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 transition-colors shadow-sm`}
                 >
-                   {submitting ? 'Submitting...' : 'Send To Homework'} <FaPaperPlane />
+                  {isRecording && recordingType === "audio"
+                    ? "Stop Voice"
+                    : "Voice"}{" "}
+                  <FaMicrophone />
                 </button>
-             </div>
+                <button
+                  onClick={() =>
+                    isRecording && recordingType === "video"
+                      ? stopRecording()
+                      : startRecording("video")
+                  }
+                  disabled={isRecording && recordingType === "audio"}
+                  className={`${isRecording && recordingType === "video" ? "bg-red-600 hover:bg-red-700" : "bg-[#5F6B45] hover:bg-[#4d5738]"} disabled:opacity-50 text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 transition-colors shadow-sm`}
+                >
+                  {isRecording && recordingType === "video"
+                    ? "Stop Video"
+                    : "Video"}{" "}
+                  <FaVideo />
+                </button>
+                <label
+                  className={`bg-[#5F6B45] text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 hover:bg-[#4d5738] transition-colors shadow-sm ${isRecording ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
+                >
+                  File <FaFilePdf />
+                  <input
+                    type="file"
+                    className="hidden"
+                    onChange={handleFileChange}
+                    disabled={isRecording}
+                  />
+                </label>
+              </div>
+
+              <button
+                onClick={handleSubmit}
+                disabled={submitting || isRecording || !file}
+                className="bg-[#0A5699] text-white px-10 py-2.5 rounded text-[14px] font-semibold flex items-center gap-2 hover:bg-[#08457a] disabled:opacity-50 transition-colors shadow-sm w-full sm:w-auto justify-center sm:min-w-[250px]"
+              >
+                {submitting ? "Submitting..." : "Send To Homework"}{" "}
+                <FaPaperPlane />
+              </button>
+            </div>
           </div>
         </div>
-        
+
         <div className="pb-10"></div>
       </main>
     </div>
@@ -363,4 +475,3 @@ const Assignment = () => {
 };
 
 export default Assignment;
-

@@ -120,7 +120,7 @@ const Attendance = () => {
               </div>
             </div>
           </div>
-          <div className="border-b mb-[30px] border-[#A3A68A]"></div>
+          <div className="border-b mb-[30px] sm:mt-[5.7px] border-[#A3A68A]"></div>
 
           {/* Title */}
           <div className="justify-between items-center flex flex-row">

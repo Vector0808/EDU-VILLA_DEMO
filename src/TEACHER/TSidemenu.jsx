@@ -45,6 +45,7 @@ const TSidemenu = () => {
             to="/teacherselfat"
           />
           <NavItem img="/money-transfer-78 1.svg" label="Salary" to="/salary" />
+          <NavItem img={<img src="/Bug 2 1.svg" alt="" className=" mr- ml-1.5" />} label="Student Submission" to="/submission" />
         </div>
 
         <div className="space-y-2 p-3">
@@ -76,6 +77,7 @@ const TSidemenu = () => {
           <MobileIcon to="/teacherassign" img="/Bug 2 1.svg" />
           <MobileIcon to="/teacherselfat" img="/calendar-55 1.svg" />
           <MobileIcon to="/salary" img="/money-transfer-78 1.svg" />
+          <MobileIcon to="/submission" img="/Bug 2 1.svg" />
         </div>
 
         <div className="flex flex-col gap-3 items-center">

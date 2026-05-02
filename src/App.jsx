@@ -31,6 +31,7 @@ import TeacherDetails from "./TEACHER/TeacherDetails";
 import TeacherSelfat from "./TEACHER/TeacherSelfat";
 import Tsidemenu from "./TEACHER/TSidemenu";
 import Teacher from "./TEACHER/Teacher"; 
+import Submission from "./TEACHER/Submission";
 
 //student components
 import Academic from "./Pages/Academic";
@@ -186,6 +187,7 @@ const { id } = useParams();
         <Route path="/teacherselfat" element={<TeacherSelfat />} />
         <Route path="/tsidemenu" element={<Tsidemenu />} /> 
         <Route path="/teacher" element={<Teacher />} />  
+        <Route path="/submission" element={<Submission />} />  
         {/* Student Routes */}
         <Route path="/academic" element={<Academic />} /> //redesign
         <Route path="/assignment" element={<Assignment />} />

@@ -83,7 +83,7 @@ const Academic = () => {
               </div>
             </div>
 
-            <div className="border-b -mx-10 sm:mt-0 mt-1 mb-[30px] border-[#A3A68A] max-sm:mb-4"></div>
+            <div className="border-b -mx-10 sm:mt-[5.7px] mt-1 mb-[30px] border-[#A3A68A] max-sm:mb-4"></div>
 
             {/* Grades Section */}
             <div>
