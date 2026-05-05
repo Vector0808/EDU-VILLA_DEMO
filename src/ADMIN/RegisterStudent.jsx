@@ -158,7 +158,7 @@ const RegisterStudent = () => {
       // Add all form data
       Object.keys(formData).forEach((key) => {
         formPayload.append(key, formData[key]);
-      });
+      }); 
 
       formPayload.append("classname", selectedClass);
 
@@ -240,7 +240,7 @@ const RegisterStudent = () => {
               </div>
             </div>
           </div>
-          <div className="border-b-2 border-[#576238]  -mx-8 mb-[30px] "></div>
+          <div className="border-b-2 border-[#576238] mt-[16px] -mx-8 mb-[30px]  "></div>
 
           {/* Error Message */}
           {error && (

@@ -134,18 +134,18 @@ const TeacherAttendance = () => {
     }
   };
 
-  if (loading)
-    return (
-      <div className="p-6 flex justify-center items-center bg-[#f5eddd] w-full h-screen">
-        Loading details...
-      </div>
-    );
+  // if (loading)
+  //   return (
+  //     <div className="p-6 flex justify-center items-center bg-[#f5eddd] w-full h-screen">
+  //       Loading details...
+  //     </div>
+  //   );
   console.log("Attendance state:", attendance);
 
   return (
     <div className="flex w-auto h-screen">
       <TSidemenu />
-
+ 
       {/* 🖥️ Desktop View */}
       <main className="hidden md:block overflow-x-auto flex-1 w-full h-screen bg-white">
         <div className="bg-[#f5eddd] min-h-screen pb-[30px] text-gray-800">
@@ -169,7 +169,7 @@ const TeacherAttendance = () => {
             </div>
           </div>
 
-          <div className="border-b mb-[30px] mt-[2px] border-[#A3A68A]" />
+          <div className="border-b mb-[30px] mt-[6px] border-[#A3A68A]" />
 
           {/* Filters */}
           <div className="ml-[32px] mb-[19.5px] flex gap-4 items-center">

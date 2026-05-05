@@ -17,7 +17,7 @@ const months = [
   "September",
   "October",
   "November",
-  "December",
+  "December", 
 ];
 
 const Salary = () => {
@@ -77,7 +77,7 @@ const Salary = () => {
             </div>
           </div>
 
-          <div className="border-b mb-[30px] mt-[2px] border-[#A3A68A]"></div>
+          <div className="border-b mb-[30px] mt-[6px] border-[#A3A68A]"></div>
 
           {/* Stats */}
           <div className="flex gap-6 mb-6 ml-[30px]">

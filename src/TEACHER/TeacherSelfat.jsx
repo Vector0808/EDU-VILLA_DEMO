@@ -31,7 +31,7 @@ const TeacherSelfat = () => {
           date: r.date,
           status: r.status.toLowerCase(),
         }));
-
+ 
         setAttendanceData(formatted);
         setAttendancePercentage(parseFloat(data.percentage.replace("%", "")));
         setTeacher({
@@ -86,7 +86,7 @@ const TeacherSelfat = () => {
               </p>
             </div>
           </div>
-          <div className="border-b -mx-0.25 mb-[30px] mt-[2px] border-[#A3A68A]"></div>
+          <div className="border-b -mx-0.25 mb-[30px] mt-[6px] border-[#A3A68A]"></div>
 
           {/* Title */}
           <div className="justify-between items-center flex flex-row">

@@ -186,11 +186,11 @@ const CheckInClass = () => {
         console.error("Fee fetch error:", err.response?.data || err);
       }
     };
-
+ 
     fetchFeeDetails();
   }, [selectedMonth, student]);
  
-  if (!student) return <div>Loading...</div>;
+  // if (!student) return <div>Loading...</div>;
 
   return (
     <div className=" mx-  flex h-screen ">

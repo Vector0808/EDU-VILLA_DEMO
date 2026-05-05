@@ -10,7 +10,7 @@ const CheckInTeacher = () => {
   const { teacher_id } = useParams();
   const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
 
-  useEffect(() => {
+  useEffect(() => { 
     const ID = teacher_id || localStorage.getItem("teacher_Id");
     // Fetch teachers list from backend
     API.get("/api/admin/teachers/list") // Replace with actual endpoint

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import TSidemenu from './TSidemenu';
 import { FaEdit } from 'react-icons/fa';
 import { IoEyeOutline } from "react-icons/io5";
+import { Image as ImageIcon, Mic, Video, FileText } from 'lucide-react';
 import API from '../API/axiosConfig';
 
 const Submission = () => {
@@ -17,43 +18,77 @@ const Submission = () => {
     });
 
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const resProfile = await API.get('/api/teachers/profile');
-                setTeacher(resProfile.data);
-            } catch (error) {
-                console.error("Failed to fetch teacher profile:", error);
+    const fetchData = async () => {
+        try {
+            const resProfile = await API.get('/api/teachers/profile');
+            setTeacher(resProfile.data);
+        } catch (error) {
+            console.error("Failed to fetch teacher profile:", error);
+
+            // ✅ Dummy teacher data
+            setTeacher({
+                name: "Rahul Sharma",
+                phone: "9876543210",
+                email: "rahul.sharma@gmail.com",
+                photo: "/men.png",
+            });
+        }
+
+        try {
+            const resSubmissions = await API.get('/api/teachers/student-submissions');
+            const data = resSubmissions.data;
+            const subs = data.submissions || [];
+            setSubmissions(subs);
+
+            if (data.teacher) {
+                setTeacher(prev => ({
+                    ...prev,
+                    name: data.teacher.fullName || prev.name,
+                    phone: data.teacher.mobile || prev.phone,
+                    email: data.teacher.email || prev.email,
+                }));
             }
 
-            try {
-                const resSubmissions = await API.get('/api/teachers/student-submissions');
-                const data = resSubmissions.data;
-                const subs = data.submissions || [];
-                setSubmissions(subs);
-
-                if (data.teacher) {
-                    setTeacher(prev => ({
-                        ...prev,
-                        name: data.teacher.fullName || prev.name,
-                        phone: data.teacher.mobile || prev.phone,
-                        email: data.teacher.email || prev.email,
-                    }));
-                }
-
-                const uniqueClasses = [...new Set(subs.map(s => s.class))].filter(Boolean);
-                if (uniqueClasses.length > 0) {
-                    setTabs(uniqueClasses);
-                    setActiveTab(uniqueClasses[0]);
-                } else {
-                    setTabs(['Class 1']);
-                    setActiveTab('Class 1');
-                }
-            } catch (error) {
-                console.error("Failed to fetch submissions:", error);
+            const uniqueClasses = [...new Set(subs.map(s => s.class))].filter(Boolean);
+            if (uniqueClasses.length > 0) {
+                setTabs(uniqueClasses);
+                setActiveTab(uniqueClasses[0]);
+            } else {
+                setTabs(['Class 1']);
+                setActiveTab('Class 1');
             }
-        };
-        fetchData();
-    }, []);
+        } catch (error) {
+            console.error("Failed to fetch submissions:", error);
+
+            // ✅ Dummy submissions
+            const dummySubs = [
+                { student_name: "Aman Khan", class: "Class 1", file_url: "https://example.com/file1.pdf", file_type: "application/pdf" },
+                { student_name: "Riya Singh", class: "Class 1", file_url: "https://example.com/file2.mp4", file_type: "video/mp4" },
+                { student_name: "Arjun Das", class: "Class 2", file_url: "https://example.com/file3.mpeg", file_type: "audio/mpeg" },
+                { student_name: "Sneha Roy", class: "Class 2", file_url: "https://example.com/file4.png", file_type: "image/png" },
+                { student_name: "Imran Ali", class: "Class 3", file_url: "https://example.com/file5.pdf", file_type: "application/pdf" },
+                { student_name: "Pooja Kumari", class: "Class 3", file_url: "https://example.com/file6.mp4", file_type: "video/mp4" },
+            ];
+
+            setSubmissions(dummySubs);
+
+            const uniqueClasses = [...new Set(dummySubs.map(s => s.class))];
+            setTabs(uniqueClasses);
+            setActiveTab(uniqueClasses[0]);
+        }
+    };
+
+    fetchData();
+}, []);
+
+    const getFileIcon = (fileType) => {
+        if (!fileType) return <FileText className="w-5 h-5 text-[#576238]" />;
+        if (fileType.includes("video")) return <Video className="w-5 h-5 text-[#576238]" />;
+        if (fileType.includes("audio")) return <Mic className="w-5 h-5 text-[#576238]" />;
+        if (fileType.includes("image")) return <ImageIcon className="w-5 h-5 text-[#576238]" />;
+        if (fileType.includes("pdf")) return <FileText className="w-5 h-5 text-[#576238]" />;
+        return <FileText className="w-5 h-5 text-[#576238]" />;
+    };
 
     const filteredSubmissions = submissions.filter(s => s.class === activeTab);
     const midPoint = Math.ceil(filteredSubmissions.length / 2);
@@ -130,12 +165,15 @@ const Submission = () => {
                                                 {leftColumn.map((student, index) => (
                                                     <div key={index} className="flex justify-between items-center border border-gray-200 rounded-md p-3 px-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
                                                         <span className="font-bold text-[14px] sm:text-[15px] text-black">{student.student_name}</span>
-                                                        <button 
-                                                            onClick={() => student.file_url && window.open(student.file_url, '_blank')}
-                                                            className="flex items-center gap-2 bg-[#586734] text-white px-4 py-1.5 rounded text-[13px] font-semibold hover:bg-[#4a572c] transition-colors"
-                                                        >
-                                                            View <IoEyeOutline className="text-[16px] sm:text-[18px] mb-[1px]" />
-                                                        </button>
+                                                        <div className="flex items-center gap-4">
+                                                            {getFileIcon(student.file_type)}
+                                                            <button 
+                                                                onClick={() => student.file_url && window.open(student.file_url, '_blank')}
+                                                                className="flex items-center gap-2 bg-[#586734] text-white px-4 py-1.5 rounded text-[13px] font-semibold hover:bg-[#4a572c] transition-colors"
+                                                            >
+                                                                View <IoEyeOutline className="text-[16px] sm:text-[18px] mb-[1px]" />
+                                                            </button>
+                                                        </div>
                                                     </div>
                                                 ))}
                                             </div>
@@ -143,7 +181,7 @@ const Submission = () => {
 
                                         {/* Right Column */}
                                         <div>
-                                            <div className="hidden md:flex justify-between items-center text-[13px] sm:text-[14px] font-bold text-black mb-4 px-2 opacity-0">
+                                            <div className="hidden md:flex justify-between items-center text-[13px] sm:text-[14px] font-bold text-black mb-4 px-2">
                                                 <span>Student Name</span>
                                                 <span>Homework</span>
                                             </div>
@@ -151,18 +189,21 @@ const Submission = () => {
                                                 {rightColumn.map((student, index) => (
                                                     <div key={index} className="flex justify-between items-center border border-gray-200 rounded-md p-3 px-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
                                                         <span className="font-bold text-[14px] sm:text-[15px] text-black">{student.student_name}</span>
-                                                        <button 
-                                                            onClick={() => student.file_url && window.open(student.file_url, '_blank')}
-                                                            className="flex items-center gap-2 bg-[#586734] text-white px-4 py-1.5 rounded text-[13px] font-semibold hover:bg-[#4a572c] transition-colors"
-                                                        >
-                                                            View <IoEyeOutline className="text-[16px] sm:text-[18px] mb-[1px]" />
-                                                        </button>
+                                                        <div className="flex items-center gap-4">
+                                                            {getFileIcon(student.file_type)}
+                                                            <button 
+                                                                onClick={() => student.file_url && window.open(student.file_url, '_blank')}
+                                                                className="flex items-center gap-2 bg-[#586734] text-white px-4 py-1.5 rounded text-[13px] font-semibold hover:bg-[#4a572c] transition-colors"
+                                                            >
+                                                                View <IoEyeOutline className="text-[16px] sm:text-[18px] mb-[1px]" />
+                                                            </button>
+                                                        </div>
                                                     </div>
                                                 ))}
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                </div> 
                             </div>
                         </div>
                     </div>
@@ -232,12 +273,15 @@ const Submission = () => {
                                 {filteredSubmissions.map((student, index) => (
                                     <div key={index} className="flex justify-between items-center border border-gray-200 rounded-md p-2.5 px-3 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
                                         <span className="font-bold text-[13px] sm:text-[15px] text-black">{student.student_name}</span>
-                                        <button 
-                                            onClick={() => student.file_url && window.open(student.file_url, '_blank')}
-                                            className="flex items-center gap-1.5 bg-[#586734] text-white px-3 py-1 rounded text-[12px] font-semibold hover:bg-[#4a572c] transition-colors"
-                                        >
-                                            View <IoEyeOutline className="text-[14px] sm:text-[18px] mb-[1px]" />
-                                        </button>
+                                        <div className="flex items-center gap-3">
+                                            {getFileIcon(student.file_type)}
+                                            <button 
+                                                onClick={() => student.file_url && window.open(student.file_url, '_blank')}
+                                                className="flex items-center gap-1.5 bg-[#586734] text-white px-3 py-1 rounded text-[12px] font-semibold hover:bg-[#4a572c] transition-colors"
+                                            >
+                                                View <IoEyeOutline className="text-[14px] sm:text-[18px] mb-[1px]" />
+                                            </button>
+                                        </div>
                                     </div>
                                 ))}
                             </div>

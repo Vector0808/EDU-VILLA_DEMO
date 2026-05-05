@@ -19,7 +19,7 @@ const UpdateTeacher = () => {
     idMark: "",
     bloodGroup: "",
     village: "",
-    po: "",
+    po: "", 
     ps: "",
     pinCode: "",
     district: "",

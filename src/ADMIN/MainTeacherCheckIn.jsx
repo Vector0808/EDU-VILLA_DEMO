@@ -9,7 +9,7 @@ import { useNavigate } from "react-router-dom";
 import { MdDelete } from "react-icons/md";
 
 import DeleteTeacher from "./DeleteTeacher.jsx";
-
+ 
 const MainTeacherCheckIn = () => {
   const [teacher, setTeacher] = useState({});
   const [active, setActive] = useState(null); // 👈 NEW

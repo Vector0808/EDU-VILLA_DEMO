@@ -78,7 +78,7 @@ const Payment1 = () => {
     }
   };
 
-  if (loading) return <div className="p-6 text-lg">Loading payment details...</div>;
+  // if (loading) return <div className="p-6 text-lg">Loading payment details...</div>;
 
   return (
     <div className="flex h-screen  max-sm:h-auto">

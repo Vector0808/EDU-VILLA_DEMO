@@ -134,7 +134,7 @@ const RegisterTeacher = () => {
       }
 
       const response = await fetch(
-        "https://erp2-0-2.onrender.com",
+        "https://erp2-0-2.onrender.com", 
         {
           method: "POST",
           headers: {
@@ -198,7 +198,7 @@ const RegisterTeacher = () => {
               </div>
             </div>
           </div>
-          <div className="border-b-2 border-[#576238]  -mx-8 mb-[30px] "></div>
+          <div className="border-b-2 border-[#576238] mt-[16px]  -mx-8 mb-[30px] "></div>
 
           {/* Error Message */}
           {error && (

@@ -18,7 +18,7 @@ const UpdateStudent = () => {
     idMark: "",
     bloodGroup: "",
     fatherName: "",
-    occupation: "",
+    occupation: "", 
     village: "",
     po: "",
     ps: "",

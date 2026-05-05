@@ -126,9 +126,12 @@ const Addashboard = () => {
   useEffect(() => {
     const fetchTabData = async () => {
       let endpoint = "";
-      if (activeTab === "Live Classes") endpoint = "/api/admin/dashboard/live-classes";
-      else if (activeTab === "Notices") endpoint = "/api/admin/dashboard/notices";
-      else if (activeTab === "Exam Links") endpoint = "/api/admin/dashboard/exam-links";
+      if (activeTab === "Live Classes")
+        endpoint = "/api/admin/dashboard/live-classes";
+      else if (activeTab === "Notices")
+        endpoint = "/api/admin/dashboard/notices";
+      else if (activeTab === "Exam Links")
+        endpoint = "/api/admin/dashboard/exam-links";
       else if (activeTab === "Competition")
         endpoint = "/api/admin/dashboard/competitions";
 
@@ -156,7 +159,10 @@ const Addashboard = () => {
         const res = await API.get("/api/admin/dashboard/salary-overview");
         const data = res.data;
         if (data) {
-          setSalaryStats({ paid: data.paid_percent ?? 65, dues: data.unpaid_percent ?? 35 });
+          setSalaryStats({
+            paid: data.paid_percent ?? 65,
+            dues: data.unpaid_percent ?? 35,
+          });
           setUnpaidTeachers(data.unpaid_teachers || []);
         }
       } catch (err) {
@@ -194,7 +200,6 @@ const Addashboard = () => {
           setAllLabels(data.analytics.months);
         }
         console.log(data);
-
       } catch (err) {
         console.log("API FAILED", err);
 
@@ -232,7 +237,6 @@ const Addashboard = () => {
   // 🔥 Approvals API CALL
   useEffect(() => {
     const fetchApprovals = async () => {
-      
       const dummyData = [
         { id: 1, student_name: "Alvina Firdos", file_url: "" },
         { id: 2, student_name: "Shagufta Sakahawat", file_url: "" },
@@ -243,7 +247,12 @@ const Addashboard = () => {
 
       try {
         const res = await API.get("/api/admin/dashboard/approvals");
-        if (res.data && res.data.success && res.data.data && res.data.data.length > 0) {
+        if (
+          res.data &&
+          res.data.success &&
+          res.data.data &&
+          res.data.data.length > 0
+        ) {
           setApprovalsData(res.data.data);
         } else {
           // Setting dummy data if API succeeds but data is empty
@@ -261,8 +270,12 @@ const Addashboard = () => {
   const handleApprovalAction = async (action) => {
     if (!selectedApproval) return;
     try {
-      await API.post(`/api/admin/dashboard/approvals/${selectedApproval.id}`, { action });
-      setApprovalsData((prev) => prev.filter((s) => s.id !== selectedApproval.id));
+      await API.post(`/api/admin/dashboard/approvals/${selectedApproval.id}`, {
+        action,
+      });
+      setApprovalsData((prev) =>
+        prev.filter((s) => s.id !== selectedApproval.id),
+      );
       setSelectedApproval(null);
     } catch (err) {
       console.log("Approval Action FAILED", err);
@@ -273,17 +286,15 @@ const Addashboard = () => {
   const allEnrolled = selectedType === "Students" ? studentData : teacherData;
   const allProjected = allEnrolled; // you can change later if backend provides projected
 
-
   const displayLabels = selectedMonth === "Month" ? allLabels : [selectedMonth];
   const monthIndex = allLabels.findIndex(
-  (m) => m.toLowerCase() === selectedMonth.toLowerCase()
-);
+    (m) => m.toLowerCase() === selectedMonth.toLowerCase(),
+  );
 
   const displayProjected =
     selectedMonth === "Month" ? allProjected : [allProjected[monthIndex]];
   const displayEnrolled =
     selectedMonth === "Month" ? allEnrolled : [allEnrolled[monthIndex]];
-   
 
   const enrollmentData = {
     labels: displayLabels,
@@ -308,7 +319,6 @@ const Addashboard = () => {
       },
     ],
   };
-   
 
   const lineOptions = {
     responsive: true,
@@ -344,7 +354,7 @@ const Addashboard = () => {
     totalSalary > 0 ? Math.round((salaryStats.paid / totalSalary) * 100) : 0;
   const duesPercent =
     totalSalary > 0 ? Math.round((salaryStats.dues / totalSalary) * 100) : 0;
-     const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
+  const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
 
   return (
     <div className="flex h-screen bg-[#F0EADC] font-['Poppins']">
@@ -356,7 +366,7 @@ const Addashboard = () => {
           <h1 className="text-3xl font-bold text-[#586734]">DASHBOARD</h1>
 
           <div className="flex items-center gap-3">
-              <div className="flex items-center  space-x-[15px]">
+            <div className="flex items-center  space-x-[15px]">
               <div className="bg-green-900 text-white w-[40px] h-[40px] rounded-full flex items-center justify-center">
                 👤
               </div>
@@ -459,9 +469,9 @@ const Addashboard = () => {
                   </div>
                 </div>
 
-                <div className="flex-1 relative">
+                <div className="flex-1 relative min-h-0">
                   <Chart
-                  key={selectedType + selectedMonth}  
+                    key={selectedType + selectedMonth}
                     type="bar"
                     data={enrollmentData}
                     options={lineOptions}
@@ -608,11 +618,11 @@ const Addashboard = () => {
             <div className="w-[58%] bg-white rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-gray-100 flex flex-col h-[300px] overflow-hidden">
               <div className="flex bg-[#F8F6FC] rounded-t-xl text-[12px] font-bold text-gray-500 overflow-x-auto no-scrollbar shrink-0">
                 {["Live Classes", "Notices", "Exam Links", "Competition"].map(
-                  (tab) => (
+                  (tab, idx, arr) => (
                     <div
                       key={tab}
                       onClick={() => setActiveTab(tab)}
-                      className={`px-6 py-3.5 cursor-pointer text-center w-1/4 transition-colors ${activeTab === tab ? "bg-[#C4B5FD] text-gray-800" : "hover:bg-gray-100"}`}
+                      className={`px-6 py-3.5 cursor-pointer text-center w-1/4 transition-colors ${activeTab === tab ? "bg-[#C4B5FD] text-gray-800" : "hover:bg-gray-100"} ${idx !== arr.length - 1 ? "border-r-[2px] border-gray-300" : ""}`}
                     >
                       {tab}
                     </div>
@@ -633,7 +643,7 @@ const Addashboard = () => {
                         href={item.link || "#"}
                         className="flex-1 text-center text-blue-500 text-[11px] font-medium hover:underline px-4 truncate"
                       >
-                      {item.message || "View Details"}
+                        {item.message || "View Details"}
                       </a>
                       <button className="bg-[#586734] text-white px-5 py-1.5 rounded-md text-xs font-bold shadow-sm hover:opacity-90 shrink-0 w-24">
                         {activeTab === "Live Classes" ? "Join Now" : "View"}
@@ -777,7 +787,9 @@ const Addashboard = () => {
                         <div className="w-[28%] font-semibold text-black pl-2 truncate pr-2">
                           {r.student_name}
                         </div>
-                        <div className="w-[20%] text-gray-600 truncate pr-2">{r.class}</div>
+                        <div className="w-[20%] text-gray-600 truncate pr-2">
+                          {r.class}
+                        </div>
                         <div className="w-[20%] text-gray-600">{r.time}</div>
                         <div className="w-[17%] text-gray-800 font-medium">
                           ₹{parseInt(r.amount).toLocaleString()}
@@ -825,7 +837,7 @@ const Addashboard = () => {
                           {r.student_name}
                         </div>
                         <div className="w-20 flex justify-center">
-                          <button 
+                          <button
                             onClick={() => setSelectedApproval(r)}
                             className="border border-gray-200 bg-white text-gray-600 rounded px-2.5 py-1 flex items-center gap-1.5 text-[9px] shadow-sm hover:bg-gray-50 font-bold transition-colors"
                           >
@@ -852,39 +864,50 @@ const Addashboard = () => {
           <div className="bg-white rounded-xl shadow-xl w-[90%] max-w-[450px] overflow-hidden flex flex-col">
             <div className="px-5 py-4 border-b border-gray-100 flex justify-between items-center bg-[#F8F6FC]">
               <h3 className="font-bold text-gray-700">Approval Details</h3>
-              <button onClick={() => setSelectedApproval(null)} className="text-gray-400 hover:text-gray-600 font-bold text-xl leading-none">
+              <button
+                onClick={() => setSelectedApproval(null)}
+                className="text-gray-400 hover:text-gray-600 font-bold text-xl leading-none"
+              >
                 &times;
               </button>
             </div>
-            
+
             <div className="p-5 flex flex-col gap-4">
               <div className="flex justify-between items-center text-sm">
                 <span className="text-gray-500">Student Name:</span>
-                <span className="font-bold text-black">{selectedApproval.student_name}</span>
+                <span className="font-bold text-black">
+                  {selectedApproval.student_name}
+                </span>
               </div>
-              
+
               <div className="w-full h-[250px] bg-gray-100 rounded-lg flex flex-col items-center justify-center border border-dashed border-gray-300 relative overflow-hidden">
                 {/* Fallback layout if specific file URL isn't defined explicitly */}
                 {selectedApproval.file_url ? (
-                  <img src={selectedApproval.file_url} alt="Payment Proof" className="w-full h-full object-contain" />
+                  <img
+                    src={selectedApproval.file_url}
+                    alt="Payment Proof"
+                    className="w-full h-full object-contain"
+                  />
                 ) : (
                   <>
                     <FaFileInvoice className="text-gray-300 text-5xl mb-2" />
-                    <span className="text-xs text-gray-400 font-medium">Payment Screenshot</span>
+                    <span className="text-xs text-gray-400 font-medium">
+                      Payment Screenshot
+                    </span>
                   </>
                 )}
               </div>
             </div>
 
             <div className="px-5 py-4 bg-gray-50 border-t border-gray-100 flex gap-4">
-              <button 
-                onClick={() => handleApprovalAction('decline')}
+              <button
+                onClick={() => handleApprovalAction("decline")}
                 className="flex-1 bg-white border border-red-500 text-red-500 font-bold py-2 rounded shadow-sm hover:bg-red-50 transition-colors"
               >
                 DECLINE
               </button>
-              <button 
-                onClick={() => handleApprovalAction('accept')}
+              <button
+                onClick={() => handleApprovalAction("accept")}
                 className="flex-1 bg-[#22C55E] text-white font-bold py-2 rounded shadow-sm hover:bg-[#1DA851] transition-colors"
               >
                 ACCEPT

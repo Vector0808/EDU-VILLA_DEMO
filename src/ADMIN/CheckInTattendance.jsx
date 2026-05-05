@@ -12,7 +12,7 @@ const CheckInTattendance = () => {
   const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
   useEffect(() => {
     API.get(`/api/admin/teacher/attendance-lookup?month=${month}`)
-      .then((res) => {
+      .then((res) => { 
         const mappedData = res.data.map((item) => ({
           name: item.teacher_name,
           present: item.present_days,

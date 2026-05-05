@@ -12,7 +12,7 @@ const CheckInfee = () => {
   const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
   const { classname, Id, section } = useParams();
   const printRef = useRef();
-
+ 
   useEffect(() => {
     if (!month || month === "Select Month") return;
     const fetchFees = async () => {

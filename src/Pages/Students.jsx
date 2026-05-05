@@ -1,10 +1,26 @@
+
 /* eslint-disable no-unused-vars */
 import React, { useEffect, useState } from 'react';
 import Sidemenu from './Sidemenu';
 import { FaPlus, FaPaperPlane, FaRegImage, FaTrophy } from 'react-icons/fa';
 import API from '../API/axiosConfig';
 
+const mockStudent = {
+  name: "Raihan Raza",
+  phone: "9556842525",
+  class: "IX",
+  rollNo: "01",
+};
+
 const Students = () => {
+  const useMock = false;
+  const [student, setStudent] = useState({
+    id: "",
+    name: "",
+    phone: "",
+    class: "",
+    rollNo: "",
+  });
   const [activeTabLeft, setActiveTabLeft] = useState('Live Classes');
   const [activeTabRight, setActiveTabRight] = useState('Links');
 
@@ -117,7 +133,7 @@ const Students = () => {
           <div className="flex flex-col items-center">
             <div className="relative w-[85px] h-[85px] rounded-full border border-gray-500 bg-white flex items-center justify-center p-1">
               <div className="w-full h-full bg-white rounded-full overflow-hidden border border-gray-200">
-                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Student1&backgroundColor=ffffff" alt="Profile" className="w-full h-full object-cover" />
+                <img src={student.photo || "https://api.dicebear.com/7.x/avataaars/svg?seed=Student1&backgroundColor=ffffff"} alt="Profile" className="w-full h-full object-cover" />
               </div>
               <div className="absolute bottom-0 right-0 w-[26px] h-[26px] rounded-full border border-gray-400 bg-white flex items-center justify-center shadow-sm cursor-pointer hover:bg-gray-50 text-gray-500 font-light">
                  <FaPlus className="text-[10px]" />
@@ -127,10 +143,10 @@ const Students = () => {
           </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 md:gap-x-24 gap-y-3 md:gap-y-6 text-black font-bold text-[14px] sm:text-[16px] text-center md:text-left">
-             <div>Name : Raihan Raza</div>
-             <div>Roll no : 01</div>
-             <div>Class : IX</div>
-             <div>Ph No: 9556842525</div>
+             <div>Name : {student.name}</div>
+             <div>Roll no : {student.rollNo}</div>
+             <div>Class : {student.class || student.class_id}</div>
+             <div>Ph No: {student.phone}</div>
           </div>
         </div>
 

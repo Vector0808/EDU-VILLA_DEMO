@@ -205,7 +205,7 @@ const ADSidemenu = () => {
               </div>
             </div>
           )}
-        </div>
+        </div> 
 
         <NavItem img={<img src={Fee} alt="notice" className="h-10 w-10" />} label="Notices" to = "/notices" /> 
       </div>

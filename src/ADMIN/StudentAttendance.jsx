@@ -18,7 +18,7 @@ const CheckInattendance = () => {
     );
     const data = res.data;
     setStudentData(data);
-  };
+  }; 
 
   console.log("student ", studentData);
 

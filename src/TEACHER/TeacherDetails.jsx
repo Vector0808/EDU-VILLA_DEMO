@@ -41,12 +41,12 @@ const TeacherDetails = () => {
     fetchTeacher();
   }, []);
 
-  if (loading) return <p className="text-center py-10">Loading...</p>;
+  // if (loading) return <p className="text-center py-10">Loading...</p>;
 
   return (
     <div className="flex w-auto h-screen bg-[#F0EADC] text-gray-800">
       <TSidemenu />
-
+ 
       {/* ===== Desktop Layout ===== */}
       <main className="hidden sm:block flex-1  overflow-x-auto">
         <div className="min-h-screen pb-[30px]">
@@ -69,7 +69,7 @@ const TeacherDetails = () => {
             </div>
           </div>
 
-          <div className="border-b mt-[2px] mb-[30px] border-[#A3A68A]" />
+          <div className="border-b mt-[6px] mb-[30px] border-[#A3A68A]" />
 
           {/* Personal Info */}
           <section className="rounded-[10px] border border-[#576238] mx-[30px] mb-6">

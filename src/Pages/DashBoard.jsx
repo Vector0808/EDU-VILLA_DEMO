@@ -48,7 +48,7 @@ const DashBoard = () => {
     fetchStudent();
   }, [user]);
 
-  if (loading) return <p className="text-center py-10">Loading...</p>;
+  // if (loading) return <p className="text-center py-10">Loading...</p>;
 
   return (
     <div className="flex w-auto h-screen bg-[#F0EADC] text-gray-800">

@@ -8,7 +8,7 @@ const CheckInsalary = () => {
   const { teacher_Id } = useParams();
   const printRef = useRef();
   const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
-
+ 
   useEffect(() => {
     // Inject dummy data first
     const dummyData = [];
