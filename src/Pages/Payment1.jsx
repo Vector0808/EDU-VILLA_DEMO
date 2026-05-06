@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Sidemenu from "./Sidemenu";
 import API from "../API/axiosConfig";
-import { Download } from "lucide-react";
+import { Download, CreditCard, Landmark, ReceiptText, ImagePlus } from "lucide-react";
 
 const Payment1 = () => {
   const [month, setMonth] = useState("");
@@ -17,6 +17,9 @@ const Payment1 = () => {
   });
   const [fees, setFees] = useState({});
   const [loading, setLoading] = useState(false);
+  const [receiptFile, setReceiptFile] = useState(null);
+  const [preview, setPreview] = useState(null);
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     const studentId = localStorage.getItem("student_Id");
@@ -75,6 +78,39 @@ const Payment1 = () => {
     } catch (err) {
       console.error("Payment Error:", err);
       alert("Payment Failed ❌");
+    }
+  };
+
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setReceiptFile(file);
+      setPreview(URL.createObjectURL(file));
+    }
+  };
+
+  const handleUploadReceipt = async () => {
+    if (!receiptFile) return alert("Please select a file first");
+    if (!month) return alert("Please select a month first");
+    
+    setUploading(true);
+    const formData = new FormData();
+    formData.append("receipt", receiptFile);
+    formData.append("month", month);
+    
+    try {
+      const token = localStorage.getItem("token");
+      await API.post("/api/student/payment/upload-receipt", formData, {
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "multipart/form-data" },
+      });
+      alert("Receipt uploaded successfully. Waiting for admin approval.");
+      setReceiptFile(null);
+      setPreview(null);
+    } catch (error) {
+      console.error("Upload error:", error);
+      alert("Failed to upload receipt");
+    } finally {
+      setUploading(false);
     }
   };
 
@@ -142,60 +178,142 @@ const Payment1 = () => {
             </select>
           </div>
 
-          {/* ✅ Fee Breakdown */}
-          <div className="max-w-[600px] max-sm:w-full max-sm:px-3">
+          {/* ✅ TWO COLUMN LAYOUT */}
+          <div className="flex flex-row max-sm:flex-col gap-[50px] w-full mt-[10px]">
+            {/* LEFT SIDE (Table + Buttons) */}
+            <div className="max-w-[600px] w-full max-sm:px-3 flex-shrink-0">
 
-            <table className="w-full text-left border-collapse max-sm:w-full">
-              <thead>
-                <tr>
-                  <th colSpan={2}>
-                    <div className="ml-[30px] mr-[40px] w-[85%] border-b border-[#A09C92] max-sm:ml-0 max-sm:mr-0 max-sm:w-full">
-                      <div className="pb-[10px] text-lg text-black font-semibold max-sm:text-center">
-                        FEE BREAKDOWN
+              <table className="w-full text-left border-collapse max-sm:w-full">
+                <thead>
+                  <tr>
+                    <th colSpan={2}>
+                      <div className="ml-[30px] mr-[40px] w-[85%] border-b border-[#A09C92] max-sm:ml-0 max-sm:mr-0 max-sm:w-full">
+                        <div className="pb-[10px] text-lg text-black font-semibold max-sm:text-center">
+                          FEE BREAKDOWN
+                        </div>
                       </div>
-                    </div>
-                  </th>
-                </tr>
-              </thead>
+                    </th>
+                  </tr>
+                </thead>
 
-              <tbody>
-                {Object.entries(fees).map(([item, amount]) => (
-                  <tr key={item}>
+                <tbody>
+                  {Object.entries(fees).map(([item, amount]) => (
+                    <tr key={item}>
+                      <td colSpan={2}>
+                        <div className="ml-[50px] mr-[40px] w-[80%] border-b border-[#A09C92]
+                        max-sm:ml-0 max-sm:mr-0 max-sm:w-full">
+                          <div className="flex justify-between py-3 text-lg text-black font-semibold max-sm:text-base">
+                            <span>{item}</span>
+                            <span>{amount}</span>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+
+                  <tr>
                     <td colSpan={2}>
-                      <div className="ml-[50px] mr-[40px] w-[80%] border-b border-[#A09C92]
-                      max-sm:ml-0 max-sm:mr-0 max-sm:w-full">
-                        <div className="flex justify-between py-3 text-lg text-black font-semibold max-sm:text-base">
-                          <span>{item}</span>
-                          <span>{amount}</span>
+                      <div className="ml-[50px] mr-[40px] w-[80%] border-[#A09C92] max-sm:ml-0 max-sm:mr-0 max-sm:w-full">
+                        <div className="flex justify-between py-3 text-lg text-black font-bold max-sm:text-base">
+                          <span>TOTAL AMOUNT</span>
+                          <span>{totalAmount}</span>
                         </div>
                       </div>
                     </td>
                   </tr>
-                ))}
+                </tbody>
+              </table>
 
-                {/* TOTAL */}
-                {/*}<tr>
-                  <td colSpan={2}>
-                    <div className="ml-[50px] mr-[50px] w-[80%] max-sm:ml-0 max-sm:mr-0 max-sm:w-full">
-                      <div className="flex justify-between py-3 text-lg text-black font-semibold max-sm:text-base">
-                        <span>TOTAL AMOUNT</span>
-                        <span>{totalAmount}</span>
+              {/* ✅ Payment Buttons */}
+              <div className="flex flex-col gap-4 mt-[20px] ml-[30px] max-sm:ml-0">
+                <button
+                  onClick={handlePayment}
+                  className="w-[539px] h-11 bg-black rounded-[10px] 
+                  flex justify-center items-center text-white font-semibold
+                  max-sm:w-full max-sm:h-12 transition-transform active:scale-95"
+                >
+                  Pay to Indian Account
+                </button>
+
+                <button
+                  onClick={() => alert("UAE Payment integration pending")}
+                  className="w-[539px] h-11 bg-black rounded-[10px] 
+                  flex justify-center items-center text-white font-semibold
+                  max-sm:w-full max-sm:h-12 transition-transform active:scale-95"
+                >
+                  Pay to UAE Account
+                </button>
+
+                {/* Upload Receipt */}
+                <div className="w-[539px] max-sm:w-full">
+                  <label className="w-full h-11 border-2 border-dashed border-[#5A7E8F] bg-[#F0EADC] text-[#415136] font-semibold text-lg flex justify-center items-center rounded-[10px] cursor-pointer hover:bg-black/5 transition-colors">
+                    <input type="file" className="hidden" accept="image/*,.pdf" onChange={handleFileChange} />
+                    Update Receipt <ImagePlus className="ml-2 w-5 h-5 text-[#5A7E8F]" />
+                  </label>
+                  
+                  <p className="text-[10px] text-center text-black font-semibold mt-1 w-full">
+                    Upload the screenshot or receipt of the payment paid directly through any payment app not by our software
+                  </p>
+
+                  {preview && (
+                    <div className="mt-4 flex flex-col items-center border border-gray-300 p-4 rounded-xl bg-white shadow-sm">
+                      <p className="text-sm font-semibold mb-2">Receipt Preview</p>
+                      <img src={preview} alt="Receipt Preview" className="max-h-48 object-contain mb-3 rounded-md border" />
+                      <div className="flex gap-4">
+                        <button 
+                          onClick={() => { setPreview(null); setReceiptFile(null); }} 
+                          className="bg-red-500 text-white px-4 py-2 rounded-md font-semibold hover:bg-red-600 transition-colors"
+                          disabled={uploading}
+                        >
+                          Cancel
+                        </button>
+                        <button 
+                          onClick={handleUploadReceipt} 
+                          className="bg-green-600 text-white px-6 py-2 rounded-md font-semibold hover:bg-green-700 transition-colors flex items-center gap-2"
+                          disabled={uploading}
+                        >
+                          {uploading ? "Uploading..." : "Submit Receipt"}
+                        </button>
                       </div>
                     </div>
-                  </td>
-                </tr>*/}
-              </tbody>
-            </table>
+                  )}
+                </div>
+              </div>
 
-            {/* ✅ Payment Button (Full width on mobile) */}
-            <button
-              onClick={handlePayment}
-              className="mt-[30px] w-[539px] h-11 ml-[30px] bg-black rounded-[10px] 
-              flex justify-center items-center text-white font-semibold
-              max-sm:w-full max-sm:ml-0 max-sm:h-12"
-            >
-              Proceed to Pay ₹ {totalAmount}
-            </button>
+            </div>
+
+            {/* RIGHT SIDE (Animation instead of text) */}
+            <div className="flex-1 flex justify-center items-center max-sm:hidden mr-10 pb-20">
+              <div className="relative w-72 h-72 flex items-center justify-center">
+                {/* Rotating Dashed Circle */}
+                <div className="absolute inset-0 border-[3px] border-dashed border-[#576238] rounded-full animate-[spin_12s_linear_infinite] opacity-40"></div>
+                
+                {/* Floating Icons */}
+                <div className="absolute top-0 -mt-6 animate-bounce">
+                  <div className="bg-white p-3 rounded-full shadow-md border border-gray-200">
+                    <CreditCard className="w-8 h-8 text-[#576238]" />
+                  </div>
+                </div>
+                
+                <div className="absolute bottom-0 -mb-6 animate-bounce delay-150">
+                  <div className="bg-white p-3 rounded-full shadow-md border border-gray-200">
+                    <Landmark className="w-8 h-8 text-[#2E4057]" />
+                  </div>
+                </div>
+
+                <div className="absolute left-0 -ml-6 animate-bounce delay-300">
+                  <div className="bg-white p-3 rounded-full shadow-md border border-gray-200">
+                    <ReceiptText className="w-8 h-8 text-[#145C29]" />
+                  </div>
+                </div>
+
+                {/* Center Content */}
+                <div className="bg-black text-[#F0EADC] w-36 h-36 rounded-full flex flex-col justify-center items-center shadow-2xl animate-pulse">
+                  <span className="font-bold text-lg">PAY FEES</span>
+                  <span className="text-xs mt-1 opacity-80">Online & Offline</span>
+                </div>
+              </div>
+            </div>
 
           </div>
         </div>
