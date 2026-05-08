@@ -50,6 +50,7 @@ import Students from "./Pages/Students";
 import UpdateStudent from "./ADMIN/UpdateStudent";
 import UpdateTeacher from "./ADMIN/UpdateTeacher";
 import Delete from "./ADMIN/Delete";
+import Notices from "./ADMIN/Notices";
 
  
 const App = () => {
@@ -178,6 +179,7 @@ const { id } = useParams();
         <Route path="/updateteacher" element={<UpdateTeacher />} />
         <Route path="/studentattendance/:classname/section/:section" element={<StudentAttendance />} />
         <Route path="/admin" element={<Addashboard />} />
+        <Route path="/notices" element={<Notices />}/>
  
         {/* ...Teacher Routes */}
         <Route path="/salary" element={<Salary />} />

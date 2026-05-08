@@ -1,0 +1,234 @@
+import React from 'react';
+import ADSidemenu from "./ADSidemenu";
+
+const Avatar = () => (
+  <div className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center overflow-hidden bg-gray-50 shrink-0">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#586734" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <circle cx="12" cy="7" r="4" stroke="#586734" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  </div>
+);
+
+const DownloadIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+    <polyline points="7 10 12 15 17 10"></polyline>
+    <line x1="12" y1="15" x2="12" y2="3"></line>
+  </svg>
+);
+
+const TrashIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="3 6 5 6 21 6"></polyline>
+    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+  </svg>
+);
+
+const SendIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="22" y1="2" x2="11" y2="13"></line>
+    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+  </svg>
+);
+
+const ImagePlusIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"></path>
+    <path d="M21 15l-5-5L5 21"></path>
+    <path d="M16 5h6"></path>
+    <path d="M19 2v6"></path>
+    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+  </svg>
+);
+
+const CardHeader = ({ leftTitle, rightTitle, highlightSide }) => {
+  return (
+    <div className="flex justify-between items-center bg-[#EBDCFF] h-[45px] text-base">
+      <div className={`h-full flex items-center px-6 font-semibold ${highlightSide === 'left' ? 'bg-[#CBA4FF] text-[#4A1D96]' : 'text-[#4A1D96]'}`}>
+        {leftTitle}
+      </div>
+      <div className={`h-full flex items-center px-6 font-semibold ${highlightSide === 'right' ? 'bg-[#CBA4FF] text-[#4A1D96]' : 'text-[#4A1D96]'}`}>
+        {rightTitle}
+      </div>
+    </div>
+  )
+}
+
+const IssueCard = ({ title, time, desc, showDelete }) => (
+  <div className="flex border border-gray-200 rounded-md p-4 items-start bg-white">
+    <Avatar />
+    <div className="flex-1 min-w-0 ml-4">
+      <div className="flex justify-between items-center mb-1">
+        <h3 className="font-semibold text-sm text-gray-800 truncate">{title}</h3>
+        <div className="flex items-center gap-3 shrink-0 ml-2">
+          <span className="text-[11px] text-gray-400 font-medium">{time}</span>
+          {showDelete && (
+            <button className="text-gray-500 hover:text-red-500 transition-colors">
+              <TrashIcon />
+            </button>
+          )}
+        </div>
+      </div>
+      <p className="text-[13px] text-gray-600 leading-snug pr-4">{desc}</p>
+    </div>
+  </div>
+);
+
+const DownloadCard = ({ title, showDelete }) => (
+  <div className="flex border border-gray-200 rounded-md p-4 items-center justify-between bg-white">
+    <div className="flex items-center">
+      <Avatar />
+      <h3 className="font-semibold text-sm text-gray-800 ml-4">{title}</h3>
+    </div>
+    <div className="flex items-center gap-4">
+      <button className="flex items-center gap-2 border border-gray-300 px-4 py-1.5 rounded-md text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
+        <DownloadIcon /> Download
+      </button>
+      {showDelete && (
+        <button className="text-gray-500 hover:text-red-500 transition-colors">
+          <TrashIcon />
+        </button>
+      )}
+    </div>
+  </div>
+);
+
+const Notices = () => {
+  const admininfo = JSON.parse(localStorage.getItem("adminInfo")) || { name: 'ADMIN USER', email: 'mdraihanraza@admin.com' };
+
+  return (
+    <div className="mx-auto flex h-screen">
+      <aside className="w-[270px] grid-cols-[270px_1fr] h-screen bg-[#586734] sticky top-0 left-0">
+        <ADSidemenu />
+      </aside>
+
+      <main className="overflow-y-auto w-[100vw] h-screen bg-white">
+        <div className="min-h-screen bg-[#F0EADC] pr-8 pl-4 font-sans pb-10">
+          {/* Header */}
+          <div className="flex pt-[10px] flex-row justify-between items-center mb-[10px]">
+            <h1 className="justify-start text-[#576238] text-4xl font-semibold uppercase">
+              NOTICES
+            </h1>
+
+            <div className="flex items-center space-x-[15px]">
+              <div className="bg-[#586734] text-white w-[40px] h-[40px] rounded-full flex items-center justify-center text-lg">
+                👤
+              </div>
+              <div className="text-sm text-black">
+                <div className="font-semibold uppercase">{admininfo?.name}</div>
+                <div className="text-xs">{admininfo?.email}</div>
+              </div>
+            </div>
+          </div>
+          <div className="border-b-2 border-[#576238] mt-[16px] -mx-8 mb-[30px]"></div>
+
+          {/* Grid Layout */}
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
+            {/* Left Column (Student) */}
+            <div className="space-y-8">
+              {/* Student Issues */}
+              <div className="bg-white rounded-md shadow-sm overflow-hidden">
+                <CardHeader leftTitle="Student Issues" rightTitle="" highlightSide="left" />
+                <div className="p-5 space-y-4">
+                  <IssueCard 
+                    title="Sunday Classes" 
+                    time="22 hrs ago" 
+                    desc="Each Notices sending by Admin will appear here, even students issue notices send by them will appear here" 
+                  />
+                  <DownloadCard title="New Joinee" />
+                </div>
+              </div>
+
+              {/* Send Notice Student */}
+              <div className="bg-white rounded-md shadow-sm overflow-hidden">
+                <CardHeader leftTitle="Send Notice" rightTitle="Student" highlightSide="right" />
+                <div className="p-5 space-y-5">
+                  <div className="flex gap-4">
+                    <input type="text" placeholder="Write Subject" className="border border-gray-200 rounded px-4 py-2.5 text-sm flex-1 outline-none focus:border-[#CBA4FF]" />
+                    <select className="border border-gray-200 rounded px-4 py-2.5 text-sm text-gray-500 w-[160px] outline-none">
+                      <option>Select Class</option>
+                    </select>
+                  </div>
+                  <textarea placeholder="Type here..." className="w-full border border-gray-200 rounded px-4 py-3 text-sm h-28 resize-none outline-none focus:border-[#CBA4FF]"></textarea>
+                  <button className="w-full border-2 border-dashed border-[#b3b3b3] rounded-md p-3.5 flex justify-center items-center gap-2 text-sm text-[#586734] font-semibold hover:bg-gray-50 transition-colors">
+                    Select Attachment <ImagePlusIcon />
+                  </button>
+                  <button className="w-full bg-[#004A8F] text-white font-semibold py-3 rounded-md flex justify-center items-center gap-2 hover:bg-[#003B73] transition-colors">
+                    Send To Student <SendIcon />
+                  </button>
+                </div>
+              </div>
+
+              {/* Uploaded Notices Admin - Student */}
+              <div className="bg-white rounded-md shadow-sm overflow-hidden">
+                <CardHeader leftTitle="Student" rightTitle="Uploaded Notices by Admin" highlightSide="left" />
+                <div className="p-5 space-y-4">
+                  <IssueCard 
+                    title="Sunday Classes" 
+                    time="22 hrs ago" 
+                    desc="Each Notices sending by Admin will appear here, even students issue notices send by them will appear here" 
+                    showDelete
+                  />
+                  <DownloadCard title="New Joinee" showDelete />
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column (Teacher) */}
+            <div className="space-y-8">
+              {/* Teacher Issues */}
+              <div className="bg-white rounded-md shadow-sm overflow-hidden">
+                <CardHeader leftTitle="Teacher Issues" rightTitle="" highlightSide="left" />
+                <div className="p-5 space-y-4">
+                  <IssueCard 
+                    title="Competition 2k26" 
+                    time="22 hrs ago" 
+                    desc="Each Notices sending by Admin will appear here, even students issue notices send by them will appear here" 
+                  />
+                  <DownloadCard title="HOLIDAY" />
+                </div>
+              </div>
+
+              {/* Send Notice Teacher */}
+              <div className="bg-white rounded-md shadow-sm overflow-hidden">
+                <CardHeader leftTitle="Send Notice" rightTitle="Teacher" highlightSide="right" />
+                <div className="p-5 space-y-5">
+                  <div className="flex gap-4">
+                    <input type="text" placeholder="Write Subject" className="border border-gray-200 rounded px-4 py-2.5 text-sm flex-1 outline-none focus:border-[#CBA4FF]" />
+                    <select className="border border-gray-200 rounded px-4 py-2.5 text-sm text-gray-500 w-[160px] outline-none">
+                      <option>Select Teacher</option>
+                    </select>
+                  </div>
+                  <textarea placeholder="Type here..." className="w-full border border-gray-200 rounded px-4 py-3 text-sm h-28 resize-none outline-none focus:border-[#CBA4FF]"></textarea>
+                  <button className="w-full border-2 border-dashed border-[#b3b3b3] rounded-md p-3.5 flex justify-center items-center gap-2 text-sm text-[#586734] font-semibold hover:bg-gray-50 transition-colors">
+                    Select Attachment <ImagePlusIcon />
+                  </button>
+                  <button className="w-full bg-[#004A8F] text-white font-semibold py-3 rounded-md flex justify-center items-center gap-2 hover:bg-[#003B73] transition-colors">
+                    Send To Teacher <SendIcon />
+                  </button>
+                </div>
+              </div>
+
+              {/* Uploaded Notices Admin - Teacher */}
+              <div className="bg-white rounded-md shadow-sm overflow-hidden">
+                <CardHeader leftTitle="Teacher" rightTitle="Uploaded Notices by Admin" highlightSide="left" />
+                <div className="p-5 space-y-4">
+                  <IssueCard 
+                    title="Sunday Classes" 
+                    time="22 hrs ago" 
+                    desc="Each Notices sending by Admin will appear here, even students issue notices send by them will appear here" 
+                    showDelete
+                  />
+                  <DownloadCard title="New Joinee" showDelete />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default Notices;
