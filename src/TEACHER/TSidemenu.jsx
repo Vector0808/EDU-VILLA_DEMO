@@ -56,7 +56,7 @@ const TSidemenu = () => {
             className="flex items-center gap-[15px] w-full bg-[#F2F2DF] text-[#586734] py-2 px-3 rounded-[5px] cursor-pointer font-semibold"
           >
             <img src={Customer} alt="" className="w-6 h-6" />
-            Customer Support
+            Customer Support 
           </a>
           <button
             onClick={HandleLogout}

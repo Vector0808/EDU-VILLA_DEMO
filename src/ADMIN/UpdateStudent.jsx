@@ -3,31 +3,32 @@ import { useNavigate, useParams } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
 
 const UpdateStudent = () => {
-  const { Id } = useParams();
-  console.log("Student ID from params:", Id);
+  const { id } = useParams();
+  
+  console.log("Student ID from params:", id);
   const navigate = useNavigate();
   const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
 
-  const [formData, setFormData] = useState({
-    FullName: "",
-    dob: "",
-    mobile: "",
-    gender: "",
-    email: "",
-    admissionNo: "",
-    idMark: "",
-    bloodGroup: "",
-    fatherName: "",
-    occupation: "", 
-    village: "",
-    po: "",
-    ps: "",
-    pinCode: "",
-    district: "",
-    state: "",
-    classname: "",
-    photo: null,
-  });
+ const [formData, setFormData] = useState({
+  fullName: "",
+  dob: "",
+  mobile: "",
+  gender: "",
+  email: "",
+  admissionNo: "",
+  idMark: "",
+  bloodGroup: "",
+  fatherName: "",
+  occupation: "",
+  village: "",
+  po: "",
+  ps: "",
+  pinCode: "",
+  district: "",
+  state: "",
+  classname: "",
+  photo: null,
+});
 
   const [classes, setClasses] = useState([]);
   const [error, setError] = useState("");
@@ -52,7 +53,7 @@ const UpdateStudent = () => {
 
         // ✅ Fetch student data
         const resStudent = await fetch(
-          `https://erp-backend-2-rajv.onrender.com/api/admin/student/${Id}`,
+          `https://erp-backend-2-rajv.onrender.com/api/admin/student/${id}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -88,7 +89,7 @@ const UpdateStudent = () => {
       }
     };
     fetchData();
-  }, [Id]);
+  }, [id]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -150,7 +151,7 @@ const UpdateStudent = () => {
       }
 
       const res = await fetch(
-        `https://erp-backend-2-rajv.onrender.com/api/admin/student/${Id}`,
+        `https://erp-backend-2-rajv.onrender.com/api/admin/student/${id}`,
         {
           method: "PUT",
           headers: { Authorization: `Bearer ${token}` },
