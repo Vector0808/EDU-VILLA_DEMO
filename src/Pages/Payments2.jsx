@@ -40,33 +40,56 @@ const Payments2 = () => {
    <main className="overflow-x-auto w-[1127px]  h-screen bg-white">
         <div className="bg-[#F0EADC] min-h-screen  pb-[30px] text-gray-800">
       <div>
-       <div className="flex flex-row gap-[30px]  ">
-          <img
-            src="/men.png"
-            className="w-[40px] h-[51px] mt-[15px] mb-[10px] ml-[30px] "
-          />
-
-          <div className="flex mt-[10px] gap-[300px] ">
-           <div className="flex flex-col justify-center items-start  gap-2 ">
-             <p className="text-center justify-start text-black text-sm font-semibold font-['Poppins'] capitalize">
+          {/* Header */}
+          <div className="hidden sm:flex flex-row gap-[30px]">
+            <img
+              src={student.photo || "/men.png"}
+              alt="Student"
+              className="w-[40px] h-[51px] mt-[10px] ml-[30px] pb-[4px] object-cover rounded-full"
+            />
+            <div className="flex mt-[30px] gap-[30px]">
+              <p className="text-black text-sm font-semibold">
                 Name: {student.name}
-            </p>
-
-               <p className="text-center justify-start text-black text-sm font-semibold font-['Poppins'] capitalize">
-                class: {student.class}
-            </p>
-           </div>
-           <div className="flex flex-col justify-center items-start gap-2">
-                 <p className="text-center justify-start text-black text-sm font-semibold font-['Poppins'] capitalize">
-              Ph No: {student.phone}
-            </p>
-            <p className="text-center justify-start text-black text-sm font-semibold font-['Poppins'] capitalize">
-             Email: {student.email}
-            </p>
-           </div>
+              </p>
+              <p className="text-black text-sm font-semibold">
+                Class: {student.class}
+              </p>
+              <p className="text-black text-sm font-semibold">
+                Ph No: {student.phone}
+              </p>
+              <p className="text-black text-sm font-semibold">
+                Email: {student.email}
+              </p>
+            </div>
           </div>
-        </div>
-        <div className="border-b -mx-0.25 mb-[30px] border-[#A3A68A]"></div>
+
+          <div className="sm:hidden flex items-start mb-4 mt-4 px-3">
+            <img
+              src={student.photo || "/men.png"}
+              alt="Student"
+              className="w-[64px] h-[84px] rounded-full"
+            />
+            <div className="ml-4 space-y-1">
+              <div className="flex items-start">
+                <span className="w-[90px] font-semibold text-xl text-black">Name :</span>
+                <span className="font-semibold text-xl break-words">{student.name}</span>
+              </div>
+              <div className="flex items-start">
+                <span className="w-[90px] font-semibold text-xl">Class :</span>
+                <span className="font-semibold text-xl">{student.class}</span>
+              </div>
+              <div className="flex items-start">
+                <span className="w-[90px] font-semibold text-xl">Ph No :</span>
+                <span className="font-semibold text-xl">{student.phone}</span>
+              </div>
+              <div className="flex items-start">
+                <span className="w-[90px] font-semibold text-xl">Email :</span>
+                <span className="font-semibold text-xl break-words">{student.email}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="border-b sm:mt-[5.7px] mb-[30px] border-[#A3A68A]" />
 
       {/* Main Content */}
       <div className="flex-1  ">

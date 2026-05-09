@@ -125,35 +125,55 @@ const Payment1 = () => {
         <div className="bg-[#F0EADC] h-screen pb-[30px] text-gray-800 max-sm:min-h-0">
 
           {/* ✅ STUDENT HEADER (Responsive) */}
-          <div className="flex flex-row gap-[30px] sm:mt-0  max-sm:flex-row max-sm:items-center max-sm:gap-2 ">
+          <div className="hidden sm:flex flex-row gap-[30px]">
             <img
-               src={student.photo || "/men.png"}
-              alt="profile"
-              className="sm:w-[40px] sm:h-[51px] mt-2 w-[64px] h-[84px] ml-[15px] sm:mt-[10px] sm:ml-[30px] sm:pb-[4px] object-cover rounded-xl sm:rounded-full"
+              src={student.photo || "/men.png"}
+              alt="Student"
+              className="w-[40px] h-[51px] mt-[10px] ml-[30px] pb-[4px] object-cover rounded-full"
             />
+            <div className="flex mt-[30px] gap-[30px]">
+              <p className="text-black text-sm font-[Poppins] font-semibold">
+                Name: {student.FullName}
+              </p>
+              <p className="text-black text-sm font-[Poppins] font-semibold">
+                Class: {student.classname || student.class_id}
+              </p>
+              <p className="text-black text-sm font-[Poppins] font-semibold">
+                Roll No: {student.rollNo}
+              </p>
+              <p className="text-black text-sm font-[Poppins] font-semibold">
+                Ph No: {student.phone}
+              </p>
+            </div>
+          </div>
 
-            <div className="flex mt-[10px] gap-[300px] max-sm:flex-col max-sm:gap-0 max-sm:text-center  ml-2 ">
-              <div className="flex flex-col justify-center items-start sm:gap-2 max-sm:items-right">
-                <p className="text-black sm:text-sm text-xs font-[poppins] font-semibold capitalize">
-                  Name: {student.FullName}
-                </p>
-                <p className="text-black sm:text-sm text-xs font-[poppins] font-semibold capitalize">
-                  Class: {student.classname || student.class_id}
-                </p>
+          <div className="sm:hidden flex items-start mb-4 mt-4 px-3">
+            <img
+              src={student.photo || "/men.png"}
+              alt="Student"
+              className="w-[64px] h-[84px] rounded-full"
+            />
+            <div className="ml-4 space-y-1">
+              <div className="flex items-start">
+                <span className="w-[90px] font-semibold text-xl text-black">Name :</span>
+                <span className="font-semibold text-xl break-words">{student.FullName}</span>
               </div>
-
-              <div className="flex flex-col justify-center items-start sm:gap-2 max-sm:items-right">
-                <p className="text-black sm:text-sm text-xs font-[poppins] font-semibold capitalize">
-                  Ph No: {student.phone}
-                </p>
-                <p className="text-black sm:text-sm text-xs font-[poppins] font-semibold capitalize">
-                   Roll No: {student.rollNo}
-                </p>
+              <div className="flex items-start">
+                <span className="w-[90px] font-semibold text-xl">Class :</span>
+                <span className="font-semibold text-xl">{student.classname || student.class_id}</span>
+              </div>
+              <div className="flex items-start">
+                <span className="w-[90px] font-semibold text-xl">Roll No :</span>
+                <span className="font-semibold text-xl">{student.rollNo}</span>
+              </div>
+              <div className="flex items-start">
+                <span className="w-[90px] font-semibold text-xl">Ph No :</span>
+                <span className="font-semibold text-xl">{student.phone}</span>
               </div>
             </div>
           </div>
 
-          <div className="border-b sm:mt-[5.7px] mt-2 mb-[30px] border-[#A3A68A] max-sm:mb-4"></div>
+          <div className="border-b sm:mt-[5.7px] mb-[30px] border-[#A3A68A]" />
 
           {/* PAGE TITLE */}
           <h2 className="text-black text-5xl font-semibold capitalize mb-[30px] ml-[35px] max-sm:text-2xl max-sm:ml-2 max-sm:text-center">

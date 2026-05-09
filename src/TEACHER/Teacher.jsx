@@ -147,32 +147,65 @@ const Teacher = () => {
       <TSidemenu />
 
       {/* Main Content Area */}
-      <div className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto w-full">
+     <div className="flex-1 overflow-y-auto w-full">
         
         {/* Header Information */}
-        <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8 mb-8">
-          <div className="flex flex-col items-center">
-            <div className="relative w-[85px] h-[85px] rounded-full border border-gray-500 bg-white flex items-center justify-center p-1">
-              <div className="w-full h-full bg-white rounded-full overflow-hidden border border-gray-200">
-                <img src={teacher.photo || "https://api.dicebear.com/7.x/avataaars/svg?seed=Teacher1&backgroundColor=ffffff"} alt="Profile" className="w-full h-full object-cover" />
-              </div>
-              <div className="absolute bottom-0 right-0 w-[26px] h-[26px] rounded-full border border-gray-400 bg-white flex items-center justify-center shadow-sm cursor-pointer hover:bg-gray-50 text-gray-500 font-light">
-                 <FaPlus className="text-[10px]" />
-              </div>
-            </div>
-            <div className="mt-2 w-16 h-2 bg-white rounded-full shadow-sm"></div>
-          </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 md:gap-x-24 gap-y-3 md:gap-y-6 text-black font-bold text-[14px] sm:text-[16px] text-center md:text-left">
-             <div>Name : {teacher?.name || 'Raihan Raza'}</div>
-             <div>Roll no : 01</div>
-             <div>Class : IX</div>
-             <div>Ph No: {teacher?.phone || '9556842525'}</div>
+        <div className="hidden sm:flex flex-row gap-[30px]">
+          <img
+            src={teacher.photo || "/men.png"}
+            alt="Teacher"
+            className="w-[40px] h-[51px] mt-[9px] ml-[30px]  object-cover rounded-full"
+          />
+
+          <div className="flex mt-[20px] gap-[30px]">
+            <p className="text-black text-sm font-semibold font-[Poppins]">
+              Name: {teacher?.name || 'Raihan Raza'}
+            </p>
+
+            <p className="text-black text-sm font-semibold font-[Poppins]">
+              Class: IX
+            </p>
+
+            <p className="text-black text-sm font-semibold font-[Poppins]">
+              Roll No: 01
+            </p>
+
+            <p className="text-black text-sm font-semibold font-[Poppins]">
+              Ph No: {teacher?.phone || '9556842525'}
+            </p>
           </div>
         </div>
 
+        <div className="sm:hidden flex items-start mb-4 mt-4 px-3">
+          <img
+            src={teacher.photo || "/men.png"}
+            alt="Teacher"
+            className="w-[64px] h-[84px] rounded-full"
+          />
+          <div className="ml-4 space-y-1">
+            <div className="flex items-start">
+              <span className="w-[90px] font-semibold text-xl text-black">Name :</span>
+              <span className="font-semibold text-xl break-words">{teacher?.name || 'Raihan Raza'}</span>
+            </div>
+            <div className="flex items-start">
+              <span className="w-[90px] font-semibold text-xl">Class :</span>
+              <span className="font-semibold text-xl">IX</span>
+            </div>
+            <div className="flex items-start">
+              <span className="w-[90px] font-semibold text-xl">Roll No :</span>
+              <span className="font-semibold text-xl">01</span>
+            </div>
+            <div className="flex items-start">
+              <span className="w-[90px] font-semibold text-xl">Ph No :</span>
+              <span className="font-semibold text-xl">{teacher?.phone || '9556842525'}</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-b sm:mt-[5.7px] mb-[30px] border-[#A3A68A]" />
+
         {/* Dashboard Grid - 3x2 Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mx-[30px] mb-[30px]">
           
           {/* ----- ROW 1 ----- */}
           

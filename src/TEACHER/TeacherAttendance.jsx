@@ -157,14 +157,14 @@ const TeacherAttendance = () => {
             />
 
             <div className="flex mt-[20px] gap-[30px]">
-              <p className="text-sm font-semibold font-['Poppins']">
+              <p className="text-sm text-black font-semibold font-['Poppins']">
                 Name: {teacher.name}
               </p>
-              <p className="text-sm font-semibold font-['Poppins']">
+              <p className="text-sm text-black font-semibold font-['Poppins']">
                 Ph No: {teacher.phone}
               </p>
-              <p className="text-sm font-semibold font-['Poppins']">
-                Email: {teacher.email}
+              <p className="text-sm text-black font-semibold font-['Poppins']">
+                Email: {teacher.email} 
               </p>
             </div>
           </div>

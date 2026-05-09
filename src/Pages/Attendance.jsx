@@ -97,30 +97,26 @@ const Attendance = () => {
           <div className="flex flex-row gap-[30px]">
             <img
               src={student.photo || "/men.png"}
+              alt="Student"
               className="w-[40px] h-[51px] mt-[10px] ml-[30px] pb-[4px] object-cover rounded-full"
-              alt="student"
             />
-
-            <div className="flex items-center justify-center  mt-[2px] gap-[300px]">
-              <div>
-                <p className="text-black text-sm font-semibold font-['Poppins'] capitalize">
-                  Name: {student.name}
-                </p>
-                <p className="text-black text-sm font-semibold font-['Poppins'] capitalize">
-                  Class: {student.class || student.class_id}
-                </p>
-              </div>
-              <div>
-                <p className="text-black text-sm font-semibold font-['Poppins'] capitalize">
-                  RollNo: {student.rollNo}
-                </p>
-                <p className="text-black text-sm font-semibold font-['Poppins'] capitalize">
-                  Ph No: {student.phone}
-                </p>
-              </div>
+            <div className="flex mt-[30px] gap-[30px]">
+              <p className="text-black text-sm font-semibold  font-[Poppins] ">
+                Name: {student.name}
+              </p>
+              <p className="text-black text-sm font-semibold font-[Poppins] ">
+                Class: {student.class || student.class_id}
+              </p>
+              <p className="text-black text-sm font-semibold font-[Poppins] ">
+                Roll No: {student.rollNo}
+              </p>
+              <p className="text-black text-sm font-semibold font-[Poppins] ">
+                Ph No: {student.phone}
+              </p>
             </div>
           </div>
-          <div className="border-b mb-[30px] sm:mt-[5.7px] border-[#A3A68A]"></div>
+
+          <div className="border-b sm:mt-[5.7px] mb-[30px] border-[#A3A68A]" />
 
           {/* Title */}
           <div className="justify-between items-center flex flex-row">
@@ -223,25 +219,45 @@ const Attendance = () => {
       {/* ===== Mobile Layout ===== */}
       <main className="block sm:hidden flex-1 bg-[#F0EADC] px-3 py-2 overflow-y-auto min-h-screen">
         {/* Header */}
-        <div className="flex items-center mb-3">
+        <div className="flex items-start mb-4">
+           {/* Avatar */}
           <img
             src={student.photo || "/men.png"}
             alt="Student"
-            className="w-[64px] h-[84px] rounded-xl object-cover"
+            className="w-[64px] h-[84px] rounded-full"
           />
-          <div className="ml-4 text-left">
-            <p className="text-[#000] font-semibold font-[poppins] text-xs">
-              Name: {student.name}
-            </p>
-            <p className="font-semibold font-[poppins] text-xs">
-              Class: {student.class}
-            </p>
-            <p className="font-semibold font-[poppins] text-xs">
-              Ph No: {student.phone}
-            </p>
-            <p className="font-semibold font-[poppins] text-xs">
-              Roll No: {student.rollNo}
-            </p>
+
+          {/* Info */}
+          <div className="ml-4 space-y-1">
+            {/* Name */}
+            <div className="flex items-start">
+              <span className="w-[90px] font-semibold text-xl text-black">
+                Name :
+              </span>
+              <span className="font-semibold text-xl break-words">
+                {student.name}
+              </span>
+            </div>
+
+            {/* Class */}
+            <div className="flex items-start">
+              <span className="w-[90px] font-semibold text-xl">Class :</span>
+              <span className="font-semibold text-xl">
+                {student.class || student.class_id}
+              </span>
+            </div>
+
+            {/* Phone */}
+            <div className="flex items-start">
+              <span className="w-[90px] font-semibold text-xl">Ph No :</span>
+              <span className="font-semibold text-xl">{student.phone}</span>
+            </div>
+
+            {/* Roll */}
+            <div className="flex items-start">
+              <span className="w-[90px] font-semibold text-xl">Roll No :</span>
+              <span className="font-semibold text-xl">{student.rollNo}</span>
+            </div>
           </div>
         </div>
 

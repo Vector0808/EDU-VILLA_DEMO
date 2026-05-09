@@ -43,6 +43,7 @@ import Payments2 from "./Pages/Payments2";
 import Sidemenu from "./Pages/Sidemenu";
 import Students from "./Pages/Students";
 
+
 //extra routes
  import ProtectedRoutes from "./ProtectedRoutes";
  import Login2 from "./Auth/Login2"
@@ -51,6 +52,7 @@ import UpdateStudent from "./ADMIN/UpdateStudent";
 import UpdateTeacher from "./ADMIN/UpdateTeacher";
 import Delete from "./ADMIN/Delete";
 import Notices from "./ADMIN/Notices";
+import StudentSubmit from "./Pages/studentSubmit";
 
  
 const App = () => {
@@ -199,6 +201,7 @@ const { id } = useParams();
         <Route path="/payments2" element={<Payments2 />} />
         <Route path="/sidemenu" element={<Sidemenu />} />
         <Route path="/student" element={<Students/>} />
+        <Route path="/studentsubmit" element={<StudentSubmit />}/>
 
         <Route path="*" element={<Error />} />
         <Route path="/updatestudent/:Id" element ={<UpdateStudent />} />

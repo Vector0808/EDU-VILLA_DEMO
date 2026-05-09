@@ -57,13 +57,13 @@ const TeacherDetails = () => {
               className="w-[40px] h-[51px] mt-[9px] ml-[30px] object-cover rounded-full"
             />
             <div className="flex mt-[20px] gap-[30px]">
-              <p className="text-black text-sm font-semibold">
-                Name: {teacher.name}
+              <p className="text-black text-sm font-[Poppins] font-semibold">
+                Name: {teacher.name} 
               </p>
-              <p className="text-black text-sm font-semibold">
+              <p className="text-black text-sm font-[Poppins] font-semibold">
                 Ph No: {teacher.phone}
               </p>
-              <p className="text-black text-sm font-semibold">
+              <p className="text-black text-sm font-[Poppins] font-semibold">
                 Email: {teacher.email}
               </p>
             </div>

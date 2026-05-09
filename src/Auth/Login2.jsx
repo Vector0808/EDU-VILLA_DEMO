@@ -2,9 +2,8 @@
 import React, { useState } from "react";
 import API from "../API/axiosConfig";
 import { useNavigate } from "react-router-dom";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Check, GraduationCap, BookOpen, Users } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { Check } from "lucide-react";
 
 const Login2 = () => {
   const [role, setRole] = useState("student");
@@ -211,11 +210,39 @@ const Login2 = () => {
 
         {/* Right Section */}
         <div className="w-1/2 bg-[#F0EADC] flex items-center justify-center p-8 max-sm:w-full max-sm:order-first max-sm:p-4">
-          <img
-            src="/school-19.png"
-            alt="Login Illustration"
-            className="w-[340px] h-[340px] max-sm:w-[70%] max-sm:h-auto"
-          />
+          <div className="relative w-[340px] h-[340px] flex items-center justify-center max-sm:w-[70%] max-sm:h-auto">
+            {/* Rotating Dashed Circle */}
+            <div className="absolute inset-[-20px] border-[3px] border-dashed border-[#576238] rounded-full animate-[spin_12s_linear_infinite] opacity-40 max-sm:hidden"></div>
+            
+            {/* Floating Icons */}
+            <div className="absolute top-4 right-0 -mr-6 animate-bounce max-sm:hidden">
+              <div className="bg-white p-3 rounded-full shadow-md border border-gray-200">
+                <GraduationCap className="w-8 h-8 text-[#576238]" />
+              </div>
+            </div>
+            
+            <div className="absolute bottom-12 left-0 -ml-8 animate-bounce max-sm:hidden" style={{ animationDelay: "150ms" }}>
+              <div className="bg-white p-3 rounded-full shadow-md border border-gray-200">
+                <BookOpen className="w-8 h-8 text-[#2E4057]" />
+              </div>
+            </div>
+
+            <div className="absolute bottom-0 right-10 -mb-6 animate-bounce max-sm:hidden" style={{ animationDelay: "300ms" }}>
+              <div className="bg-white p-3 rounded-full shadow-md border border-gray-200">
+                <Users className="w-8 h-8 text-[#145C29]" />
+              </div>
+            </div>
+
+            {/* Central Image */}
+            <motion.img
+              src="/school-19.png"
+              alt="Login Illustration"
+              className="w-full h-full object-contain relative z-10"
+              animate={{ y: [0, -15, 0] }}
+              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+              whileHover={{ scale: 1.05 }}
+            />
+          </div>
         </div>
       </div>
     </div>

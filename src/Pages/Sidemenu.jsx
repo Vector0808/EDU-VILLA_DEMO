@@ -88,6 +88,17 @@ const Sidemenu = () => {
             label="Homework"
             to="/assignment"
           />
+<NavItem
+  img={
+    <img
+      src="/checklist-1-7 1.svg"
+      alt="Fee"
+      className="h-10 w-10"
+    />
+  }
+  label="Submit Homework"
+  to="/studentsubmit"
+/>
           <NavItem
             img={<img src={Academic} alt="Academic" className="h-10 w-10" />}
             label="Academic Update"
@@ -133,6 +144,7 @@ const Sidemenu = () => {
           <MobileIcon to="/dashboard" img="/profile-analysis-41 1.svg" />
           <MobileIcon to="/attendance" img="/calendar-55 1.svg" />
           <MobileIcon to="/assignment" img="/checklist-1-7 1.svg" />
+          <MobileIcon to="/studentsubmit" img="/checklist-1-7 1.svg" />
           <MobileIcon to="/academic" img={Academic} />
           <MobileIcon to="/payment1" img="/money-transfer-78 1.svg" />
         </div>

@@ -64,22 +64,22 @@ const DashBoard = () => {
               className="w-[40px] h-[51px] mt-[10px] ml-[30px] pb-[4px] object-cover rounded-full"
             />
             <div className="flex mt-[30px] gap-[30px]">
-              <p className="text-black text-sm font-semibold">
+              <p className="text-black text-sm font-semibold font-[Poppins]">
                 Name: {student.name}
               </p>
-              <p className="text-black text-sm font-semibold">
+              <p className="text-black text-sm font-semibold font-[Poppins]">
                 Class: {student.classname || student.class_id}
-              </p>
-              <p className="text-black text-sm font-semibold">
+              </p> 
+              <p className="text-black text-sm font-semibold font-[Poppins]">
                 Roll No: {student.rollNo}
               </p>
-              <p className="text-black text-sm font-semibold">
+              <p className="text-black text-sm font-semibold font-[Poppins]">
                 Ph No: {student.phone}
               </p>
             </div>
           </div>
 
-          <div className="border-b sm:mt-[5.7px] mb-[30px] border-[#A3A68A]" />
+          <div className="border-b sm:mt-[5.7px] font-[Poppins] mb-[30px] border-[#A3A68A]" />
 
           {/* Personal Info */}
           <section className="rounded-[10px] border border-[#576238] mx-[30px] mb-6">

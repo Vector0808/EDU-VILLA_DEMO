@@ -126,32 +126,66 @@ const Students = () => {
       <Sidemenu />
 
       {/* Main Content Area */}
-      <div className="flex-1 p-6 lg:p-8 overflow-y-auto w-full">
+     <div className="flex-1 overflow-y-auto w-full">
         
         {/* Header Information */}
-        <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8 mb-8">
-          <div className="flex flex-col items-center">
-            <div className="relative w-[85px] h-[85px] rounded-full border border-gray-500 bg-white flex items-center justify-center p-1">
-              <div className="w-full h-full bg-white rounded-full overflow-hidden border border-gray-200">
-                <img src={student.photo || "https://api.dicebear.com/7.x/avataaars/svg?seed=Student1&backgroundColor=ffffff"} alt="Profile" className="w-full h-full object-cover" />
-              </div>
-              <div className="absolute bottom-0 right-0 w-[26px] h-[26px] rounded-full border border-gray-400 bg-white flex items-center justify-center shadow-sm cursor-pointer hover:bg-gray-50 text-gray-500 font-light">
-                 <FaPlus className="text-[10px]" />
-              </div>
+        {/* ===== Desktop Header ===== */}
+<div className="hidden sm:flex flex-row gap-[30px]">
+  <img
+    src={student.photo || "/men.png"}
+    alt="Student"
+    className="w-[40px] h-[51px] mt-[10px] ml-[30px] pb-[4px] object-cover rounded-full"
+  />
+
+  <div className="flex mt-[30px] gap-[30px]">
+    <p className="text-black text-sm font-semibold font-[Poppins]">
+      Name: {student.name}
+    </p>
+
+    <p className="text-black text-sm font-semibold font-[Poppins]">
+      Class: {student.classname || student.class_id}
+    </p>
+
+    <p className="text-black text-sm font-semibold font-[Poppins]">
+      Roll No: {student.rollNo}
+    </p>
+
+    <p className="text-black text-sm font-semibold font-[Poppins]">
+      Ph No: {student.phone}
+    </p>
+  </div>
+</div>
+
+        <div className="sm:hidden flex items-start mb-4 mt-4 px-3">
+          <img
+            src={student.photo || "/men.png"}
+            alt="Student"
+            className="w-[64px] h-[84px] rounded-full"
+          />
+          <div className="ml-4 space-y-1">
+            <div className="flex items-start">
+              <span className="w-[90px] font-semibold text-xl text-black">Name :</span>
+              <span className="font-semibold text-xl break-words">{student.name}</span>
             </div>
-            <div className="mt-2 w-16 h-2 bg-white rounded-full shadow-sm"></div>
-          </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 md:gap-x-24 gap-y-3 md:gap-y-6 text-black font-bold text-[14px] sm:text-[16px] text-center md:text-left">
-             <div>Name : {student.name}</div>
-             <div>Roll no : {student.rollNo}</div>
-             <div>Class : {student.class || student.class_id}</div>
-             <div>Ph No: {student.phone}</div>
+            <div className="flex items-start">
+              <span className="w-[90px] font-semibold text-xl">Class :</span>
+              <span className="font-semibold text-xl">{student.class || student.class_id}</span>
+            </div>
+            <div className="flex items-start">
+              <span className="w-[90px] font-semibold text-xl">Roll No :</span>
+              <span className="font-semibold text-xl">{student.rollNo}</span>
+            </div>
+            <div className="flex items-start">
+              <span className="w-[90px] font-semibold text-xl">Ph No :</span>
+              <span className="font-semibold text-xl">{student.phone}</span>
+            </div>
           </div>
         </div>
 
+        <div className="border-b sm:mt-[5.7px] mb-[30px] border-[#A3A68A]" />
+
         {/* Dashboard Grid - 2x2 Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mx-[30px] mb-[30px]">
           
           {/* ----- Top Left: Live Classes / Exam Links ----- */}
           <div className="bg-white flex flex-col overflow-hidden min-h-[300px]">
