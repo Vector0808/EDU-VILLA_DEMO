@@ -162,12 +162,10 @@ const Teacher = () => {
               Name: {teacher?.name || 'Raihan Raza'}
             </p>
 
-            <p className="text-black text-sm font-semibold font-[Poppins]">
-              Class: IX
-            </p>
+          
 
             <p className="text-black text-sm font-semibold font-[Poppins]">
-              Roll No: 01
+              Email ID: {teacher?.email || "hdjjhs"}
             </p>
 
             <p className="text-black text-sm font-semibold font-[Poppins]">
