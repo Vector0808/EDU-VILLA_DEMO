@@ -84,7 +84,7 @@ const TeacherSelfat = () => {
               <p className="text-center justify-start text-black text-sm font-semibold font-['Poppins'] capitalize">
                 Email: {teacher.email}
               </p>
-            </div>
+            </div> 
           </div>
           <div className="border-b -mx-0.25 mb-[30px] mt-[6px] border-[#A3A68A]"></div>
 

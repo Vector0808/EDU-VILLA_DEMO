@@ -17,7 +17,7 @@ const Students = () => {
   const [student, setStudent] = useState({
     id: "",
     name: "",
-    phone: "",
+    phone: "", 
     class: "",
     rollNo: "",
   });
@@ -156,28 +156,28 @@ const Students = () => {
   </div>
 </div>
 
-        <div className="sm:hidden flex items-start mb-4 mt-4 px-3">
+        <div className="sm:hidden flex items-start mb-[10px] mt-[22px] px-3">
           <img
             src={student.photo || "/men.png"}
             alt="Student"
             className="w-[64px] h-[84px] rounded-full"
-          />
-          <div className="ml-4 space-y-1">
+          /> 
+          <div className="ml-[20px] space-y-1">
             <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xl text-black">Name :</span>
-              <span className="font-semibold text-xl break-words">{student.name}</span>
+              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
+              <span className="font-semibold text-xs font-[Poppins] text-black break-words">{student.name}</span>
             </div>
             <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xl">Class :</span>
-              <span className="font-semibold text-xl">{student.class || student.class_id}</span>
+              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
+              <span className="font-semibold text-xs font-[Poppins] text-black">{student.class || student.class_id}</span>
             </div>
             <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xl">Roll No :</span>
-              <span className="font-semibold text-xl">{student.rollNo}</span>
+              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
+              <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo}</span>
             </div>
             <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xl">Ph No :</span>
-              <span className="font-semibold text-xl">{student.phone}</span>
+              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
+              <span className="font-semibold text-xs font-[Poppins] text-black">{student.phone}</span>
             </div>
           </div>
         </div>
@@ -185,10 +185,10 @@ const Students = () => {
         <div className="border-b sm:mt-[5.7px] mb-[30px] border-[#A3A68A]" />
 
         {/* Dashboard Grid - 2x2 Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mx-[30px] mb-[30px]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mx-[10px] lg:mx-[30px] mb-[30px]">
           
           {/* ----- Top Left: Live Classes / Exam Links ----- */}
-          <div className="bg-white flex flex-col overflow-hidden min-h-[300px]">
+          <div className="bg-white flex flex-col  overflow-hidden min-h-[300px]">
             <div className="flex bg-[#F5EDFD]">
               <button 
                 className={`flex-1 sm:flex-none px-4 sm:px-6 py-2.5 font-bold text-[12px] sm:text-[13px] ${activeTabLeft === 'Live Classes' ? 'bg-[#D6C1F2] text-black' : 'text-gray-500 hover:bg-[#eae0f5]'}`}
@@ -196,7 +196,7 @@ const Students = () => {
               >
                 Live Classes
               </button>
-              <button 
+              <button  
                 className={`flex-1 sm:flex-none px-4 sm:px-6 py-2.5 font-bold text-[12px] sm:text-[13px] ${activeTabLeft === 'Exam Links' ? 'bg-[#D6C1F2] text-black' : 'text-gray-500 hover:bg-[#eae0f5]'}`}
                 onClick={() => setActiveTabLeft('Exam Links')}
               >

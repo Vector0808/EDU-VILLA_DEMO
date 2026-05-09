@@ -176,36 +176,30 @@ const Teacher = () => {
           </div>
         </div>
 
-        <div className="sm:hidden flex items-start mb-4 mt-4 px-3">
+        <div className="sm:hidden flex items-center mb-4 mt-2 px-2">
           <img
             src={teacher.photo || "/men.png"}
             alt="Teacher"
-            className="w-[64px] h-[84px] rounded-full"
+            className="w-[64px] h-[84px] rounded-md"
           />
-          <div className="ml-4 space-y-1">
-            <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xl text-black">Name :</span>
-              <span className="font-semibold text-xl break-words">{teacher?.name || 'Raihan Raza'}</span>
-            </div>
-            <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xl">Class :</span>
-              <span className="font-semibold text-xl">IX</span>
-            </div>
-            <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xl">Roll No :</span>
-              <span className="font-semibold text-xl">01</span>
-            </div>
-            <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xl">Ph No :</span>
-              <span className="font-semibold text-xl">{teacher?.phone || '9556842525'}</span>
-            </div>
+          <div className="ml-4 text-left">
+            <p className="text-[#000] font-semibold font-[poppins] text-xs">
+              Name: {teacher?.name || 'Raihan Raza'}
+            </p>
+            <p className="text-[#000] font-semibold font-[poppins] text-xs">
+              Ph No: {teacher?.phone || '9556842525'}
+            </p>
+            <p className="text-[#000] font-semibold font-[poppins] break-all text-xs">
+              Email: {teacher?.email || 'mdraihanraza88@gmail.com'}
+            </p>
           </div>
         </div>
 
-        <div className="border-b sm:mt-[5.7px] mb-[30px] border-[#A3A68A]" />
+        <div className="sm:hidden border border-[#A3A68A] mb-5"></div>
+        <div className="hidden sm:block border-b sm:mt-[5.7px] mb-[30px] border-[#A3A68A]" />
 
         {/* Dashboard Grid - 3x2 Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mx-[30px] mb-[30px]">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mx-[10px] lg:mx-[30px] mb-[30px]">
           
           {/* ----- ROW 1 ----- */}
           
@@ -312,7 +306,7 @@ const Teacher = () => {
                   <select name="class_id" value={examLinkData.class_id} onChange={handleExamLinkChange} className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-white">
                     <option value="">Select</option>
                     <option value="1">Class 1</option>
-                    <option value="2">Class 2</option>
+                    <option value="2">Class 2</option> 
                     <option value="3">Class 3</option>
                     <option value="4">Class 4</option>
                     <option value="5">Class 5</option>

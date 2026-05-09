@@ -232,7 +232,7 @@ const RegisterStudent = () => {
 
             <div className="flex items-center  space-x-[15px]">
               <div className="bg-green-900 text-white w-[40px] h-[40px] rounded-full flex items-center justify-center">
-                👤
+                👤 
               </div>
               <div className="text-sm text-">
                 <div className="font-semibold">{admininfo?.name}</div>

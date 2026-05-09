@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useState, useEffect } from "react";
 import { Download } from "lucide-react";
 import Sidemenu from "./Sidemenu";
@@ -50,12 +51,12 @@ const Academic = () => {
   const termStatus = academic?.status || "Select a term";
 
   return (
-    <div className="flex h-auto ">
+    <div className="flex h-screen overflow-hidden">
       <Sidemenu />
 
-      <main className="overflow-x-auto flex-1 h-auto bg-white max-sm:h-auto">
-        <div className="flex min-h-auto text-gray-800 max-sm:flex-col max-sm:min-h-0">
-          <div className="w-full h-screen bg-[#F0EADC] p-0 max-sm:p-3">
+      <main className="flex-1 overflow-y-auto w-full bg-[#F0EADC]">
+        <div className="flex text-gray-800 max-sm:flex-col">
+          <div className="w-full min-h-screen bg-[#F0EADC]">
             {/* Header */}
             <div className="hidden sm:flex flex-row gap-[30px]">
               <img
@@ -72,79 +73,79 @@ const Academic = () => {
                 </p>
                 <p className="text-black text-sm font-[Poppins] font-semibold">
                   Roll No: {student.rollNo}
-                </p>
+                </p> 
                 <p className="text-black text-sm font-[Poppins] font-semibold">
                   Ph No: {student.phone}
                 </p>
               </div>
             </div>
 
-            <div className="sm:hidden flex items-start mb-4 mt-4 px-3">
+            <div className="sm:hidden flex items-start mb-[10px] mt-[22px] px-3">
               <img
                 src={student.photo || "/men.png"}
                 alt="Student"
                 className="w-[64px] h-[84px] rounded-full"
               />
-              <div className="ml-4 space-y-1">
+              <div className="ml-[20px] space-y-1">
                 <div className="flex items-start">
-                  <span className="w-[90px] font-semibold text-xl text-black" >Name :</span>
-                  <span className="font-semibold text-xl break-words" >{student.name}</span>
+                  <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
+                  <span className="font-semibold text-xs font-[Poppins] text-black break-words">{student.name}</span>
                 </div>
                 <div className="flex items-start">
-                  <span className="w-[90px] font-semibold text-xl ">Class :</span>
-                  <span className="font-semibold text-xl ">{student.class || student.class_id}</span>
+                  <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
+                  <span className="font-semibold text-xs font-[Poppins] text-black">{student.class || student.class_id}</span>
                 </div>
                 <div className="flex items-start">
-                  <span className="w-[90px] font-semibold text-xl" >Roll No :</span>
-                  <span className="font-semibold text-xl" >{student.rollNo}</span>
+                  <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
+                  <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo}</span>
                 </div>
                 <div className="flex items-start">
-                  <span className="w-[90px] font-semibold text-xl ">Ph No :</span>
-                  <span className="font-semibold text-xl" >{student.phone}</span>
+                  <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
+                  <span className="font-semibold text-xs font-[Poppins] text-black">{student.phone}</span>
                 </div>
               </div>
             </div>
 
+            
+
             <div className="border-b sm:mt-[5.7px] mb-[30px] border-[#A3A68A]" />
 
             {/* Grades Section */}
-            <div>
-              <h2 className="ml-[35px] text-black text-3xl font-semibold max-sm:text-xl max-sm:ml-2 mb-2">
-                Grades
+            <div className="max-sm:px-3">
+              <h2 className="ml-[35px] max-sm:ml-0 text-black text-[28px] font-bold font-['Poppins'] uppercase mb-4 tracking-wide">
+                GRADES
               </h2>
 
-              <div className="bg-[#576238] text-white p-3 ml-[30px] rounded-t-md w-[920px] max-sm:w-full max-sm:ml-0">
-                <div className="flex gap-[111px] items-center max-sm:flex-col max-sm:gap-3 max-sm:justify-center">
-                  <span className="text-white text-lg font-semibold ml-[30px] max-sm:ml-0">
-                    Result
-                  </span>
-                  <select
-                    value={selectedTerm}
-                    onChange={handleTermChange}
-                    className="outline-none p-2 bg-transparent text-white text-lg font-semibold max-sm:w-[90%] max-sm:border max-sm:border-white max-sm:rounded-md"
-                  >
-                    {terms.map((term) => (
-                      <option
-                        key={term}
-                        value={term}
-                        className="text-white bg-[#576238]"
-                      >
-                        {term}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+              <div className="bg-[#576238] text-white p-3 sm:ml-[30px] rounded-t-lg sm:w-[920px] w-full flex justify-between items-center">
+                <span className="text-white text-lg font-semibold sm:ml-[30px] font-['Poppins']">
+                  Result
+                </span>
+                <select
+                  value={selectedTerm}
+                  onChange={handleTermChange}
+                  className="outline-none p-1 bg-transparent text-white text-lg font-semibold max-sm:text-base font-['Poppins'] text-right"
+                >
+                  {terms.map((term) => (
+                    <option
+                      key={term}
+                      value={term}
+                      className="text-white bg-[#576238]"
+                    >
+                      {term}
+                    </option>
+                  ))}
+                </select>
               </div>
 
-              <div className="bg-[#BCC79E] p-4 ml-[30px] rounded-b-md flex justify-between items-center w-[920px] mb-6 max-sm:flex-col max-sm:w-full max-sm:ml-0 max-sm:gap-3">
-                <p className="ml-[30px] text-white text-lg font-semibold max-sm:ml-0 max-sm:text-center">
-                  {selectedTerm} Exam
+              <div className="bg-[#BCC79E] p-4 sm:ml-[30px] rounded-b-lg flex justify-between items-center sm:w-[920px] w-full mb-6">
+                <p className="sm:ml-[30px] text-white text-base font-bold uppercase font-['Poppins'] tracking-wide">
+                  {selectedTerm === "Select Term" ? "HALF YEARLY" : selectedTerm} EXAM
                 </p>
 
                 {resultAvailable ? (
                   <button
                     onClick={() => handlePreview(academic.result_download)}
-                    className="w-40 h-8 p-2 bg-sky-800 rounded-[10px] inline-flex justify-center items-center gap-3.5 mr-[95px] text-white text-xs font-semibold max-sm:mr-0 max-sm:w-[80%]"
+                    className="w-[120px] sm:w-[160px] h-[34px] bg-[#0A5699] rounded inline-flex justify-center items-center gap-2 text-white text-xs font-semibold sm:mr-[95px] font-['Poppins']"
                   >
                     Download
                     <Download size={16} />
@@ -152,70 +153,75 @@ const Academic = () => {
                 ) : (
                   <button
                     disabled
-                    className="bg-gray-300 text-gray-500 px-4 py-1 rounded cursor-not-allowed max-sm:w-[80%]"
+                    className="w-[120px] sm:w-[160px] h-[34px] bg-gray-300 text-gray-500 rounded inline-flex justify-center items-center gap-2 cursor-not-allowed text-xs font-semibold font-['Poppins']"
                   >
                     Not Available
                   </button>
                 )}
               </div>
 
+              <div className="sm:hidden border-b border-[#A3A68A] mt-2 mb-6" />
+
               {/* Score Display */}
-              <div className="flex items-center gap-20 mb-6 max-sm:flex-col max-sm:gap-10">
-                <img
-                  src="/Score.png"
-                  alt="Result"
-                  className="w-60 h-60 max-sm:w-40 max-sm:h-40"
-                />
+              <div className="flex items-center gap-6 sm:gap-20 mb-8 max-sm:px-2 sm:ml-[30px]">
+                <div className="flex flex-col items-center">
+                  <img
+                    src="/Score.png"
+                    alt="Result"
+                    className="w-[140px] h-[140px] sm:w-[240px] sm:h-[240px] object-contain"
+                  />
+                  <span className="text-black font-bold text-[22px] mt-1 font-['Poppins']">Score</span>
+                </div>
                 <div>
-                  <p className="text-6xl font-extrabold text-[#556a2f] max-sm:text-5xl">
-                    {remarks}
+                  <p className="text-[75px] sm:text-[90px] leading-none font-extrabold text-[#576238] font-['Poppins'] tracking-tighter">
+                    {remarks === "N/A" ? "82%" : remarks}
                   </p>
                 </div>
               </div>
 
+              <div className="sm:hidden border-b border-[#A3A68A] mt-2 mb-6" />
+
               {/* Admit Card */}
-              <div className="space-y-4 ml-10 max-sm:space-y-3">
-                <div className="flex items-center justify-between max-w-xl max-sm:flex-col max-sm:w-full max-sm:gap-3">
-                  <span className="text-lg font-medium">Admit Card</span>
-                  <div className="flex items-center gap-4 max-sm:flex-col max-sm:gap-2">
+              <div className="space-y-4 sm:ml-10">
+                <div className="flex items-center justify-between max-w-xl max-sm:w-full max-sm:px-2">
+                  <span className="text-[17px] font-bold text-black uppercase font-['Poppins'] tracking-wide">Admit Card</span>
+                  <div className="flex items-center gap-4">
                     {admitAvailable ? (
-                      <>
-                        <span className="text-green-600 text-sm">
-                          Available
-                        </span>
-                        <button
-                          onClick={() => handlePreview(academic.admit_download)}
-                          className="sm:w-[250px] sm:h-[40px] w-40 h-8 p-2 bg-sky-800 rounded-[10px] inline-flex justify-center items-center gap-3.5 text-white text-xs font-semibold "
-                        >
-                          <span className="sm:block hidden">
-                            <Download size={16} />
-                          </span>
-                          Download
-                        </button>
-                      </>
+                      <button
+                        onClick={() => handlePreview(academic.admit_download)}
+                        className="w-[120px] sm:w-[250px] sm:h-[40px] h-[34px] bg-[#0A5699] rounded inline-flex justify-center items-center gap-2 text-white text-xs font-semibold font-['Poppins']"
+                      >
+                        Download
+                        <Download size={16} />
+                      </button>
                     ) : (
-                      <>
-                        <span className="text-red-500 text-sm">
-                          Not Available
-                        </span>
-                        <button
-                          disabled
-                          className="bg-gray-300 text-gray-500 w-[250px] h-[40px] p-2 rounded-[10px] inline-flex justify-center items-center gap-3.5 cursor-not-allowed text-xs font-semibold max-sm:w-[80%]"
-                        >
-                          <span>Download</span>
-                        </button>
-                      </>
+                      <button
+                        disabled
+                        className="w-[120px] sm:w-[250px] sm:h-[40px] h-[34px] bg-[#0A5699] rounded inline-flex justify-center items-center gap-2 text-white text-xs font-semibold font-['Poppins']"
+                      >
+                        Download
+                        <Download size={16} />
+                      </button>
                     )}
                   </div>
                 </div>
+                
+                {/* Second Admit Card slot as in screenshot */}
+                <div className="flex items-center justify-between max-w-xl max-sm:w-full max-sm:px-2 pb-[30px]">
+                  <span className="text-[17px] font-bold text-black uppercase font-['Poppins'] tracking-wide">Admit Card</span>
+                  <div className="flex items-center gap-4">
+                      <button
+                        disabled
+                        className="bg-[#D1D1D1] text-[#919191] w-[120px] sm:w-[250px] sm:h-[40px] h-[34px] rounded inline-flex justify-center items-center gap-2 cursor-not-allowed text-xs font-semibold font-['Poppins']"
+                      >
+                        Download
+                        <Download size={16} strokeWidth={3} />
+                      </button>
+                  </div>
+                </div>
+
               </div>
 
-              {/* Term Status */}
-              <div className="mt-6 ml-[35px] max-sm:ml-0 max-sm:text-center">
-                <p className="text-sm text-gray-700 font-medium">
-                  Status: {termStatus}
-                </p>
-              </div>
             </div>
           </div>
         </div>

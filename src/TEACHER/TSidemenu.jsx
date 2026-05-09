@@ -68,16 +68,16 @@ const TSidemenu = () => {
       </div>
 
       {/* ====== Mobile Sidebar (Android layout) ====== */}
-      <div className="sm:hidden  sticky top-0 left-0 w-[65px] bg-[#586734] h-screen flex flex-col items-center justify-between py-4">
-        <div className="flex flex-col gap-3">
+      <div className="sm:hidden font-[Poppins] sticky top-0 left-0 w-[65px] bg-[#586734] h-screen flex flex-col items-center justify-between py-4">
+        <div className="flex flex-col w-full">
           
-          <MobileIcon to="/teacher" img="/dashboard.svg" />
-          <MobileIcon to="/teacherdetails" img="/teacher-16 1.svg" />
-          <MobileIcon to="/teacherattendance" img="/calendar-29 1.svg" />
-          <MobileIcon to="/teacherassign" img="/Bug 2 1.svg" />
-          <MobileIcon to="/teacherselfat" img="/calendar-55 1.svg" />
-          <MobileIcon to="/salary" img="/money-transfer-78 1.svg" />
-          <MobileIcon to="/submission" img="/Bug 2 1.svg" />
+          <MobileIcon to="/teacher" img={<img src="/dashboard.svg" alt="" className="h-[50px] w-[50px]" />} label="Dashboard" />
+          <MobileIcon to="/teacherdetails" img= { <img src ="/teacher-16 1.svg" alt="" className="h-[50px] w-[50px]"/>} label="Details" />
+          <MobileIcon to="/teacherattendance" img={<img src ="/calendar-29 1.svg" alt=""  className="h-[50px] w-[50px] " />  } label="Mark Attendance" />
+          <MobileIcon to="/teacherassign" img={<img src ="/Bug 2 1.svg"alt=""  className="h-[50px] w-[50px] " />  }  label="Assign Work" />
+          <MobileIcon to="/teacherselfat" img={<img src ="/calendar-55 1.svg" alt=""  className="h-[50px] w-[50px] " />  } label="Self Attendance" />
+          <MobileIcon to="/salary" img={<img src ="/money-transfer-78 1.svg" alt=""  className="h-[50px] w-[50px] " />  } label="Salary" />
+          <MobileIcon to="/submission" img={<img src ="/Bug 2 1.svg" alt=""  className="h-[50px] w-[50px] " />  } label="Submission" />
         </div>
 
         <div className="flex flex-col gap-3 items-center">
@@ -125,23 +125,31 @@ const NavItem = ({ img, label, to }) => {
   );
 };
 
-const MobileIcon = ({ img, to }) => {
+const MobileIcon = ({ img, to, label }) => {
   const location = useLocation();
   const isActive = location.pathname === to;
 
   return (
-    <div className="w-full flex justify-center  border-[#F0EADC] ">
+    <div className="w-full flex justify-center border-b border-[#F0EADC] py-2 border-opacity-50">
       <Link
         to={to}
-        className={`flex items-center justify-center w-[50px] h-[50px] transition-all
-          ${isActive ? "bg-[#7c8b4f] rounded-2xl" : ""}`}
+        className={`flex flex-col items-center justify-center w-[60px] h-[70px] transition-all p-1
+          ${isActive ? "bg-[#7c8b4f] rounded-lg" : ""}`}
       >
-        <img
-          src={img}
-          alt=""
-          className={`
-            ${isActive ? "" : ""}`}
-        />
+       {typeof img === "string" ? (
+  <img
+    src={img}
+    alt={label || ""}
+    className={`w-[26px] h-[26px] object-contain ${label ? "mb-1" : ""}`}
+  />
+) : (
+  img
+)}
+        {label && (
+          <span className="text-white text-[8px] font-semibold text-center leading-tight">
+            {label}
+          </span>
+        )}
       </Link>
     </div>
   );

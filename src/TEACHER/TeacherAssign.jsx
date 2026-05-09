@@ -181,7 +181,7 @@ const TeacherAssign = () => {
                 <div className="border-b -mx-0.25 mb-[30px] mt-[6px] border-[#A3A68A]"></div>
 
                 {/* Title */}
-                <div className=" w-[1235px] h-14 bg-[#D3DABE]  ml-[15px] rounded-[5px] gap-[2.5px] border-b-[3px] border-[#576238] flex items-center justify-center ">
+                <div className=" w-[1215px] h-14 bg-[#D3DABE]  mx-[15px] rounded-[5px] gap-[2.5px] border-b-[3px] border-[#576238] flex items-center justify-center ">
                   <img src="/assign.svg" alt="" className="w-6 h-6  " />
                   <p className="text-center justify-start text-black text-2xl font-semibold font-['Inter'] capitalize">
                     Assignment
@@ -191,7 +191,7 @@ const TeacherAssign = () => {
                 {/* Body */}
                 <div className="flex ml-[15px] ">
                   {/* Sidebar */}
-                  <div className="bg-transparent  mt-[20px]  mr-[40px] rounded">
+                  <div className="bg-transparent  mt-[20px]  mr-[20px] rounded">
                     <h2 className="w-36  rounded-[5px]  outline-1 outline-offset-[-1px] outline-[#576238] inline-flex justify-center items-center text-center  mb-[20px]  text-black text-2xl font-semibold font-['Inter'] capitalize">
                       CLASSES
                     </h2>
@@ -437,41 +437,41 @@ const TeacherAssign = () => {
             <TSidemenu />
           </div>
 
-          <main className=" flex-1 h-screen overflow-y-auto overflow-x-hidden">
-            <div className="bg-[#F0EADC]  pb-4 text-gray-800 px-2">
+          <main className=" flex-1 h-screen overflow-y-auto px-2 py-2 overflow-x-hidden">
+            <div className="bg-[#F0EADC]  pb- text-gray-800 ">
               {/* Header – stacked, tight */}
               {/* Header */}
               <div className="flex items-center mb-4">
                 <img
                   src={teacher?.photo || "/men.png"}
                   alt="Teacher"
-                  className="w-[64px] h-[84px] mt-2 rounded-md"
+                  className="w-[64px] h-[84px]  rounded-md"
                 />
-                <div className="ml-4 text-left min-w-0">
+                <div className="ml-4 text-left ">
                   <p className="text-[#000] font-semibold font-[poppins] text-xs">
                     Name: {teacher?.fullName}
                   </p>
-                  <p className="font-semibold font-[poppins] text-xs">
+                  <p className="font-semibold text-[#000] font-[poppins] text-xs">
                     Ph No: {teacher?.mobile}
                   </p>
-                  <p className="font-semibold font-[poppins] break-all text-xs">
+                  <p className="font-semibold text-[#000] font-[poppins] break-all text-xs">
                     Email: {teacher?.email}
                   </p>
                 </div>
               </div>
 
-              <div className="border-b mt-2 -mx-3   mb-3 border-[#A3A68A]" />
+              <div className="border  -mx-3   mb-[15px] border-[#A3A68A]" />
 
               {/* Assignment title bar */}
-              <div className="w-full h-12 bg-[#D3DABE] rounded-[5px] border-b-[3px] border-[#576238] flex items-center justify-center mb-3">
-                <img src="/assign.svg" alt="" className="w-5 h-5 mr-2" />
+              <div className="w-auto   h-12 bg-[#D3DABE]  rounded-[5px] border-b-[3px] border-[#576238] flex items-center justify-center mb-3">
+                <img src="/assign.svg" alt="" className="w-5  h-5 mr-2" />
                 <p className="text-black text-lg font-semibold font-['Inter'] capitalize">
                   Assignment
                 </p>
               </div>
 
               {/* Main content – classes column + form */}
-              <div className="flex  gap-3">
+              <div className="flex   gap-3">
                 {/* Classes column – small like screenshot */}
                 <div className="">
                   <h2 className="w-15 rounded-[5px] outline outline-[#576238] flex justify-center items-center text-center mb-2 text-black text-xs font-semibold font-['Inter']">

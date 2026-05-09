@@ -297,7 +297,7 @@ const TeacherAttendance = () => {
         <div className="border border-[#A3A68A] -mx-4 mb-5"></div>
 
         {/* Filters */}
-        <div className="flex   justify-center mt-2 gap-2">
+        <div className="flex   justify-right ml-[12px] mt-2 gap-2">
           <select
             className="border w-30 border-[#B6B79E] text-xs px-2 py-1 rounded font-semibold"
             value={Class}

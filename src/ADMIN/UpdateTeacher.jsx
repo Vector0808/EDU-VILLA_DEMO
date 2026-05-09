@@ -33,10 +33,10 @@ const UpdateTeacher = () => {
   // Fetch existing teacher data
   useEffect(() => {
     const fetchTeacher = async () => {
-      try {
+      try { 
         //console.log("Teacher ID:", id);
         const token = localStorage.getItem("token");
-        const res = await fetch(`https://erp-backend-2-rajv.onrender.com/api/admin/update-details/${id}`, {
+        const res = await fetch(`https://erp2-0-2.onrender.com/api/admin/update-details/${id}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) throw new Error("Failed to fetch teacher data");
@@ -105,7 +105,7 @@ const UpdateTeacher = () => {
     }
 
     const res = await fetch(
-      `https://erp-backend-2-rajv.onrender.com/api/admin/update-details/${id}`,
+      `https://erp2-0-2.onrender.com/api/admin/update-details/${id}`,
       {
         method: "PUT", 
         headers: {

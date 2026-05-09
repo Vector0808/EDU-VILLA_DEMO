@@ -117,12 +117,11 @@ const Payment1 = () => {
   // if (loading) return <div className="p-6 text-lg">Loading payment details...</div>;
 
   return (
-    <div className="flex h-screen  max-sm:h-auto">
-
+    <div className="flex h-screen overflow-hidden">
       <Sidemenu />
 
-      <main className="overflow-x-auto flex-1 h-screen bg-white max-sm:h-auto">
-        <div className="bg-[#F0EADC] h-screen pb-[30px] text-gray-800 max-sm:min-h-0">
+      <main className="flex-1 overflow-y-auto w-full bg-[#F0EADC]">
+        <div className="w-full min-h-screen pb-[30px] text-gray-800 bg-[#F0EADC]">
 
           {/* ✅ STUDENT HEADER (Responsive) */}
           <div className="hidden sm:flex flex-row gap-[30px]">
@@ -145,30 +144,30 @@ const Payment1 = () => {
                 Ph No: {student.phone}
               </p>
             </div>
-          </div>
+          </div> 
 
-          <div className="sm:hidden flex items-start mb-4 mt-4 px-3">
+          <div className="sm:hidden flex items-start mb-[10px] mt-[22px] px-3">
             <img
               src={student.photo || "/men.png"}
               alt="Student"
               className="w-[64px] h-[84px] rounded-full"
             />
-            <div className="ml-4 space-y-1">
+            <div className="ml-[20px] space-y-1">
               <div className="flex items-start">
-                <span className="w-[90px] font-semibold text-xl text-black">Name :</span>
-                <span className="font-semibold text-xl break-words">{student.FullName}</span>
+                <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-black break-words">{student.FullName}</span>
               </div>
               <div className="flex items-start">
-                <span className="w-[90px] font-semibold text-xl">Class :</span>
-                <span className="font-semibold text-xl">{student.classname || student.class_id}</span>
+                <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-black">{student.classname || student.class_id}</span>
               </div>
               <div className="flex items-start">
-                <span className="w-[90px] font-semibold text-xl">Roll No :</span>
-                <span className="font-semibold text-xl">{student.rollNo}</span>
+                <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo}</span>
               </div>
               <div className="flex items-start">
-                <span className="w-[90px] font-semibold text-xl">Ph No :</span>
-                <span className="font-semibold text-xl">{student.phone}</span>
+                <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-black">{student.phone}</span>
               </div>
             </div>
           </div>

@@ -138,15 +138,15 @@ const Sidemenu = () => {
         </div>
       </div>
       <div className="sm:hidden sticky top-0 left-0 w-[65px] bg-[#586734] h-screen flex flex-col items-center justify-between py-4">
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col font-[Poppins] w-full">
          
-          <MobileIcon to="/student" img="/dashboard.svg" />
-          <MobileIcon to="/dashboard" img="/profile-analysis-41 1.svg" />
-          <MobileIcon to="/attendance" img="/calendar-55 1.svg" />
-          <MobileIcon to="/assignment" img="/checklist-1-7 1.svg" />
-          <MobileIcon to="/studentsubmit" img="/checklist-1-7 1.svg" />
-          <MobileIcon to="/academic" img={Academic} />
-          <MobileIcon to="/payment1" img="/money-transfer-78 1.svg" />
+          <MobileIcon to="/student" img=  { <img src = "/dashboard.svg" alt="" className="h-[50px] w-[50px] " />} label="Dashboard" />
+          <MobileIcon to="/dashboard" img= { <img src = "/profile-analysis-41 1.svg" alt="" className="h-[50px] w-[50px] " />} label="Details" />
+          <MobileIcon to="/attendance" img= { <img src = "/calendar-55 1.svg" alt="" className="h-[50px] w-[50px] " />} label="Attendance" />
+          <MobileIcon to="/assignment" img= { <img src = "/checklist-1-7 1.svg" alt="" className="h-[50px] w-[50px] " />} label="Homework" />
+          <MobileIcon to="/studentsubmit" img= { <img src = "/checklist-1-7 1.svg" alt="" className="h-[50px] w-[50px] " />} label="Submit" />
+          <MobileIcon to="/academic" img={<img src = {Academic} alt="" className="h-[50px] w-[50px] " />}  label="Academic" />
+          <MobileIcon to="/payment1" img= { <img src = "/money-transfer-78 1.svg" alt="" className="h-[50px] w-[50px] " />} label="Payments" />
         </div>
 
         <div className="flex flex-col gap-3 items-center">
@@ -201,27 +201,35 @@ const CheckInItem = ({ img, label }) => (
   </div>
 );
 
-const MobileIcon = ({ img, to }) => {
+const MobileIcon = ({ img, to, label }) => {
   const location = useLocation();
   const isActive = location.pathname === to;
 
   return (
-    <div className="w-full flex flex-col items-center">
-      {/* ITEM SLOT */}
+    <div className="w-full flex justify-center border-b border-[#F0EADC] py-2 border-opacity-50">
       <Link
         to={to}
-        className={` flex items-center justify-center w-[50px] h-[50px]  transition-all
-          ${isActive ? "bg-[#7c8b4f] rounded-2xl" : ""}`}
+        className={`flex flex-col items-center justify-center w-[60px] h-[70px] transition-all p-1
+          ${isActive ? "bg-[#7c8b4f] rounded-lg" : ""}`}
       >
-        <img
-          src={img}
-          alt=""
-          className="w-[34px] h-[34px]"
-        />
-      </Link>
+        {typeof img === "string" ? (
+          <img
+            src={img}
+            alt={label || ""}
+            className={`w-[26px] h-[26px] object-contain ${
+              label ? "mb-1" : ""
+            }`}
+          />
+        ) : (
+          img
+        )}
 
-      {/* DIVIDER */}
-      
+        {label && (
+          <span className="text-white text-[8px] font-semibold text-center leading-tight">
+            {label}
+          </span>
+        )}
+      </Link>
     </div>
   );
 };

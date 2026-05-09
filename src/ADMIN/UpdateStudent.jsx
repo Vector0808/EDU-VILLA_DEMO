@@ -42,7 +42,7 @@ const UpdateStudent = () => {
 
         // ✅ Fetch class list
         const resClass = await fetch(
-          "https://erp-backend-2-rajv.onrender.com/api/admin/classes",
+          "https://erp2-0-2.onrender.com/api/admin/classes",
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -53,7 +53,7 @@ const UpdateStudent = () => {
 
         // ✅ Fetch student data
         const resStudent = await fetch(
-          `https://erp-backend-2-rajv.onrender.com/api/admin/student/${id}`,
+          `https://erp2-0-2.onrender.com/api/admin/student/${id}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -151,7 +151,7 @@ const UpdateStudent = () => {
       }
 
       const res = await fetch(
-        `https://erp-backend-2-rajv.onrender.com/api/admin/student/${id}`,
+        `https://erp2-0-2.onrender.com/api/admin/student/${id}`,
         {
           method: "PUT",
           headers: { Authorization: `Bearer ${token}` },

@@ -120,48 +120,40 @@ const TeacherDetails = () => {
       </main>
 
       {/* ===== Android Layout ===== */}
-      <main className="block sm:hidden flex-1  bg-[#F0EADC] px-3 py-2 overflow-y-auto">
-        <div className="flex flex- items-center mb-2">
-          {/* Avatar */}
+      <main className="block sm:hidden flex-1  bg-[#F0EADC] px-2 py-2 overflow-y-auto">
+        <div className="flex items-center mb-4">
           <img
             src={teacher.photo || "/men.png"}
             alt="Teacher"
-            className="w-[64px] h-[80px] rounded-full mb-2"
+            className="w-[64px] h-[84px] rounded-md"
           />
-
-          {/* Info */}
-          <div className="flex flex-col gap-1 items-start w-full px-2">
-            {/* Name */}
-            <p className="text-black font-semibold break-all text-xl font-[poppins]">
-              Name{teacher.name && ` : ${teacher.name}`}
+          <div className="ml-4 text-left">
+            <p className="text-[#000] font-semibold font-[poppins] text-xs">
+              Name: {teacher.name}
             </p>
-
-            {/* Phone */}
-            <p className="font-semibold text-xl font-[poppins]">
-              Ph No{teacher.phone && ` : ${teacher.phone}`}
+            <p className="text-[#000] font-semibold font-[poppins] text-xs">
+              Ph No: {teacher.phone}
             </p>
-
-            {/* Email (wrap safe) */}
-            {teacher.email && (
-              <p className="font-semibold text-xl font-[poppins] break-all">
-                Email : {teacher.email}
-              </p>
-            )}
+            <p className="text-[#000] font-semibold font-[poppins] break-all text-xs">
+              Email: {teacher.email}
+            </p>
           </div>
         </div>
+
+        <div className="border border-[#A3A68A] -mx-3 mb-[15px]"></div>
 
         {/* Personal Info (compact) */}
         <section className="rounded-lg border border-[#576238] mb-4">
           <h3 className="bg-[#576238] text-white text-lg font-semibold px-3 py-2 rounded-t">
             Personal Information
           </h3>
-          <dl className="divide-y divide-[#576238]">
+          <dl className="divide-y divide-[#576238]"> 
             {Object.entries(teacher.personalInfo).map(([k, v]) => (
               <div key={k} className="grid grid-cols-[45%_55%] px-3 py-2">
-                <dt className="text-black text-sm font-semibold capitalize">
+                <dt className="text-black text-lg font-[Poppins] font-semibold capitalize">
                   {k.replace(/([A-Z])/g, " $1")}:
                 </dt>
-                <dd className="text-[#CF8852] text-sm font-semibold capitalize">
+                <dd className="text-[#CF8852] text-lg font-[Poppins] font-semibold capitalize">
                   {v}
                 </dd>
               </div>
@@ -177,10 +169,10 @@ const TeacherDetails = () => {
           <dl className="divide-y divide-[#576238]">
             {Object.entries(teacher.address).map(([k, v]) => (
               <div key={k} className="grid grid-cols-[45%_55%] px-3 py-2">
-                <dt className="text-black text-sm font-semibold capitalize">
+                <dt className="text-black text-lg font-[Poppins] font-semibold capitalize">
                   {k.replace(/([A-Z])/g, " $1")}:
                 </dt>
-                <dd className="text-[#CF8852] text-sm font-semibold capitalize">
+                <dd className="text-[#CF8852] text-lg font-[Poppins] font-semibold capitalize">
                   {v}
                 </dd>
               </div>

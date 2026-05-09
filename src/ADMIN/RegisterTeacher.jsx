@@ -134,7 +134,7 @@ const RegisterTeacher = () => {
       }
 
       const response = await fetch(
-        "https://erp-backend-2-rajv.onrender.com/api/teachers/register-teacher", 
+        "https://erp2-0-2.onrender.com/api/teachers/register-teacher", 
         {
           method: "POST",
           headers: {

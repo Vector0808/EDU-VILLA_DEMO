@@ -63,28 +63,28 @@ const Payments2 = () => {
             </div>
           </div>
 
-          <div className="sm:hidden flex items-start mb-4 mt-4 px-3">
+          <div className="sm:hidden flex items-start mb-[10px] mt-[22px] px-3">
             <img
               src={student.photo || "/men.png"}
               alt="Student"
               className="w-[64px] h-[84px] rounded-full"
             />
-            <div className="ml-4 space-y-1">
+            <div className="ml-[20px] space-y-1">
               <div className="flex items-start">
-                <span className="w-[90px] font-semibold text-xl text-black">Name :</span>
-                <span className="font-semibold text-xl break-words">{student.name}</span>
+                <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-black break-words">{student.name}</span>
               </div>
               <div className="flex items-start">
-                <span className="w-[90px] font-semibold text-xl">Class :</span>
-                <span className="font-semibold text-xl">{student.class}</span>
+                <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-black">{student.class}</span>
               </div>
               <div className="flex items-start">
-                <span className="w-[90px] font-semibold text-xl">Ph No :</span>
-                <span className="font-semibold text-xl">{student.phone}</span>
+                <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-black">{student.phone}</span>
               </div>
               <div className="flex items-start">
-                <span className="w-[90px] font-semibold text-xl">Email :</span>
-                <span className="font-semibold text-xl break-words">{student.email}</span>
+                <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Email :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-black break-words">{student.email}</span>
               </div>
             </div>
           </div>

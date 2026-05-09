@@ -76,7 +76,7 @@ const DashBoard = () => {
               <p className="text-black text-sm font-semibold font-[Poppins]">
                 Ph No: {student.phone}
               </p>
-            </div>
+            </div> 
           </div>
 
           <div className="border-b sm:mt-[5.7px] font-[Poppins] mb-[30px] border-[#A3A68A]" />
@@ -130,61 +130,46 @@ const DashBoard = () => {
       </main>
 
       {/* ===== Android Layout ===== */}
-      <main className="block sm:hidden flex-1 bg-[#F0EADC] px-3 py-4 overflow-y-auto">
-        <div className="flex items-start mb-4">
-           {/* Avatar */}
+      <main className="block sm:hidden flex-1 bg-[#F0EADC]  overflow-y-auto">
+        <div className="flex items-start mb-[10px] mt-[22px] px-3">
           <img
             src={student.photo || "/men.png"}
             alt="Student"
             className="w-[64px] h-[84px] rounded-full"
           />
-
-          {/* Info */}
-          <div className="ml-4 space-y-1">
-            {/* Name */}
+          <div className="ml-[20px] space-y-1">
             <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xl text-black">
-                Name :
-              </span>
-              <span className="font-semibold text-xl break-words">
-                {student.name}
-              </span>
+              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
+              <span className="font-semibold text-xs font-[Poppins] text-black break-words">{student.name}</span>
             </div>
-
-            {/* Class */}
             <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xl">Class :</span>
-              <span className="font-semibold text-xl">
-                {student.classname || student.class_id}
-              </span>
+              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
+              <span className="font-semibold text-xs font-[Poppins] text-black">{student.classname || student.class_id}</span>
             </div>
-
-            {/* Phone */}
             <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xl">Ph No :</span>
-              <span className="font-semibold text-xl">{student.phone}</span>
+              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
+              <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo}</span>
             </div>
-
-            {/* Email (important for wrap) */}
+            <div className="flex items-start">
+              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
+              <span className="font-semibold text-xs font-[Poppins] text-black">{student.phone}</span>
+            </div>
             {student.email && (
               <div className="flex items-start">
-                <span className="w-[90px] font-semibold text-xl">Email :</span>
-                <span className="font-semibold text-xl break-all">
-                  {student.email}
-                </span>
+                <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Email :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-black break-all">{student.email}</span>
               </div>
             )}
-
-            {/* Roll */}
-            <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xl">Roll No :</span>
-              <span className="font-semibold text-xl">{student.rollNo}</span>
-            </div>
           </div>
+
+
         </div>
 
+        <div className="border-b mb-[30px] border-[#A3A68A]" />
+
         {/* Personal Info */}
-        <section className="rounded-lg border border-[#576238] mb-4">
+     <div className="px-3">
+         <section className="rounded-lg border border-[#576238] mb-4 ">
           <h3 className="bg-[#576238] text-white text-lg font-semibold px-3 py-2 rounded-t">
             Personal Information
           </h3>
@@ -201,9 +186,11 @@ const DashBoard = () => {
             ))}
           </dl>
         </section>
+     </div>
 
         {/* Address */}
-        <section className="rounded-lg border border-[#576238]">
+      <div className="px-3">
+          <section className="rounded-lg border border-[#576238]">
           <h3 className="bg-[#576238] text-white text-lg font-semibold px-3 py-2 rounded-t">
             Address
           </h3>
@@ -220,6 +207,7 @@ const DashBoard = () => {
             ))}
           </dl>
         </section>
+      </div>
       </main>
     </div>
   );
