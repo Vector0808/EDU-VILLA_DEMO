@@ -163,21 +163,21 @@ const Students = () => {
             className="w-[64px] h-[84px] rounded-full"
           /> 
           <div className="ml-[20px] space-y-1">
-            <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black break-words">{student.name}</span>
+            <div className="flex items-start w-full">
+              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
+              <span className="flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-black truncate">{student.name || "ghulam mohiuddin"}</span>
             </div>
             <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black">{student.class || student.class_id}</span>
+              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
+              <span className="font-semibold text-xs font-[Poppins] text-black">{student.class || student.class_id || "ghdsfghfdg"}</span>
             </div>
             <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo}</span>
+              <span className="w-[52px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
+              <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo || "hjgfhdgfhdgfhjjkdfh" }</span>
             </div>
             <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black">{student.phone}</span>
+              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
+              <span className="font-semibold text-xs font-[Poppins] text-black">{student.phone || "hjgfdjfhjkfhjk"}</span>
             </div>
           </div>
         </div>

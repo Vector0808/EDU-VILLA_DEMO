@@ -22,22 +22,32 @@ const Payment1 = () => {
   const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
-    const studentId = localStorage.getItem("student_Id");
-    const token = localStorage.getItem("token");
+  const studentId = localStorage.getItem("student_Id");
+  const token = localStorage.getItem("token");
 
-    if (!month || !token || !studentId) return;
+  if (!token || !studentId) return;
 
-    API.get(`/api/student/payment/fee-structure/${month}`, {
+  setLoading(true);
+
+  API.get(
+    `/api/student/payment/fee-structure/${month || "January"}`,
+    {
       headers: { Authorization: `Bearer ${token}` },
-    })
-      .then((res) => {
-        setStudent(res.data.student || {});
+    }
+  )
+    .then((res) => {
+      setStudent(res.data.student || {});
+
+      // only update fees if month selected
+      if (month) {
         setFees(res.data.fee_structure || {});
-      })
-      .catch((err) => console.error("Error fetching payment data:", err))
-      .finally(() => setLoading(false));
-     ;
-  }, [month]);
+      }
+    })
+    .catch((err) =>
+      console.error("Error fetching payment data:", err)
+    )
+    .finally(() => setLoading(false));
+}, [month]);
   
 
   const totalAmount = fees.Total || 0;
@@ -153,20 +163,20 @@ const Payment1 = () => {
               className="w-[64px] h-[84px] rounded-full"
             />
             <div className="ml-[20px] space-y-1">
-              <div className="flex items-start">
-                <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
-                <span className="font-semibold text-xs font-[Poppins] text-black break-words">{student.FullName}</span>
+              <div className="flex items-start w-full">
+                <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
+                <span className=" flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-black truncate ">{student.FullName || "md raihan fdgfdgfg raza"}</span>
+              </div>
+              <div className="flex items-start w-full">
+                <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
+                <span className=" flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-black truncate ">{student.classname || student.class_id}</span>
+              </div>
+              <div className="flex items-start w-full">
+                <span className="w-[52px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo || "456546545"}</span>
               </div>
               <div className="flex items-start">
-                <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
-                <span className="font-semibold text-xs font-[Poppins] text-black">{student.classname || student.class_id}</span>
-              </div>
-              <div className="flex items-start">
-                <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
-                <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo}</span>
-              </div>
-              <div className="flex items-start">
-                <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
+                <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
                 <span className="font-semibold text-xs font-[Poppins] text-black">{student.phone}</span>
               </div>
             </div>
@@ -342,3 +352,4 @@ const Payment1 = () => {
 };
 
 export default Payment1;
+ 

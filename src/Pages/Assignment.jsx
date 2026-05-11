@@ -115,30 +115,30 @@ const Assignment = () => {
         <div className="sm:hidden flex items-start mb-[10px] mt-[22px] px-3">
           <img
             src={student.photo || "/men.png"}
-            alt="Student"
+            alt="Student" 
             className="w-[64px] h-[84px] rounded-full"
           />
           <div className="ml-[20px] space-y-1">
-            <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black break-words">{student.name}</span>
+            <div className="flex items-start w-full">
+              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
+              <span className="flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-black truncate">{student.name}</span>
             </div>
             <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
+              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
               <span className="font-semibold text-xs font-[Poppins] text-black">{student.class || student.class_id}</span>
             </div>
             <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
+              <span className="w-[52px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
               <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo}</span>
             </div>
             <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
+              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
               <span className="font-semibold text-xs font-[Poppins] text-black">{student.phone}</span>
             </div>
           </div>
         </div>
 
-        <div className="border-b sm:mt-[5.7px] mb-[30px] border-[#A3A68A]" />
+        <div className="border sm:mt-[5.7px] mb-[10px] border-[#A3A68A]" />
 
         <div className="w-full lg:w-[1110px] lg:max-w-none mx-auto px-[10px] sm:px-6 lg:px-0">
           <h1 className="text-[28px] sm:text-[32px] font-[poppins] font-semibold text-black mb-6 uppercase">

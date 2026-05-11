@@ -138,26 +138,26 @@ const DashBoard = () => {
             className="w-[64px] h-[84px] rounded-full"
           />
           <div className="ml-[20px] space-y-1">
-            <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black break-words">{student.name}</span>
+            <div className="flex items-start w-full">
+              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
+              <span className="flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-black truncate">{student.name}</span>
             </div>
             <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
+              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
               <span className="font-semibold text-xs font-[Poppins] text-black">{student.classname || student.class_id}</span>
             </div>
             <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
+              <span className="w-[52px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
               <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo}</span>
             </div>
             <div className="flex items-start">
-              <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
+              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
               <span className="font-semibold text-xs font-[Poppins] text-black">{student.phone}</span>
             </div>
             {student.email && (
               <div className="flex items-start">
-                <span className="w-[90px] font-semibold text-xs font-[Poppins] text-black">Email :</span>
-                <span className="font-semibold text-xs font-[Poppins] text-black break-all">{student.email}</span>
+                <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Email :</span>
+                <span className="flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-black truncate">{student.email}</span>
               </div>
             )}
           </div>
@@ -203,7 +203,7 @@ const DashBoard = () => {
                 <dd className="text-[#CF8852] text-sm font-semibold capitalize">
                   {v}
                 </dd>
-              </div>
+              </div> 
             ))}
           </dl>
         </section>
