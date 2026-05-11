@@ -313,7 +313,7 @@ const TeacherAttendance = () => {
                 Class {i + 1}
               </option>
             ))}
-          </select>
+          </select> 
           <select
             className="border w-30 border-[#B6B79E] text-xs px-2 py-1 rounded font-semibold"
             value={section}

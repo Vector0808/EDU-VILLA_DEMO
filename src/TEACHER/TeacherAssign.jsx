@@ -450,7 +450,7 @@ const TeacherAssign = () => {
                 <div className="ml-4 text-left ">
                   <p className="text-[#000] font-semibold font-[poppins] text-xs">
                     Name: {teacher?.fullName}
-                  </p>
+                  </p> 
                   <p className="font-semibold text-[#000] font-[poppins] text-xs">
                     Ph No: {teacher?.mobile}
                   </p>

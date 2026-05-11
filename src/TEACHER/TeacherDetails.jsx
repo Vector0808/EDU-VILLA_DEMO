@@ -158,7 +158,7 @@ const TeacherDetails = () => {
                 </dd>
               </div>
             ))}
-          </dl>
+          </dl> 
         </section>
 
         {/* Address (compact) */}

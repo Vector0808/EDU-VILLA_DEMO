@@ -136,7 +136,7 @@ const Assignment = () => {
               <span className="font-semibold text-xs font-[Poppins] text-black">{student.phone}</span>
             </div>
           </div>
-        </div>
+        </div> 
 
         <div className="border sm:mt-[5.7px] mb-[10px] border-[#A3A68A]" />
 
@@ -146,14 +146,14 @@ const Assignment = () => {
           </h1>
 
           {/* Assignment Section */}
-          <div className="bg-white border border-gray-400 rounded overflow-hidden mb-8 sm:w-auto  shadow-sm lg:h-[448px] flex flex-col">
+          <div className="bg-white border border-gray-400 rounded overflow-hidden mb-8 sm:w-auto shadow-sm flex flex-col">
             <div className="bg-[#C8D1B7] px-6 py-3 border-b border-gray-400">
               <h2 className="text-[18px] font-[poppins] font-semibold text-black uppercase">
                 ASSIGNMENT
               </h2>
             </div>
 
-            <div className="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2  gap-4 sm:gap-6 flex-1 overflow-y-auto">
+           <div className="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               {assignments.map((a, index) => (
                 <div 
                   key={index}

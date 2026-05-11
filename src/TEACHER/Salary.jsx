@@ -175,19 +175,19 @@ const Salary = () => {
           className="flex justify-center gap-4 flex-
          mb-6"
         >
-          <div className="bg-[#99D3FF] w-[40%] min-w-36 h-24 p-3 rounded-[10px] shadow flex flex-col justify-between">
+          <div className="bg-[#99D3FF] w-[40%] min-w-32 h-24 p-3 rounded-[10px] shadow flex flex-col justify-between">
             <p className="text-sky-800 text-sm flex gap-2 font-semibold">
-              <img src="/Group 77.png" alt="" className="w-5 h-5" /> Total
+              <img src="/Group 77.png" alt="" className="w-5 h-5" /> Total 
             </p>
             <p className="text-sky-800 text-xl font-bold">
               ₹{totalEarnings.toLocaleString()}
             </p>
           </div>
 
-          <div className="bg-[#FAC1C1] w-[40%] min-w-36 h-24 p-3 rounded-[10px] shadow flex flex-col justify-between">
+          <div className="bg-[#FAC1C1] w-[40%] min-w-32 h-24 p-3 rounded-[10px] shadow flex flex-col justify-between">
             <p className="text-red-800 text-sm flex gap-2 font-semibold">
               <img src="/pending.png" alt="" className="w-5 h-5" /> Pending
-            </p>
+            </p> 
             <p className="text-red-800 text-xl font-bold">
               ₹{pendingAmount.toLocaleString()}
             </p>

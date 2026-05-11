@@ -62,12 +62,12 @@ const Submission = () => {
 
             // ✅ Dummy submissions
             const dummySubs = [
-                { student_name: "Aman Khan", class: "Class 1", file_url: "https://example.com/file1.pdf", file_type: "application/pdf" },
-                { student_name: "Riya Singh", class: "Class 1", file_url: "https://example.com/file2.mp4", file_type: "video/mp4" },
-                { student_name: "Arjun Das", class: "Class 2", file_url: "https://example.com/file3.mpeg", file_type: "audio/mpeg" },
-                { student_name: "Sneha Roy", class: "Class 2", file_url: "https://example.com/file4.png", file_type: "image/png" },
-                { student_name: "Imran Ali", class: "Class 3", file_url: "https://example.com/file5.pdf", file_type: "application/pdf" },
-                { student_name: "Pooja Kumari", class: "Class 3", file_url: "https://example.com/file6.mp4", file_type: "video/mp4" },
+                { student_name: "", class: "", file_url: "", file_type: "" },
+                { student_name: "", class: "", file_url: "", file_type: "" },
+                { student_name: "", class: "", file_url: "", file_type: "" },
+                { student_name: "", class: "", file_url: "", file_type: "" },
+                { student_name: "", class: "", file_url: "", file_type: "" },
+                { student_name: "", class: "", file_url: "", file_type: "" },
             ];
 
             setSubmissions(dummySubs);
@@ -229,7 +229,7 @@ const Submission = () => {
                         <p className="font-semibold font-[poppins] break-all text-xs">
                             Email: {teacher?.email || "mdraihanraza88@gmail.com"}
                         </p>
-                    </div>
+                    </div> 
                 </div>
 
                 <div className="border border-[#A3A68A] -mx-4 mb-5"></div>
