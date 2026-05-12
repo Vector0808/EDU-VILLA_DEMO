@@ -2,10 +2,11 @@ import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
 
-const UpdateTeacher = () => {
+const UpdateTeacher = ({ teacherID, onClose }) => {
   console.log("UpdateTeacher component rendered");
-  const { id } = useParams();
-  console.log("Teacher ID from params:", id);
+  const { id: paramId } = useParams();
+  const id = teacherID || paramId;
+  console.log("Teacher ID:", id);
   const navigate = useNavigate();
   const admininfo = JSON.parse(localStorage.getItem("adminInfo")) 
   
@@ -120,7 +121,11 @@ const UpdateTeacher = () => {
     if (!res.ok) throw new Error(data.error || "Update failed");
 
     alert("Teacher updated successfully!");
-    navigate(-1);
+    if (onClose) {
+      onClose();
+    } else {
+      navigate(-1);
+    }
 
   } catch (err) {
     console.error(err);
@@ -129,31 +134,35 @@ const UpdateTeacher = () => {
     setIsLoading(false);
   }
 };
+  const formContent = (
+    <>
+      <div className="flex pt-[px] flex-row justify-between items-center mb-[6px]">
+        <h1 className="justify-start text-[#576238] text-4xl font-semibold ">UPDATE TEACHER</h1>
 
-  return (
-    <div className="flex h-screen">
-      <aside className="w-[270px] bg-[#586734]">
-        <ADSidemenu />
-      </aside>
-      <main className="flex-1 bg-[#F0EADC] p-4 overflow-auto">
- <div className="flex pt-[px]    flex-row justify-between items-center mb-[6px]  ">
-        <h1 className="justify-start text-[#576238]  text-4xl font-semibold ">UPDATE TEACHER</h1>
-
-        <div className="flex items-center  space-x-[15px]">
+        <div className="flex items-center space-x-[15px]">
           <div className="bg-green-900 text-white w-[40px] h-[40px] rounded-full flex items-center justify-center">
             👤
           </div>
-          <div className="text-sm text-">
-         <div className="font-semibold">{admininfo?.name}</div>
+          <div className="text-sm">
+            <div className="font-semibold">{admininfo?.name}</div>
             <div className="text-xs">{admininfo?.email}</div>
           </div>
+          {onClose && (
+            <button
+              onClick={onClose}
+              className="text-4xl text-[#576238] hover:text-red-600 ml-4 pb-2"
+              type="button"
+            >
+              &times;
+            </button>
+          )}
         </div>
       </div>
-      <div className="border-b-2 border-[#576238]  -mx-8 mb-[30px] " ></div>
-        {error && <div className="mb-4 p-2 bg-red-700 text-white">{error}</div>}
+      <div className="border-b-2 border-[#576238] -mx-8 mb-[30px]"></div>
+      {error && <div className="mb-4 p-2 bg-red-700 text-white">{error}</div>}
 
-        <form onSubmit={handleUpdate} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
+      <form onSubmit={handleUpdate} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
             <h2 className="text-lg font-semibold mb-4">Personal Information</h2>
             <Input label="Full Name" name="fullName" value={formData.fullName} onChange={handleChange} required />
             <Input label="Mobile" name="mobile" value={formData.mobile} onChange={handleChange} required />
@@ -199,8 +208,28 @@ const UpdateTeacher = () => {
               {isLoading ? "Updating..." : "Update"}
             </button> 
           </div>
-          </div>
-        </form>
+        </div>
+      </form>
+    </>
+  );
+
+  if (onClose) {
+    return (
+      <div className="fixed inset-0 z-[100] flex items-center justify-center bg-blur bg-opacity-50 backdrop-blur-sm">
+        <div className="bg-[#F0EADC] p-8 rounded-2xl w-[90%] max-w-5xl max-h-[90vh] overflow-y-auto shadow-2xl relative overflow-x-hidden">
+          {formContent}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-screen">
+      <aside className="w-[270px] bg-[#586734]">
+        <ADSidemenu />
+      </aside>
+      <main className="flex-1 bg-[#F0EADC] p-4 overflow-auto">
+        {formContent}
       </main>
     </div>
   );

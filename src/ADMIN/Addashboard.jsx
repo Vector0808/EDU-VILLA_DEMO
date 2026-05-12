@@ -327,8 +327,8 @@ const Addashboard = () => {
     scales: {
       y: {
         min: 0,
-        max: 200,
-        ticks: { stepSize: 50, font: { size: 9 }, color: "#9CA3AF" },
+        max: 30,
+        ticks: { stepSize: 5, font: { size: 8 }, color: "#9CA3AF" },
         grid: { color: "#f3f4f6" },
       },
       x: {
@@ -362,8 +362,8 @@ const Addashboard = () => {
 
       <div className="flex-1 flex flex-col min-w-0">
         {/* HEADER */}
-        <div className="h-[60px] flex items-center justify-between px-8 border-b border-[#DCD3C0] shrink-0">
-          <h1 className="text-3xl font-bold text-[#586734]">DASHBOARD</h1>
+        <div className="h-[50px] flex items-center justify-between ml-[30px] pt-[20px] pr-8    shrink-0">
+          <h1 className="text-4xl font-[Poppins] font-semibold text-[#586734]">DASHBOARD</h1>
 
           <div className="flex items-center gap-3">
             <div className="flex items-center  space-x-[15px]">
@@ -377,6 +377,7 @@ const Addashboard = () => {
             </div>
           </div>
         </div>
+        <div className="border-b border-[#576238] mt-[16px] -mx-8 mb-[30px]  "></div>
 
         {/* MAIN GRID */}
         <div className="flex-1 flex flex-col p-6 overflow-y-auto gap-5">
@@ -433,7 +434,7 @@ const Addashboard = () => {
               </div>
 
               {/* GRAPH */}
-              <div className="flex-1 p-4 flex flex-col">
+              <div className="flex-1 p-4 h-[150px] flex flex-col">
                 <div className="flex justify-between items-center mb-2">
                   <h3 className="text-xs font-bold text-black">Analytics</h3>
 

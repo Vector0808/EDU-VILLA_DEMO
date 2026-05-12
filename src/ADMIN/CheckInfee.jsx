@@ -45,17 +45,17 @@ const CheckInfee = () => {
   };
 
   return (
-    <div className="flex h-screen ">
-      <aside className="w-[270px] grid-cols-[270px_1fr]  h-screen bg-[#586734] sticky print:hidden top-0 left-0">
+    <div className="flex h-screen w-auto  ">
+      <aside className="w-[270px]  h-screen bg-[#586734] sticky print:hidden top-0 left-0">
         <ADSidemenu />
       </aside>
-      <main className="overflow-y-auto  h-screen bg-white">
+      <main className="overflow-y-auto flex-1   h-screen">
         <div
           ref={printRef}
-          className="bg-[#F0EADC] w-[81vw] min-h-screen print:p-0 print: print:bg-[#F0EADC]"
+          className="bg-[#F0EADC] w-full min-h-screen print:p-0 print: print:bg-[#F0EADC]"
         >
           {/* Header */}
-          <div className="flex justify-between items-center mb-[10px] print:hidden">
+          <div className="flex justify-between items-center mb-[16px] print:hidden">
             <h1 className="text-4xl font-semibold ml-[48px] mt-[10px] font-['Poppins'] text-[#576238]">
               CHECK IN
             </h1>
@@ -70,17 +70,17 @@ const CheckInfee = () => {
             </div>
           </div>
 
-          <div className="border-b mb-[30px] border-[#A3A68A]"></div>
+          <div className="border-b mb-[30px] border-[#576238]"></div>
 
           {/* Buttons */}
           <div className="flex gap-3 mb-[30px] ml-[30px] items-center print:hidden">
             <Link
               to={`/maincheckin/${classname}/section/${section}`}
-              className="border border-black h-[36px] flex justify-center items-center w-[121px] px-3.5 py-2 hover:cursor-pointer rounded font-bold"
+              className="border border-black h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
             >
               {classname} {section}
             </Link>
-            <button className="text-black flex justify-center items-center gap-2 h-[36px] w-[140px] px-3.5 py-2 bg-[#FFD95D] rounded-[5px] font-bold">
+            <button className="text-black flex justify-center items-center gap-2 h-[36px] w-auto px-3.5 py-2 bg-[#FFD95D] rounded-[5px] font-bold">
               FEE LOOKUP
             </button>
             <Link
@@ -88,7 +88,7 @@ const CheckInfee = () => {
                 " ",
                 ""
               )}/section/${section}`}
-              className="border border-black h-[36px] flex justify-center items-center w-[246px] px-3.5 py-2 hover:cursor-pointer rounded font-bold"
+              className="border border-black h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
             >
               Attendance LOOKUP
             </Link>
@@ -122,7 +122,7 @@ const CheckInfee = () => {
           </select>
 
           {/* Table Header */}
-          <div className="grid grid-cols-3 bg-[#576238] text-white font-bold ml-[30px] mr-[30px] px-4 py-2 rounded">
+          <div className="grid grid-cols-3 bg-[#576238] text-white font-['Poppins'] text-lg font-bold ml-[30px] mr-[30px] px-4 py-2 rounded">
             <div>STUDENT NAME</div>
             <div>STATUS</div>
             <div>AMOUNT</div>

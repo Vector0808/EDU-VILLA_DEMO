@@ -43,8 +43,8 @@ const CheckInTeacher = () => {
       <main className="overflow-x-auto w-[100vw]  h-screen bg-white">
         <div className="bg-[#F0EADC] min-h-screen">
           {/* Header */}
-          <div className="flex justify-between items-center mb-[10px]">
-            <h1 className="text-3xl font-bold ml-[48px] mt-[10px] text-[#576238]">
+          <div className="flex justify-between items-center mb-[16px]">
+            <h1 className="text-4xl font-semibold font-['Poppins'] ml-[48px] mt-[10px] text-[#576238]">
               CHECK IN
             </h1>
             <div className="flex items-center mt-[10px]">
@@ -58,25 +58,25 @@ const CheckInTeacher = () => {
             </div>
           </div>
 
-          <div className="border-b -mx-0.25 mb-[30px] border-[#A3A68A]"></div>
+          <div className="border-b -mx-0.25 mb-[30px] border-[#576238]"></div>
 
           {/* Top Buttons */}
           <div className="flex pl-[30px] gap-3 mb-6">
             <Link
               to=""
-              className="text-black inline-flex justify-center items-center gap-2 h-[36px] w-[121px] px-3.5 py-2 bg-[#FFD95D] rounded-[5px] font-bold"
+              className="text-black inline-flex justify-center items-center gap-2 h-[36px] w-auto px-3.5 py-2 bg-[#FFD95D] rounded-[5px] font-bold"
             >
               TEACHERS
             </Link>
             <Link
               to={`/checkinsalary/${teacher_id}`}
-              className="border border-[#FBDD7C] h-[36px] flex justify-center items-center w-[193px] px-3.5 py-2 hover:cursor-pointer rounded font-bold"
+              className="border border-[#FBDD7C] h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
             >
               SALARY LOOKUP
             </Link>
             <Link
               to={`/checkintattendance/${teacher_id}`}
-              className="border border-[#FBDD7C] h-[36px] flex justify-center items-center w-[246px] px-3.5 py-2 hover:cursor-pointer rounded font-bold"
+              className="border border-[#FBDD7C] h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
             >
               Attendance LOOKUP
             </Link>

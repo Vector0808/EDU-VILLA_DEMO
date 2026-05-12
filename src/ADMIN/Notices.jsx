@@ -44,11 +44,11 @@ const ImagePlusIcon = () => (
 
 const CardHeader = ({ leftTitle, rightTitle, highlightSide }) => {
   return (
-    <div className="flex justify-between items-center bg-[#EBDCFF] h-[45px] text-base">
-      <div className={`h-full flex items-center px-6 font-semibold ${highlightSide === 'left' ? 'bg-[#CBA4FF] text-[#4A1D96]' : 'text-[#4A1D96]'}`}>
+    <div className="flex justify-between items-center bg-[#F7F2FF] h-[45px] text-base">
+      <div className={`h-full flex items-center px-6 font-semibold ${highlightSide === 'left' ? 'bg-[#D0B2FF] opacity-60 text-black' : 'text-black opacity-60'}`}>
         {leftTitle}
       </div>
-      <div className={`h-full flex items-center px-6 font-semibold ${highlightSide === 'right' ? 'bg-[#CBA4FF] text-[#4A1D96]' : 'text-[#4A1D96]'}`}>
+      <div className={`h-full flex items-center px-6 font-semibold ${highlightSide === 'right' ? 'bg-[#D0B2FF] opacity-60 text-black' : 'text-black opacity-60'}`}>
         {rightTitle}
       </div>
     </div>
@@ -104,10 +104,10 @@ const Notices = () => {
       </aside>
 
       <main className="overflow-y-auto w-[100vw] h-screen bg-white">
-        <div className="min-h-screen bg-[#F0EADC] pr-8 pl-4 font-sans pb-10">
+        <div className="min-h-screen bg-[#F0EADC] pr-8 pl-[30px] font-sans pb-[30px]">
           {/* Header */}
           <div className="flex pt-[10px] flex-row justify-between items-center mb-[10px]">
-            <h1 className="justify-start text-[#576238] text-4xl font-semibold uppercase">
+            <h1 className="justify-start text-[#576238] text-4xl font-[Poppins] font-semibold uppercase">
               NOTICES
             </h1>
 
@@ -121,7 +121,7 @@ const Notices = () => {
               </div>
             </div>
           </div>
-          <div className="border-b-2 border-[#576238] mt-[16px] -mx-8 mb-[30px]"></div>
+          <div className="border-b border-[#576238] mt-[16px] -mx-8 mb-[30px]"></div>
 
           {/* Grid Layout */}
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
@@ -135,6 +135,7 @@ const Notices = () => {
                     title="Sunday Classes" 
                     time="22 hrs ago" 
                     desc="Each Notices sending by Admin will appear here, even students issue notices send by them will appear here" 
+                    
                   />
                   <DownloadCard title="New Joinee" />
                 </div>
@@ -231,4 +232,4 @@ const Notices = () => {
   );
 };
 
-export default Notices;
+export default Notices;

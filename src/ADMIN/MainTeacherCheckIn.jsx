@@ -9,7 +9,8 @@ import { useNavigate } from "react-router-dom";
 import { MdDelete } from "react-icons/md";
 
 import DeleteTeacher from "./DeleteTeacher.jsx";
- 
+import UpdateTeacher from "./UpdateTeacher.jsx";
+
 const MainTeacherCheckIn = () => {
   const [teacher, setTeacher] = useState({});
   const [active, setActive] = useState(null); // 👈 NEW
@@ -75,7 +76,7 @@ const MainTeacherCheckIn = () => {
       <main className="overflow-x-auto w-[100vw]  h-screen bg-white">
         <div className="bg-[#F0EADC]  min-h-screen print:p-0 print:bg-white">
           {/* Header */}
-          <div className="flex justify-between items-center mb-[10px]">
+          <div className="flex justify-between items-center mb-[16px]">
             <h1 className="text-4xl font-semibold ml-[48px] mt-[10px] font-['Poppins'] text-[#576238]">
               CHECK IN
             </h1>
@@ -90,7 +91,7 @@ const MainTeacherCheckIn = () => {
             </div>
           </div>
 
-          <div className="border-b mb-[30px] border-[#A3A68A]"></div>
+          <div className="border-b mb-[30px] border-[#576238]"></div>
 
           {/* Teacher Name */}
           <div className="flex items-center gap-3 ml-[10px] mb-[30px]">
@@ -128,12 +129,12 @@ const MainTeacherCheckIn = () => {
                           <MdDelete />
                           <span>Delete</span>
                         </button>
-                        <Link
-                          to={`/updateteacher/${teacher_id}`}
+                        <button
+                          onClick={() => setActive("edit")}
                           className="cursor-pointer"
                         >
                           ✎ Edit
-                        </Link>
+                        </button>
                       </div>
                     </div>
                   </th>
@@ -286,6 +287,14 @@ const MainTeacherCheckIn = () => {
       {active === "delete" && (
         <DeleteTeacher
           teacherId={teacher_id}
+          onClose={() => {
+            setActive(null);
+          }}
+        />
+      )}
+      {active === "edit" && (
+        <UpdateTeacher
+          teacherID={teacher_id}
           onClose={() => {
             setActive(null);
           }}

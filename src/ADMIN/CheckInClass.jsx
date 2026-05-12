@@ -7,6 +7,7 @@ import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { MdDelete } from "react-icons/md";
 import Delete from "./Delete.jsx";
+import UpdateStudent from "./UpdateStudent.jsx";
 
 const CheckInClass = () => {
   const [student, setStudent] = useState("");
@@ -200,7 +201,7 @@ const CheckInClass = () => {
       <main className="overflow-y-auto h-screen bg-white">
         <div className="bg-[#F0EADC] w-full min-h-screen ">
           {/* Header */}
-          <div className="flex justify-between items-center mb-[10px]">
+          <div className="flex justify-between items-center mb-[16px]">
             <h1 className="text-4xl font-semibold ml-[48px] mt-[10px] font-['Poppins'] text-[#576238]">
               CHECK IN
             </h1>
@@ -215,7 +216,7 @@ const CheckInClass = () => {
             </div>
           </div>
 
-          <div className="border-b mb-[30px] border-[#A3A68A]"></div>
+          <div className="border-b mb-[30px] border-[#576238]"></div>
 
           {/* Student Header */}
           <div className="flex items-center gap-3 ml-[10px] mb-[30px]">
@@ -252,12 +253,12 @@ const CheckInClass = () => {
                           <MdDelete /> <span>Delete</span>
                         </button>
 
-                        <Link
-                          to={`/updatestudent/${student.id}`}
+                        <button
+                          onClick={() => setActive("edit")}
                           className="cursor-pointer"
                         >
                           ✎ Edit
-                        </Link>
+                        </button>
                       </div>
                     </div>
                   </th>
@@ -495,6 +496,14 @@ const CheckInClass = () => {
       </main>
       {active === "delete" && (
         <Delete
+          studentID={student.id}
+          onClose={() => {
+            setActive(null);
+          }}
+        />
+      )}
+      {active === "edit" && (
+        <UpdateStudent
           studentID={student.id}
           onClose={() => {
             setActive(null);

@@ -11,7 +11,7 @@ const MarkAttendance = () => {
 
   const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
   const [selectedDate, setSelectedDate] = useState(
-    new Date().toISOString().split("T")[0]
+    new Date().toISOString().split("T")[0] 
   );
 
   // Fetch data from backend (centralized API)
@@ -161,7 +161,7 @@ setAttendanceData(Array.isArray(res.data) ? res.data : res.data.teachers || []);
           {/* Title */}
           <div>
             <div className="flex justify-between items-center ]  mb-[10px]  ">
-              <h1 className="text-3xl font-bold ml-[48px] mt-[10px] text-[#576238]">
+              <h1 className="text-4xl font-['Poppins'] font-semibold ml-[32px] mt-[10px] text-[#576238]">
                 MARK ATTENDANCE
               </h1>
               <div className="flex items-center mt-[10px] ">
@@ -174,7 +174,7 @@ setAttendanceData(Array.isArray(res.data) ? res.data : res.data.teachers || []);
                 </div>
               </div>
             </div>
-            <div className="border-b -mx-0.25 mb-[30px] border-[#A3A68A]"></div>
+            <div className="border-b -mx-0.25 mb-[30px] mt-[16px] border-[#576238]"></div>
 
             <input
               type="date"

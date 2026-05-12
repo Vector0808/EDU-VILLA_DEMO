@@ -165,7 +165,7 @@ const RegisterStudent = () => {
       if (studentImage) {
         formPayload.append("image", studentImage); // add the image file
       }
- 
+  
       const response = await fetch(
         "https://erp2-0-2.onrender.com/api/students/register-student",
         {
@@ -226,7 +226,7 @@ const RegisterStudent = () => {
         <div className="min-h-screen bg-[#F0EADC] pr-8 pl-4     font-sans">
           {/* Header */}
           <div className="flex pt-[10px]    flex-row justify-between items-center mb-[10px]  ">
-            <h1 className="justify-start text-[#576238]  text-4xl font-semibold ">
+            <h1 className="justify-start font-['Poppins'] text-[#576238]  text-4xl font-semibold ">
               REGISTER STUDENT
             </h1>
 
@@ -238,9 +238,9 @@ const RegisterStudent = () => {
                 <div className="font-semibold">{admininfo?.name}</div>
                 <div className="text-xs">{admininfo?.email}</div>
               </div>
-            </div>
+            </div> 
           </div>
-          <div className="border-b-2 border-[#576238] mt-[16px] -mx-8 mb-[30px]  "></div>
+          <div className="border-b border-[#576238] mt-[16px] -mx-8 mb-[30px]  "></div>
 
           {/* Error Message */}
           {error && (

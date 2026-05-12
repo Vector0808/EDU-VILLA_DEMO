@@ -17,7 +17,7 @@ const CheckInattendance = () => {
       `/api/admin/attendance/${classname.toLowerCase()}/${section.toLowerCase()}/${month}`
     );
     const data = res.data;
-    setStudentData(data);
+    setStudentData(data); 
   }; 
 
   console.log("student ", studentData);
@@ -64,13 +64,13 @@ const CheckInattendance = () => {
         <ADSidemenu />
       </aside>
 
-      <main className="overflow-x-auto w-[100vw]  h-screen bg-white">
+      <main className="overflow-x-auto w-[100vw]  h-screen ">
         <div
           ref={printRef}
           className="bg-[#F0EADC]  min-h-screen print:p-0 print:bg-white"
         >
           {/* Header */}
-          <div className="flex justify-between items-center mb-[10px] print:hidden ">
+          <div className="flex justify-between items-center mb-[16px] print:hidden ">
             <h1 className="text-4xl font-semibold ml-[48px] mt-[10px] font-['Poppins'] text-[#576238]">
               CHECK IN
             </h1>
@@ -84,24 +84,24 @@ const CheckInattendance = () => {
               </div>
             </div>
           </div>
-          <div className="border-b mb-[30px] border-[#A3A68A]"></div>
+          <div className="border-b mb-[30px] border-[#576238]"></div>
 
           {/* Controls */}
           <div className="flex gap-3 mb-[30px] ml-[30px] items-center print:hidden">
             <Link
               to={`/maincheckin/${classname}/section/${section}`}
-              className="border border-black h-[36px] flex justify-center items-center w-[121px] px-3.5 py-2 hover:cursor-pointer rounded font-bold"
+              className="border border-black h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
             >
               {classname}
               {section}
             </Link>
             <Link
               to={`/checkinfee/${classname.replace()}/section/${section}`}
-              className="border border-black h-[36px] flex justify-center items-center w-[142] px-3.5 py-2 hover:cursor-pointer rounded font-bold"
+              className="border border-black h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
             >
               FEE LOOKUP
             </Link>
-            <button className="text-black flex justify-center items-center gap-2 h-[36px] w-[240px] px-3.5 py-2 bg-[#FFD95D] rounded-[5px] font-bold">
+            <button className="text-black flex justify-center items-center gap-2 h-[36px] w-auto px-3.5 py-2 bg-[#FFD95D] rounded-[5px] font-bold">
               Attendance LOOKUP
             </button>
 
