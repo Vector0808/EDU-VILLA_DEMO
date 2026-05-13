@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import ADSidemenu from "./ADSidemenu";
+
+const API_BASE = "https://erp2-0-2.onrender.com";
 
 const Avatar = () => (
   <div className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center overflow-hidden bg-gray-50 shrink-0">
@@ -55,7 +57,7 @@ const CardHeader = ({ leftTitle, rightTitle, highlightSide }) => {
   )
 }
 
-const IssueCard = ({ title, time, desc, showDelete }) => (
+const IssueCard = ({ title, time, desc, showDelete, attachmentUrl }) => (
   <div className="flex border border-gray-200 rounded-md p-4 items-start bg-white">
     <Avatar />
     <div className="flex-1 min-w-0 ml-4">
@@ -71,20 +73,37 @@ const IssueCard = ({ title, time, desc, showDelete }) => (
         </div>
       </div>
       <p className="text-[13px] text-gray-600 leading-snug pr-4">{desc}</p>
+      {attachmentUrl && (
+        <a 
+          href={attachmentUrl.startsWith('http') ? attachmentUrl : `${API_BASE}${attachmentUrl}`} 
+          target="_blank" 
+          rel="noreferrer" 
+          className="mt-3 inline-flex items-center gap-2 border border-gray-300 px-3 py-1.5 rounded-md text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+        >
+          <DownloadIcon /> Attachment
+        </a>
+      )}
     </div>
   </div>
 );
 
-const DownloadCard = ({ title, showDelete }) => (
+const DownloadCard = ({ title, showDelete, url }) => (
   <div className="flex border border-gray-200 rounded-md p-4 items-center justify-between bg-white">
     <div className="flex items-center">
       <Avatar />
       <h3 className="font-semibold text-sm text-gray-800 ml-4">{title}</h3>
     </div>
     <div className="flex items-center gap-4">
-      <button className="flex items-center gap-2 border border-gray-300 px-4 py-1.5 rounded-md text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
-        <DownloadIcon /> Download
-      </button>
+      {url && (
+        <a 
+          href={url.startsWith('http') ? url : `${API_BASE}${url}`} 
+          target="_blank" 
+          rel="noreferrer" 
+          className="flex items-center gap-2 border border-gray-300 px-4 py-1.5 rounded-md text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+        >
+          <DownloadIcon /> Download
+        </a>
+      )}
       {showDelete && (
         <button className="text-gray-500 hover:text-red-500 transition-colors">
           <TrashIcon />
@@ -94,8 +113,155 @@ const DownloadCard = ({ title, showDelete }) => (
   </div>
 );
 
+const formatDate = (dateStr) => {
+  if (!dateStr) return "";
+  const date = new Date(dateStr);
+  const now = new Date();
+  const diffInHours = Math.floor((now - date) / (1000 * 60 * 60));
+  if (diffInHours < 24 && diffInHours > 0) {
+    return `${diffInHours} hrs ago`;
+  }
+  return date.toLocaleDateString();
+};
+
 const Notices = () => {
   const admininfo = JSON.parse(localStorage.getItem("adminInfo")) || { name: 'ADMIN USER', email: 'mdraihanraza@admin.com' };
+
+  const [studentIssues, setStudentIssues] = useState([]);
+  const [teacherIssues, setTeacherIssues] = useState([]);
+  const [classes, setClasses] = useState([]);
+  const [teachers, setTeachers] = useState([]);
+  const [studentNotices, setStudentNotices] = useState([]);
+  const [teacherNotices, setTeacherNotices] = useState([]);
+
+  const [studentNoticeData, setStudentNoticeData] = useState({
+    title: '', classname: '', message: '', file: null
+  });
+
+  const [teacherNoticeData, setTeacherNoticeData] = useState({
+    title: '', teacher_id: '', message: '', file: null
+  });
+
+  const fetchStudentIssues = async () => {
+    try {
+      const res = await fetch(`${API_BASE}/api/admin/notices/view-student/issues`, {
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+      });
+      const data = await res.json();
+      if (data.success) setStudentIssues(data.issues || []);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const fetchTeacherIssues = async () => {
+    try {
+      const res = await fetch(`${API_BASE}/api/admin/notices/view-teachers/issue`, {
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+      });
+      const data = await res.json();
+      if (data.success) setTeacherIssues(data.issues || []);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const fetchClasses = async () => {
+    try {
+      const res = await fetch(`${API_BASE}/api/admin/notices/classes`);
+      const data = await res.json();
+      if (Array.isArray(data)) setClasses(data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const fetchTeachers = async () => {
+    try {
+      const res = await fetch(`${API_BASE}/api/admin/notices/teachers`);
+      const data = await res.json();
+      if (Array.isArray(data)) setTeachers(data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const fetchStudentNotices = async () => {
+    try {
+      const res = await fetch(`${API_BASE}/api/admin/notices/get-notices?target=student`);
+      const data = await res.json();
+      if (Array.isArray(data)) setStudentNotices(data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const fetchTeacherNotices = async () => {
+    try {
+      const res = await fetch(`${API_BASE}/api/admin/notices/get-notices?target=teacher`);
+      const data = await res.json();
+      if (Array.isArray(data)) setTeacherNotices(data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  useEffect(() => {
+    fetchStudentIssues();
+    fetchTeacherIssues();
+    fetchClasses();
+    fetchTeachers();
+    fetchStudentNotices();
+    fetchTeacherNotices();
+  }, []);
+
+  const handleSendNotice = async (target) => {
+    const data = target === 'student' ? studentNoticeData : teacherNoticeData;
+    
+    if (!data.title) return alert("Subject required");
+    if (target === 'student' && !data.classname) return alert("Class required");
+    if (target === 'teacher' && !data.teacher_id) return alert("Teacher required");
+    if (!data.message && !data.file) return alert("Message or attachment required");
+
+    const formData = new FormData();
+    formData.append('title', data.title);
+    formData.append('target', target);
+    if (data.message) formData.append('message', data.message);
+    
+    if (target === 'student') {
+      formData.append('classname', data.classname);
+    } else {
+      formData.append('teacher_id', data.teacher_id);
+    }
+
+    if (data.file) {
+      formData.append('attachment', data.file);
+    }
+
+    try {
+      const res = await fetch(`${API_BASE}/api/admin/notices/create-notice`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
+        body: formData,
+      });
+      const result = await res.json();
+      if (res.ok || res.status === 201) {
+        alert("Notice sent successfully");
+        if (target === 'student') {
+          setStudentNoticeData({ title: '', classname: '', message: '', file: null });
+          fetchStudentNotices();
+        } else {
+          setTeacherNoticeData({ title: '', teacher_id: '', message: '', file: null });
+          fetchTeacherNotices();
+        }
+      } else {
+        alert(result.error || "Failed to send notice");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Failed to send notice");
+    }
+  };
 
   return (
     <div className="mx-auto flex h-screen">
@@ -128,16 +294,20 @@ const Notices = () => {
             {/* Left Column (Student) */}
             <div className="space-y-8">
               {/* Student Issues */}
-              <div className="bg-white rounded-md shadow-sm overflow-hidden">
+              <div className="bg-white rounded-md shadow-sm overflow-hidden h-[400px] flex flex-col">
                 <CardHeader leftTitle="Student Issues" rightTitle="" highlightSide="left" />
-                <div className="p-5 space-y-4">
-                  <IssueCard 
-                    title="Sunday Classes" 
-                    time="22 hrs ago" 
-                    desc="Each Notices sending by Admin will appear here, even students issue notices send by them will appear here" 
-                    
-                  />
-                  <DownloadCard title="New Joinee" />
+                <div className="p-5 space-y-4 overflow-y-auto flex-1 custom-scrollbar">
+                  {studentIssues.length > 0 ? studentIssues.map(issue => (
+                    <IssueCard 
+                      key={issue.id}
+                      title={issue.subject || "Student Issue"} 
+                      time={formatDate(issue.created_at)} 
+                      desc={issue.message} 
+                      attachmentUrl={issue.attachment}
+                    />
+                  )) : (
+                    <p className="text-sm text-gray-500 text-center py-4">No issues found.</p>
+                  )}
                 </div>
               </div>
 
@@ -146,32 +316,64 @@ const Notices = () => {
                 <CardHeader leftTitle="Send Notice" rightTitle="Student" highlightSide="right" />
                 <div className="p-5 space-y-5">
                   <div className="flex gap-4">
-                    <input type="text" placeholder="Write Subject" className="border border-gray-200 rounded px-4 py-2.5 text-sm flex-1 outline-none focus:border-[#CBA4FF]" />
-                    <select className="border border-gray-200 rounded px-4 py-2.5 text-sm text-gray-500 w-[160px] outline-none">
-                      <option>Select Class</option>
+                    <input 
+                      type="text" 
+                      placeholder="Write Subject" 
+                      value={studentNoticeData.title}
+                      onChange={e => setStudentNoticeData({...studentNoticeData, title: e.target.value})}
+                      className="border border-gray-200 rounded px-4 py-2.5 text-sm flex-1 outline-none focus:border-[#CBA4FF]" 
+                    />
+                    <select 
+                      value={studentNoticeData.classname}
+                      onChange={e => setStudentNoticeData({...studentNoticeData, classname: e.target.value})}
+                      className="border border-gray-200 rounded px-4 py-2.5 text-sm text-gray-500 w-[160px] outline-none"
+                    >
+                      <option value="">Select Class</option>
+                      <option value="All">All Classes</option>
+                      {classes.map((cls, idx) => (
+                        <option key={idx} value={cls}>{cls}</option>
+                      ))}
                     </select>
                   </div>
-                  <textarea placeholder="Type here..." className="w-full border border-gray-200 rounded px-4 py-3 text-sm h-28 resize-none outline-none focus:border-[#CBA4FF]"></textarea>
-                  <button className="w-full border-2 border-dashed border-[#b3b3b3] rounded-md p-3.5 flex justify-center items-center gap-2 text-sm text-[#586734] font-semibold hover:bg-gray-50 transition-colors">
-                    Select Attachment <ImagePlusIcon />
-                  </button>
-                  <button className="w-full bg-[#004A8F] text-white font-semibold py-3 rounded-md flex justify-center items-center gap-2 hover:bg-[#003B73] transition-colors">
+                  <textarea 
+                    placeholder="Type here..." 
+                    value={studentNoticeData.message}
+                    onChange={e => setStudentNoticeData({...studentNoticeData, message: e.target.value})}
+                    className="w-full border border-gray-200 rounded px-4 py-3 text-sm h-28 resize-none outline-none focus:border-[#CBA4FF]"
+                  ></textarea>
+                  <label className="w-full cursor-pointer border-2 border-dashed border-[#b3b3b3] rounded-md p-3.5 flex justify-center items-center gap-2 text-sm text-[#586734] font-semibold hover:bg-gray-50 transition-colors">
+                    <span className="truncate max-w-[80%]">{studentNoticeData.file ? studentNoticeData.file.name : "Select Attachment"}</span> <ImagePlusIcon />
+                    <input 
+                      type="file" 
+                      className="hidden" 
+                      accept=".png,.jpg,.jpeg,.pdf"
+                      onChange={e => setStudentNoticeData({...studentNoticeData, file: e.target.files[0]})} 
+                    />
+                  </label>
+                  <button 
+                    onClick={() => handleSendNotice('student')}
+                    className="w-full bg-[#004A8F] text-white font-semibold py-3 rounded-md flex justify-center items-center gap-2 hover:bg-[#003B73] transition-colors"
+                  >
                     Send To Student <SendIcon />
                   </button>
                 </div>
               </div>
 
               {/* Uploaded Notices Admin - Student */}
-              <div className="bg-white rounded-md shadow-sm overflow-hidden">
+              <div className="bg-white rounded-md shadow-sm overflow-hidden h-[400px] flex flex-col">
                 <CardHeader leftTitle="Student" rightTitle="Uploaded Notices by Admin" highlightSide="left" />
-                <div className="p-5 space-y-4">
-                  <IssueCard 
-                    title="Sunday Classes" 
-                    time="22 hrs ago" 
-                    desc="Each Notices sending by Admin will appear here, even students issue notices send by them will appear here" 
-                    showDelete
-                  />
-                  <DownloadCard title="New Joinee" showDelete />
+                <div className="p-5 space-y-4 overflow-y-auto flex-1 custom-scrollbar">
+                  {studentNotices.length > 0 ? studentNotices.map(notice => (
+                    <IssueCard 
+                      key={notice.id}
+                      title={notice.title} 
+                      time={formatDate(notice.created_at)} 
+                      desc={notice.message} 
+                      attachmentUrl={notice.attachment}
+                    />
+                  )) : (
+                    <p className="text-sm text-gray-500 text-center py-4">No notices found.</p>
+                  )}
                 </div>
               </div>
             </div>
@@ -179,15 +381,20 @@ const Notices = () => {
             {/* Right Column (Teacher) */}
             <div className="space-y-8">
               {/* Teacher Issues */}
-              <div className="bg-white rounded-md shadow-sm overflow-hidden">
+              <div className="bg-white rounded-md shadow-sm overflow-hidden h-[400px] flex flex-col">
                 <CardHeader leftTitle="Teacher Issues" rightTitle="" highlightSide="left" />
-                <div className="p-5 space-y-4">
-                  <IssueCard 
-                    title="Competition 2k26" 
-                    time="22 hrs ago" 
-                    desc="Each Notices sending by Admin will appear here, even students issue notices send by them will appear here" 
-                  />
-                  <DownloadCard title="HOLIDAY" />
+                <div className="p-5 space-y-4 overflow-y-auto flex-1 custom-scrollbar">
+                  {teacherIssues.length > 0 ? teacherIssues.map(issue => (
+                    <IssueCard 
+                      key={issue.id}
+                      title={issue.subject || (issue.message ? issue.message.substring(0, 30) : "Teacher Issue")} 
+                      time={formatDate(issue.created_at)} 
+                      desc={issue.message} 
+                      attachmentUrl={issue.attachment}
+                    />
+                  )) : (
+                    <p className="text-sm text-gray-500 text-center py-4">No issues found.</p>
+                  )}
                 </div>
               </div>
 
@@ -196,38 +403,88 @@ const Notices = () => {
                 <CardHeader leftTitle="Send Notice" rightTitle="Teacher" highlightSide="right" />
                 <div className="p-5 space-y-5">
                   <div className="flex gap-4">
-                    <input type="text" placeholder="Write Subject" className="border border-gray-200 rounded px-4 py-2.5 text-sm flex-1 outline-none focus:border-[#CBA4FF]" />
-                    <select className="border border-gray-200 rounded px-4 py-2.5 text-sm text-gray-500 w-[160px] outline-none">
-                      <option>Select Teacher</option>
+                    <input 
+                      type="text" 
+                      placeholder="Write Subject" 
+                      value={teacherNoticeData.title}
+                      onChange={e => setTeacherNoticeData({...teacherNoticeData, title: e.target.value})}
+                      className="border border-gray-200 rounded px-4 py-2.5 text-sm flex-1 outline-none focus:border-[#CBA4FF]" 
+                    />
+                    <select 
+                      value={teacherNoticeData.teacher_id}
+                      onChange={e => setTeacherNoticeData({...teacherNoticeData, teacher_id: e.target.value})}
+                      className="border border-gray-200 rounded px-4 py-2.5 text-sm text-gray-500 w-[160px] outline-none"
+                    >
+                      <option value="">Select Teacher</option>
+                      <option value="All">All Teachers</option>
+                      {teachers.map((teacher) => (
+                        <option key={teacher.id} value={teacher.id}>{teacher.name}</option>
+                      ))}
                     </select>
                   </div>
-                  <textarea placeholder="Type here..." className="w-full border border-gray-200 rounded px-4 py-3 text-sm h-28 resize-none outline-none focus:border-[#CBA4FF]"></textarea>
-                  <button className="w-full border-2 border-dashed border-[#b3b3b3] rounded-md p-3.5 flex justify-center items-center gap-2 text-sm text-[#586734] font-semibold hover:bg-gray-50 transition-colors">
-                    Select Attachment <ImagePlusIcon />
-                  </button>
-                  <button className="w-full bg-[#004A8F] text-white font-semibold py-3 rounded-md flex justify-center items-center gap-2 hover:bg-[#003B73] transition-colors">
+                  <textarea 
+                    placeholder="Type here..." 
+                    value={teacherNoticeData.message}
+                    onChange={e => setTeacherNoticeData({...teacherNoticeData, message: e.target.value})}
+                    className="w-full border border-gray-200 rounded px-4 py-3 text-sm h-28 resize-none outline-none focus:border-[#CBA4FF]"
+                  ></textarea>
+                  <label className="w-full cursor-pointer border-2 border-dashed border-[#b3b3b3] rounded-md p-3.5 flex justify-center items-center gap-2 text-sm text-[#586734] font-semibold hover:bg-gray-50 transition-colors">
+                    <span className="truncate max-w-[80%]">{teacherNoticeData.file ? teacherNoticeData.file.name : "Select Attachment"}</span> <ImagePlusIcon />
+                    <input 
+                      type="file" 
+                      className="hidden" 
+                      accept=".png,.jpg,.jpeg,.pdf"
+                      onChange={e => setTeacherNoticeData({...teacherNoticeData, file: e.target.files[0]})} 
+                    />
+                  </label>
+                  <button 
+                    onClick={() => handleSendNotice('teacher')}
+                    className="w-full bg-[#004A8F] text-white font-semibold py-3 rounded-md flex justify-center items-center gap-2 hover:bg-[#003B73] transition-colors"
+                  >
                     Send To Teacher <SendIcon />
                   </button>
                 </div>
               </div>
 
               {/* Uploaded Notices Admin - Teacher */}
-              <div className="bg-white rounded-md shadow-sm overflow-hidden">
+              <div className="bg-white rounded-md shadow-sm overflow-hidden h-[400px] flex flex-col">
                 <CardHeader leftTitle="Teacher" rightTitle="Uploaded Notices by Admin" highlightSide="left" />
-                <div className="p-5 space-y-4">
-                  <IssueCard 
-                    title="Sunday Classes" 
-                    time="22 hrs ago" 
-                    desc="Each Notices sending by Admin will appear here, even students issue notices send by them will appear here" 
-                    showDelete
-                  />
-                  <DownloadCard title="New Joinee" showDelete />
+                <div className="p-5 space-y-4 overflow-y-auto flex-1 custom-scrollbar">
+                  {teacherNotices.length > 0 ? teacherNotices.map(notice => (
+                    <IssueCard 
+                      key={notice.id}
+                      title={notice.title} 
+                      time={formatDate(notice.created_at)} 
+                      desc={notice.message} 
+                      attachmentUrl={notice.attachment}
+                    />
+                  )) : (
+                    <p className="text-sm text-gray-500 text-center py-4">No notices found.</p>
+                  )}
                 </div>
               </div>
             </div>
           </div>
         </div>
       </main>
+      
+      {/* Custom Scrollbar Styles */}
+      <style dangerouslySetInnerHTML={{__html: `
+        .custom-scrollbar::-webkit-scrollbar {
+          width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+          background: #f1f1f1; 
+          border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+          background: #d1d5db; 
+          border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: #9ca3af; 
+        }
+      `}} />
     </div>
   );
 };
