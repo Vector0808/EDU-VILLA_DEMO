@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import TSidemenu from './TSidemenu';
 import { FaPlus, FaLink, FaPaperPlane, FaRegImage } from 'react-icons/fa';
+import { Loader2 } from 'lucide-react';
 import API from '../API/axiosConfig';
 
 const Teacher = () => {
@@ -38,6 +39,10 @@ const Teacher = () => {
       time: ''
     });
 
+    const [isGeneratingLive, setIsGeneratingLive] = useState(false);
+    const [isGeneratingExam, setIsGeneratingExam] = useState(false);
+    const [isRaisingIssue, setIsRaisingIssue] = useState(false);
+
     const handleLiveClassChange = (e) => {
       setLiveClassData({ ...liveClassData, [e.target.name]: e.target.value });
     };
@@ -51,6 +56,7 @@ const Teacher = () => {
         alert("Please fill all fields");
         return;
       }
+      setIsGeneratingLive(true);
       try {
         const start_time = `${liveClassData.date}T${liveClassData.time}:00`;
         const res = await API.post('/api/teachers/dashboard/create-live-class', {
@@ -63,6 +69,8 @@ const Teacher = () => {
       } catch (error) {
         console.error(error);
         alert(error.response?.data?.error || 'Error generating live class link');
+      } finally {
+        setIsGeneratingLive(false);
       }
     };
 
@@ -71,6 +79,7 @@ const Teacher = () => {
         alert("Please fill all fields");
         return;
       }
+      setIsGeneratingExam(true);
       try {
         const exam_time = `${examLinkData.date}T${examLinkData.time}:00`;
         const res = await API.post('/api/teachers/dashboard/generate-exam-link', {
@@ -83,6 +92,8 @@ const Teacher = () => {
       } catch (error) {
         console.error(error);
         alert(error.response?.data?.error || 'Error generating exam link');
+      } finally {
+        setIsGeneratingExam(false);
       }
     };
 
@@ -91,6 +102,7 @@ const Teacher = () => {
         alert("Please enter application details");
         return;
       }
+      setIsRaisingIssue(true);
       const formData = new FormData();
       formData.append('sender_id', teacher.id || 1); 
       formData.append('sender_role', 'teacher');
@@ -111,6 +123,8 @@ const Teacher = () => {
       } catch (error) {
         console.error(error);
         alert(error.response?.data?.error || 'Error raising issue');
+      } finally {
+        setIsRaisingIssue(false);
       }
     };
 
@@ -254,8 +268,12 @@ const Teacher = () => {
                 </div>
               </div>
               <div className="mt-auto pt-2">
-                  <button onClick={handleGenerateLiveClass} className="w-full bg-[#7C85A3] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[#68708C] transition-colors text-[13px] sm:text-sm">
-                    Generate Link <FaLink className="ml-1" />
+                  <button onClick={handleGenerateLiveClass} disabled={isGeneratingLive} className="w-full bg-[#7C85A3] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[#68708C] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed">
+                    {isGeneratingLive ? (
+                      <><Loader2 className="w-4 h-4 animate-spin" /> Generating...</>
+                    ) : (
+                      <>Generate Link <FaLink className="ml-1" /></>
+                    )}
                   </button>
               </div>
             </div>
@@ -284,8 +302,12 @@ const Teacher = () => {
               </label>
               
               <div className="mt-1">
-                 <button onClick={handleRaiseIssue} className="w-full bg-[#7C85A3] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[#68708C] transition-colors text-[13px] sm:text-sm">
-                   Send To Admin <FaPaperPlane className="text-sm shadow-sm" />
+                 <button onClick={handleRaiseIssue} disabled={isRaisingIssue} className="w-full bg-[#7C85A3] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[#68708C] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed">
+                   {isRaisingIssue ? (
+                     <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</>
+                   ) : (
+                     <>Send To Admin <FaPaperPlane className="text-sm shadow-sm" /></>
+                   )}
                  </button>
               </div>
             </div>
@@ -345,8 +367,12 @@ const Teacher = () => {
                 </div>
               </div>
               <div className="mt-auto pt-2">
-                  <button onClick={handleGenerateExamLink} className="w-full bg-[#7C85A3] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[#68708C] transition-colors text-[13px] sm:text-sm">
-                    Generate Link <FaLink className="ml-1" />
+                  <button onClick={handleGenerateExamLink} disabled={isGeneratingExam} className="w-full bg-[#7C85A3] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[#68708C] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed">
+                    {isGeneratingExam ? (
+                      <><Loader2 className="w-4 h-4 animate-spin" /> Generating...</>
+                    ) : (
+                      <>Generate Link <FaLink className="ml-1" /></>
+                    )}
                   </button>
               </div>
             </div>

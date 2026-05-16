@@ -2,7 +2,7 @@
 /* eslint-disable no-unused-vars */
 import React, { useEffect, useState } from "react";
 import API from "../API/axiosConfig";
-import { Check, X } from "lucide-react";
+import { Check, X, Loader2 } from "lucide-react";
 import { FaRegCheckCircle } from "react-icons/fa";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import TSidemenu from "./TSidemenu";
@@ -21,6 +21,7 @@ const TeacherAttendance = () => {
 
   const [attendance, setAttendance] = useState({});
   const [loading, setLoading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [Class, setClass] = useState("");
   const [ClassName, setClassName] = useState("");
@@ -111,6 +112,7 @@ const TeacherAttendance = () => {
       status,
     }));
 
+    setIsSubmitting(true);
     try {
       const res = await API.post(
         "/api/teachers/submit-attendance",
@@ -131,6 +133,8 @@ const TeacherAttendance = () => {
     } catch (err) {
       console.error("Failed to submit attendance:", err);
       alert("Attendance already submitted for the selected date.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -264,9 +268,14 @@ const TeacherAttendance = () => {
           <div className="mt-6 flex justify-end mr-[30px]">
             <button
               onClick={handleSubmit}
-              className="h-10 px-4 bg-[#005596] rounded-lg inline-flex items-center gap-2 hover:bg-[#003e6e] text-white text-lg font-semibold font-['Inter']"
+              disabled={isSubmitting}
+              className="h-10 px-4 bg-[#005596] rounded-lg inline-flex items-center gap-2 hover:bg-[#003e6e] text-white text-lg font-semibold font-['Inter'] disabled:opacity-70 disabled:cursor-not-allowed"
             >
-              Submit <IoIosCheckmarkCircle />
+              {isSubmitting ? (
+                <><Loader2 className="w-5 h-5 animate-spin" /> Submitting...</>
+              ) : (
+                <>Submit <IoIosCheckmarkCircle /></>
+              )}
             </button>
           </div>
         </div>
@@ -381,9 +390,14 @@ const TeacherAttendance = () => {
         <div className="fixed bottom-2 right-3">
           <button
             onClick={handleSubmit}
-            className="h-10 px-4 bg-[#005596] rounded-lg flex items-center gap-2 hover:bg-[#003e6e] text-white text-sm font-semibold font-['Inter']"
+            disabled={isSubmitting}
+            className="h-10 px-4 bg-[#005596] rounded-lg flex items-center gap-2 hover:bg-[#003e6e] text-white text-sm font-semibold font-['Inter'] disabled:opacity-70 disabled:cursor-not-allowed"
           >
-            Submit <IoIosCheckmarkCircle />
+            {isSubmitting ? (
+              <><Loader2 className="w-4 h-4 animate-spin" /> Submitting...</>
+            ) : (
+              <>Submit <IoIosCheckmarkCircle /></>
+            )}
           </button>
         </div>
       </main>

@@ -5,7 +5,7 @@ import API from "../API/axiosConfig"; // centralized axios instance
 import Group from "../assets/Group.png";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import TSidemenu from "./TSidemenu";
-import { Trash2, Download, ChevronDown, ChevronUp, Search } from "lucide-react";
+import { Trash2, Download, ChevronDown, ChevronUp, Search, Loader2 } from "lucide-react";
 
 const TeacherAssign = () => {
   const [classSelected, setClassSelected] = useState("Class 1");
@@ -276,10 +276,15 @@ const TeacherAssign = () => {
                         {/* Submit button */}
                         <button
                           onClick={handleSubmit}
-                          className="w-36 mt-[20px] h-12  bg-[#005596] rounded-[10px]   items-center ml-[15px]"
+                          disabled={uploading}
+                          className="w-36 mt-[20px] h-12 flex justify-center bg-[#005596] rounded-[10px] items-center ml-[15px] disabled:opacity-70 disabled:cursor-not-allowed"
                         >
-                          <span className="justify-center flex items-center gap-[8px]  text-white text-xl font-semibold font-['Inter'] leading-loose">
-                            Submit <IoIosCheckmarkCircle />
+                          <span className="justify-center flex items-center gap-[8px] text-white text-xl font-semibold font-['Inter'] leading-loose">
+                            {uploading && !file ? (
+                              <><Loader2 className="w-5 h-5 animate-spin" /> Submitting...</>
+                            ) : (
+                              <>Submit <IoIosCheckmarkCircle /></>
+                            )}
                           </span>
                         </button>
                       </div>
@@ -308,19 +313,14 @@ const TeacherAssign = () => {
                         {/* Upload button */}
                         <button
                           onClick={handleSubmit}
-                          className={`bg-[#005596] w-106 h-10 mt-[15px] rounded-[10px] 
-              hover:bg-[#23608e] text-white text-xl font-semibold 
-              font-['Inter'] leading-loose inline-flex items-center justify-center gap-2 ${
-                uploading ? "opacity-50 cursor-not-allowed" : ""
-              }`}
+                          className={`bg-[#005596] w-106 h-10 mt-[15px] rounded-[10px] hover:bg-[#23608e] text-white text-xl font-semibold font-['Inter'] leading-loose inline-flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed`}
                           disabled={uploading}
                         >
-                          {uploading ? "Uploading..." : "Upload"}
-                          <img
-                            src="/Upload.png"
-                            alt="upload"
-                            className="w-5 h-5"
-                          />
+                          {uploading && file ? (
+                            <><Loader2 className="w-5 h-5 animate-spin" /> Uploading...</>
+                          ) : (
+                            <>Upload <img src="/Upload.png" alt="upload" className="w-5 h-5" /></>
+                          )}
                         </button>
 
                         <div className="flex items-center gap-2 mt-4 mb-2 bg-white rounded-md border border-gray-300 px-3 py-2 w-full">
@@ -546,13 +546,14 @@ const TeacherAssign = () => {
                   {/* Submit */}
                   <button
                     onClick={handleSubmit}
-                    className={`bg-[#005596] w-full h-9 rounded-[10px] hover:bg-[#23608e] text-white text-sm font-semibold font-['Inter'] flex items-center justify-center gap-2 ${
-                      uploading ? "opacity-50 cursor-not-allowed" : ""
-                    }`}
+                    className={`bg-[#005596] w-full h-9 rounded-[10px] hover:bg-[#23608e] text-white text-sm font-semibold font-['Inter'] flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed`}
                     disabled={uploading}
                   >
-                    {uploading ? "Submitting..." : "Submit"}
-                    <img src="/Upload.png" alt="upload" className="w-4 h-4" />
+                    {uploading && !file ? (
+                      <><Loader2 className="w-4 h-4 animate-spin" /> Submitting...</>
+                    ) : (
+                      <>Submit <IoIosCheckmarkCircle /></>
+                    )}
                   </button>
 
                   {/* Upload area */}
@@ -576,13 +577,14 @@ const TeacherAssign = () => {
 
                   <button
                     onClick={handleSubmit}
-                    className={`bg-[#005596] w-full h-9 rounded-[10px] hover:bg-[#23608e] text-white text-sm font-semibold font-['Inter'] flex items-center justify-center gap-2 ${
-                      uploading ? "opacity-50 cursor-not-allowed" : ""
-                    }`}
+                    className={`bg-[#005596] w-full h-9 rounded-[10px] hover:bg-[#23608e] text-white text-sm font-semibold font-['Inter'] flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed`}
                     disabled={uploading}
                   >
-                    {uploading ? "Uploading..." : "Upload"}
-                    <img src="/Upload.png" alt="upload" className="w-4 h-4" />
+                    {uploading && file ? (
+                      <><Loader2 className="w-4 h-4 animate-spin" /> Uploading...</>
+                    ) : (
+                      <>Upload <img src="/Upload.png" alt="upload" className="w-4 h-4" /></>
+                    )}
                   </button>
 
                   {/* Search */}
