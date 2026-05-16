@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import API from "../API/axiosConfig.js";
-import { Check, Trash } from "lucide-react";
+import { Check, Trash, Loader2 } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
 import { ArrowLeft } from "lucide-react";
@@ -19,6 +19,11 @@ const CheckInClass = () => {
   const { Id } = useParams();
 
   const [remarks, setRemarks] = useState("");
+  const [remarksLoading, setRemarksLoading] = useState(false);
+  const [resultUploading, setResultUploading] = useState(false);
+  const [admitUploading, setAdmitUploading] = useState(false);
+  const [paidLoading, setPaidLoading] = useState(false);
+  const [fileNames, setFileNames] = useState({ result: "", admit: "" });
   const [attendance, setAttendance] = useState(0); // dummy percentage
   const [fee, setFee] = useState({
     monthly: 0,
@@ -42,17 +47,17 @@ const CheckInClass = () => {
     fetchStudent();
   }, [Id]);
 
-  const handleRemarksSubmit = async (student_Id) => {
-    setRemarks("");
+  const handleRemarksSubmit = async () => {
     try {
-      if (!student || !student_Id) {
+      if (!student || !student.id) {
         alert("Invalid student or ID");
         return;
       }
-      if (!examName) {
+      if (!examName || examName === "Select Term" || examName === "Select term") {
         alert("Please select an exam name");
         return;
       }
+      setRemarksLoading(true);
       await API.post(`/api/admin/student/${Id}/remarks`, {
         remarks,
         exam_name: examName,
@@ -61,6 +66,9 @@ const CheckInClass = () => {
       setRemarks("");
     } catch (err) {
       console.error("Error uploading remarks:", err);
+      alert("Failed to submit remarks");
+    } finally {
+      setRemarksLoading(false);
     }
   };
 
@@ -70,6 +78,7 @@ const CheckInClass = () => {
       return;
     }
 
+    setPaidLoading(true);
     try {
       await API.post("/api/admin/cash/mark-paid", {
         student_id: student_Id,
@@ -80,6 +89,8 @@ const CheckInClass = () => {
     } catch (err) {
       console.error("Error marking fee as paid:", err.response?.data || err);
       alert("Failed to mark fee as paid");
+    } finally {
+      setPaidLoading(false);
     }
   };
 
@@ -87,11 +98,19 @@ const CheckInClass = () => {
   const handleFileUpload = async (e, type, student_id) => {
     const file = e.target.files[0];
     if (!file) return;
+
+    if (type === "result") {
+      setResultUploading(true);
+      setFileNames((prev) => ({ ...prev, result: file.name }));
+    } else if (type === "admit") {
+      setAdmitUploading(true);
+      setFileNames((prev) => ({ ...prev, admit: file.name }));
+    }
+
     const formData = new FormData();
     formData.append("file", file);
     formData.append("exam_name", examName);
     formData.append("student_id", String(student.id));
-    // formData.append("type", type);
 
     try {
       await API.post(`/api/admin/upload/${type}`, formData, {
@@ -100,6 +119,14 @@ const CheckInClass = () => {
       alert(`${type} uploaded successfully!`);
     } catch (err) {
       console.error("File upload error:", err);
+      alert(`Failed to upload ${type}`);
+    } finally {
+      if (type === "result") {
+        setResultUploading(false);
+      } else if (type === "admit") {
+        setAdmitUploading(false);
+      }
+      e.target.value = null; // reset input
     }
   };
 
@@ -355,9 +382,14 @@ const CheckInClass = () => {
                     />
                     <button
                       onClick={handleRemarksSubmit}
-                      className="bg-[#005596] cursor-pointer w-10 h-10 text-white p-2 bg-Download-button rounded-[10px] inline-flex justify-center items-center gap-3.5"
+                      disabled={remarksLoading}
+                      className="bg-[#005596] cursor-pointer w-10 h-10 text-white p-2 bg-Download-button rounded-[10px] inline-flex justify-center items-center gap-3.5 disabled:opacity-70 disabled:cursor-not-allowed"
                     >
-                      <img src="/done-ring-round_svgrepo.com.png" alt="" />
+                      {remarksLoading ? (
+                        <Loader2 className="w-5 h-5 animate-spin text-white" />
+                      ) : (
+                        <img src="/done-ring-round_svgrepo.com.png" alt="" />
+                      )}
                     </button>
                   </td>
                 </tr>
@@ -374,11 +406,20 @@ const CheckInClass = () => {
                       id="resultUpload"
                     />
                     <label
-                      htmlFor="resultUpload"
-                      className="w-48 p-2  font-semibold font-['Poppins'] text-[#ffffff] bg-[#005596] rounded-[10px] inline-flex justify-center items-center gap-3.5 cursor-pointer"
+                      htmlFor={!resultUploading ? "resultUpload" : undefined}
+                      className={`w-48 p-2 font-semibold font-['Poppins'] text-[#ffffff] bg-[#005596] rounded-[10px] inline-flex justify-center items-center gap-3.5 ${!resultUploading ? 'cursor-pointer' : 'cursor-not-allowed opacity-80'}`}
+                      style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}
                     >
-                      Upload{" "}
-                      <img src="/Upload.png" alt="" className="w-5 h-5" />
+                      {resultUploading ? (
+                        <>
+                          <Loader2 className="w-5 h-5 animate-spin flex-shrink-0" />
+                          <span className="truncate max-w-[100px]">{fileNames.result}</span>
+                        </>
+                      ) : (
+                        <>
+                          Upload <img src="/Upload.png" alt="" className="w-5 h-5" />
+                        </>
+                      )}
                     </label>
                   </td>
                 </tr>
@@ -395,11 +436,20 @@ const CheckInClass = () => {
                       id="admitUpload"
                     />
                     <label
-                      htmlFor="admitUpload"
-                      className="w-48 pb-2 py-3   font-semibold font-['Poppins'] text-[#ffffff] bg-[#005596] rounded-[10px] inline-flex justify-center items-center gap-3.5 cursor-pointer"
+                      htmlFor={!admitUploading ? "admitUpload" : undefined}
+                      className={`w-48 pb-2 py-3 font-semibold font-['Poppins'] text-[#ffffff] bg-[#005596] rounded-[10px] inline-flex justify-center items-center gap-3.5 ${!admitUploading ? 'cursor-pointer' : 'cursor-not-allowed opacity-80'}`}
+                      style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}
                     >
-                      Upload{" "}
-                      <img src="/Upload.png" alt="" className="w-5 h-5" />
+                      {admitUploading ? (
+                        <>
+                          <Loader2 className="w-5 h-5 animate-spin flex-shrink-0" />
+                          <span className="truncate max-w-[100px]">{fileNames.admit}</span>
+                        </>
+                      ) : (
+                        <>
+                          Upload <img src="/Upload.png" alt="" className="w-5 h-5" />
+                        </>
+                      )}
                     </label>
                   </td>
                 </tr>
@@ -485,9 +535,16 @@ const CheckInClass = () => {
                 </p>
                 <button
                   onClick={() => handlepaid(student.id)}
-                  className=" rounded-[10px] w-96 h-11 bg-[#59BE4C] text-white font-semibold py-3 "
+                  disabled={paidLoading}
+                  className=" rounded-[10px] w-96 h-11 bg-[#59BE4C] text-white font-semibold py-3 flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
-                  PAID ✓
+                  {paidLoading ? (
+                    <>
+                      <Loader2 className="w-5 h-5 animate-spin" /> Processing...
+                    </>
+                  ) : (
+                    "PAID ✓"
+                  )}
                 </button>
               </div>
             </div>
