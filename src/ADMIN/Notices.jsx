@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ADSidemenu from "./ADSidemenu";
+import { Loader2 } from "lucide-react";
 
 const API_BASE = "https://erp2-0-2.onrender.com";
 
@@ -142,6 +143,9 @@ const Notices = () => {
     title: '', teacher_id: '', message: '', file: null
   });
 
+  const [isSendingStudent, setIsSendingStudent] = useState(false);
+  const [isSendingTeacher, setIsSendingTeacher] = useState(false);
+
   const fetchStudentIssues = async () => {
     try {
       const res = await fetch(`${API_BASE}/api/admin/notices/view-student/issues`, {
@@ -223,6 +227,9 @@ const Notices = () => {
     if (target === 'teacher' && !data.teacher_id) return alert("Teacher required");
     if (!data.message && !data.file) return alert("Message or attachment required");
 
+    if (target === 'student') setIsSendingStudent(true);
+    else setIsSendingTeacher(true);
+
     const formData = new FormData();
     formData.append('title', data.title);
     formData.append('target', target);
@@ -260,6 +267,9 @@ const Notices = () => {
     } catch (err) {
       console.error(err);
       alert("Failed to send notice");
+    } finally {
+      if (target === 'student') setIsSendingStudent(false);
+      else setIsSendingTeacher(false);
     }
   };
 
@@ -352,9 +362,18 @@ const Notices = () => {
                   </label>
                   <button 
                     onClick={() => handleSendNotice('student')}
-                    className="w-full bg-[#004A8F] text-white font-semibold py-3 rounded-md flex justify-center items-center gap-2 hover:bg-[#003B73] transition-colors"
+                    disabled={isSendingStudent}
+                    className="w-full bg-[#004A8F] text-white font-semibold py-3 rounded-md flex justify-center items-center gap-2 hover:bg-[#003B73] transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
                   >
-                    Send To Student <SendIcon />
+                    {isSendingStudent ? (
+                      <>
+                        <Loader2 className="w-5 h-5 animate-spin" /> Sending...
+                      </>
+                    ) : (
+                      <>
+                        Send To Student <SendIcon />
+                      </>
+                    )}
                   </button>
                 </div>
               </div>
@@ -439,9 +458,18 @@ const Notices = () => {
                   </label>
                   <button 
                     onClick={() => handleSendNotice('teacher')}
-                    className="w-full bg-[#004A8F] text-white font-semibold py-3 rounded-md flex justify-center items-center gap-2 hover:bg-[#003B73] transition-colors"
+                    disabled={isSendingTeacher}
+                    className="w-full bg-[#004A8F] text-white font-semibold py-3 rounded-md flex justify-center items-center gap-2 hover:bg-[#003B73] transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
                   >
-                    Send To Teacher <SendIcon />
+                    {isSendingTeacher ? (
+                      <>
+                        <Loader2 className="w-5 h-5 animate-spin" /> Sending...
+                      </>
+                    ) : (
+                      <>
+                        Send To Teacher <SendIcon />
+                      </>
+                    )}
                   </button>
                 </div>
               </div>
