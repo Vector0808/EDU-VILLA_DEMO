@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Sidemenu from './Sidemenu';
 import { FaPlus, FaPaperPlane, FaRegImage, FaTrophy } from 'react-icons/fa';
+import { Loader2 } from 'lucide-react';
 import API from '../API/axiosConfig';
 
 const mockStudent = {
@@ -44,6 +45,9 @@ const Students = () => {
   const [selectedTeacher, setSelectedTeacher] = useState('');
   const [teachersList, setTeachersList] = useState([]);
 
+  const [isSendingAdmin, setIsSendingAdmin] = useState(false);
+  const [isSendingTeacher, setIsSendingTeacher] = useState(false);
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -71,6 +75,7 @@ const Students = () => {
       alert("Please fill subject and message");
       return;
     }
+    setIsSendingAdmin(true);
     const formData = new FormData();
     formData.append('receiver_role', 'admin');
     formData.append('subject', adminIssueSubject);
@@ -89,6 +94,8 @@ const Students = () => {
     } catch(e) {
       console.log(e);
       alert(e.response?.data?.error || 'Error raising issue');
+    } finally {
+      setIsSendingAdmin(false);
     }
   };
 
@@ -97,6 +104,7 @@ const Students = () => {
       alert("Please select a teacher, fill subject and message");
       return;
     }
+    setIsSendingTeacher(true);
     const formData = new FormData();
     formData.append('receiver_role', 'teacher');
     formData.append('receiver_id', selectedTeacher);
@@ -117,6 +125,8 @@ const Students = () => {
     } catch(e) {
       console.log(e);
       alert(e.response?.data?.error || 'Error raising issue');
+    } finally {
+      setIsSendingTeacher(false);
     }
   };
 
@@ -277,9 +287,12 @@ const Students = () => {
                     <input type="file" className="hidden" onChange={(e) => setAdminIssueFile(e.target.files[0])} />
                  </label>
                  
-                 <button onClick={handleRaiseIssueAdmin} className="bg-[#7C85A3] text-white py-2 rounded text-[12px] flex items-center justify-center gap-2 font-bold hover:bg-[#68708c] transition-colors mt-1">
-                    Send To Admin
-                    <FaPaperPlane className="text-[10px]" />
+                 <button onClick={handleRaiseIssueAdmin} disabled={isSendingAdmin} className="bg-[#7C85A3] text-white py-2 rounded text-[12px] flex items-center justify-center gap-2 font-bold hover:bg-[#68708c] transition-colors mt-1 disabled:opacity-70 disabled:cursor-not-allowed">
+                    {isSendingAdmin ? (
+                      <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</>
+                    ) : (
+                      <>Send To Admin <FaPaperPlane className="text-[10px]" /></>
+                    )}
                  </button>
                </div>
 
@@ -303,9 +316,12 @@ const Students = () => {
                     <input type="file" className="hidden" onChange={(e) => setTeacherIssueFile(e.target.files[0])} />
                  </label>
                  
-                 <button onClick={handleRaiseIssueTeacher} className="bg-[#7C85A3] text-white py-2 rounded text-[12px] flex items-center justify-center gap-2 font-bold hover:bg-[#68708c] transition-colors mt-1">
-                    Send To Teacher
-                    <FaPaperPlane className="text-[10px]" />
+                 <button onClick={handleRaiseIssueTeacher} disabled={isSendingTeacher} className="bg-[#7C85A3] text-white py-2 rounded text-[12px] flex items-center justify-center gap-2 font-bold hover:bg-[#68708c] transition-colors mt-1 disabled:opacity-70 disabled:cursor-not-allowed">
+                    {isSendingTeacher ? (
+                      <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</>
+                    ) : (
+                      <>Send To Teacher <FaPaperPlane className="text-[10px]" /></>
+                    )}
                  </button>
                </div>
             </div>
