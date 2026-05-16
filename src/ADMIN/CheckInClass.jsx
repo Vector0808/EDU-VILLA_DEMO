@@ -47,13 +47,13 @@ const CheckInClass = () => {
     fetchStudent();
   }, [Id]);
 
-  const handleRemarksSubmit = async () => {
+  const handleRemarksSubmit = async (student_Id) => {
     try {
-      if (!student || !student.id) {
+      if (!student || !student_Id) {
         alert("Invalid student or ID");
         return;
       }
-      if (!examName || examName === "Select Term" || examName === "Select term") {
+      if (!examName) {
         alert("Please select an exam name");
         return;
       }
