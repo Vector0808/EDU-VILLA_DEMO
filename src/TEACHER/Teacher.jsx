@@ -382,7 +382,7 @@ const Teacher = () => {
           {/* ----- ROW 2 ----- */}
           
           {/* Card 4: Live Classes / Exam Links List */}
-          <div className="bg-white flex flex-col overflow-hidden min-h-[300px] shadow-sm rounded">
+          <div className="bg-white flex flex-col overflow-hidden h-[350px] min-w-0 shadow-sm rounded">
             <div className="flex bg-[#F5EDFD]">
               <button 
                 className={`flex-1 sm:flex-none px-4 sm:px-6 py-2.5 font-bold text-[12px] sm:text-[13px] ${activeTabLeft === 'Live Classes' ? 'bg-[#D6C1F2] text-black' : 'text-gray-500 hover:bg-[#eae0f5]'}`}
@@ -398,7 +398,7 @@ const Teacher = () => {
               </button>
             </div>
             
-            <div className="p-4 sm:p-5 flex-1 flex flex-col space-y-4">
+            <div className="p-4 sm:p-5 flex-1 flex flex-col space-y-4 overflow-y-auto overflow-x-hidden">
                {(activeTabLeft === 'Live Classes' ? liveClasses : examLinks).map((item, i) => (
                   <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-1 border-b sm:border-none border-gray-100 pb-3 sm:pb-0">
                      <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-1 sm:gap-2 w-full sm:w-auto overflow-hidden">
@@ -417,7 +417,7 @@ const Teacher = () => {
           </div>
 
           {/* Card 5: Competition */}
-          <div className="bg-white flex flex-col overflow-hidden min-h-[300px] shadow-sm rounded">
+          <div className="bg-white flex flex-col overflow-hidden h-[350px] min-w-0 shadow-sm rounded">
             <div className="bg-white text-gray-500 font-bold text-[13px] sm:text-[14px] px-5 py-3 rounded-t">
               Competition
             </div>
@@ -430,8 +430,8 @@ const Teacher = () => {
                </button>
             </div>
             
-            <div className="px-4 sm:px-5 pb-5 flex-1 flex flex-col space-y-4">
-              <div className="border border-gray-300 p-4 flex-1 flex flex-col space-y-4 rounded">
+            <div className="px-4 sm:px-5 pb-5 flex-1 flex flex-col space-y-4 overflow-hidden">
+              <div className="border border-gray-300 p-4 flex-1 flex flex-col space-y-4 rounded overflow-y-auto overflow-x-hidden">
                  {competitions.map((item, i) => (
                     <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-1 border-b sm:border-none border-gray-100 pb-3 sm:pb-0 last:border-0 last:pb-0">
                        <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-1 sm:gap-2 w-full sm:w-auto overflow-hidden">
@@ -451,7 +451,7 @@ const Teacher = () => {
           </div>
 
           {/* Card 6: Admin / Student Notices */}
-          <div className="bg-white flex flex-col overflow-hidden min-h-[300px] shadow-sm rounded">
+          <div className="bg-white flex flex-col overflow-hidden h-[350px] min-w-0 shadow-sm rounded">
             <div className="flex bg-[#F5EDFD]">
               <button 
                 className={`flex-1 sm:flex-none px-6 py-2.5 font-bold text-[12px] sm:text-[14px] ${activeTabRight === 'Admin' ? 'bg-[#A471E2] text-black' : 'text-gray-500 hover:bg-[#eae0f5]'}`}
@@ -466,7 +466,7 @@ const Teacher = () => {
                 Student
               </button>
             </div>
-            <div className="p-4 sm:p-5 flex-1 flex flex-col space-y-4 overflow-y-auto">
+            <div className="p-4 sm:p-5 flex-1 flex flex-col space-y-4 overflow-y-auto overflow-x-hidden">
                {notices.filter(n => activeTabRight === 'Admin' ? (n.target === 'teacher' || n.target === 'all' || !n.target) : (n.target === 'student')).map((notice, i) => (
                  <div key={i} className="border border-gray-100 rounded shadow-sm p-4 flex flex-col sm:flex-row gap-4 sm:items-center">
                     <div className="h-[46px] w-[46px] text-green-700 bg-white rounded-full flex-shrink-0 flex items-center justify-center border border-gray-300 overflow-hidden p-0.5">
