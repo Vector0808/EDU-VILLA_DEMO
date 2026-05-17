@@ -36,6 +36,12 @@ const Login2 = () => {
       });
 
       if (res.status === 200 && res.data.token) {
+        if (res.data.role !== role) {
+          setLoading(false);
+          alert("Login failed: Invalid role selection");
+          return;
+        }
+
         // ✅ success animation first
         setLoading(false);
         setSuccess(true);
