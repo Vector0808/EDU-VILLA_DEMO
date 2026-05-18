@@ -3,34 +3,7 @@ import API from "../API/axiosConfig";
 import Sidemenu from "./Sidemenu";
 import { FaDownload } from "react-icons/fa";
 
-const mockStudent = {
-  name: "Raihan Raza",
-  phone: "9556842525",
-  class: "IX",
-  rollNo: "01",
-};
-
-const mockAssignments = [
-  {
-    subject: "English",
-    title: "Essay Writing",
-    description:
-      "1. Write an essay on our beloved Prophet Muhammad(PBUH) in 100 words.",
-  },
-  {
-    subject: "History",
-    title: "Home Work",
-    description:
-      "1. Write aal question answers from the chapter 1 task no, 3 and read the passages.",
-  },
-  { subject: "Maths", title: "PDF Assignment", download_url: "#" },
-  { subject: "Arabic", title: "PDF Assignment", download_url: "#" },
-];
-
-
-
 const Assignment = () => {
-  const useMock = false;
   const [student, setStudent] = useState({
     id: "",
     name: "",
@@ -42,15 +15,6 @@ const Assignment = () => {
   const [, setLoading] = useState(false);
 
   useEffect(() => {
-    if (useMock) {
-      setTimeout(() => {
-        setStudent(mockStudent);
-        setAssignments(mockAssignments);
-        setLoading(false);
-      }, 400);
-      return;
-    }
-
     const fetchData = async () => {
       try {
         setLoading(true);
@@ -58,21 +22,22 @@ const Assignment = () => {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
         });
 
-        setAssignments(assignmentsRes.data);
-        setStudent(assignmentsRes.data.student || mockStudent);
-        setAssignments(assignmentsRes.data.assignments || mockAssignments);
+        setStudent(assignmentsRes.data.student || {
+          id: "",
+          name: "",
+          phone: "",
+          class: "",
+          rollNo: "",
+        });
+        setAssignments(assignmentsRes.data.assignments || []);
       } catch (err) {
         console.error("Error fetching:", err);
-        setStudent(mockStudent);
-        setAssignments(mockAssignments);
       } finally {
         setLoading(false);
       }
-
-
     };
     fetchData();
-  }, [useMock]);
+  }, []);
 
 
 

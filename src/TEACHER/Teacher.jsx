@@ -173,17 +173,17 @@ const Teacher = () => {
 
           <div className="flex mt-[20px] gap-[30px]">
             <p className="text-black text-sm font-semibold font-[Poppins]">
-              Name: {teacher?.name || 'Raihan Raza'}
+              Name: {teacher?.name}
             </p>
 
           
 
             <p className="text-black text-sm font-semibold font-[Poppins]">
-              Email ID: {teacher?.email || "hdjjhs"}
+              Email ID: {teacher?.email}
             </p>
 
             <p className="text-black text-sm font-semibold font-[Poppins]">
-              Ph No: {teacher?.phone || '9556842525'}
+              Ph No: {teacher?.phone}
             </p>
           </div>
         </div>
@@ -196,13 +196,13 @@ const Teacher = () => {
           /> 
           <div className="ml-4 text-left">
             <p className="text-[#000] font-semibold font-[poppins] text-xs">
-              Name: {teacher?.name || 'Raihan Raza'}
+              Name: {teacher?.name}
             </p>
             <p className="text-[#000] font-semibold font-[poppins] text-xs">
-              Ph No: {teacher?.phone || '9556842525'}
+              Ph No: {teacher?.phone}
             </p>
             <p className="text-[#000] font-semibold font-[poppins] break-all text-xs">
-              Email: {teacher?.email || 'mdraihanraza88@gmail.com'}
+              Email: {teacher?.email}
             </p>
           </div>
         </div>

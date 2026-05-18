@@ -10,11 +10,6 @@ const CheckInsalary = () => {
   const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
  
   useEffect(() => {
-    // Inject dummy data first
-    const dummyData = [];
-    setTeachers(dummyData);
-
-    // Uncomment this when backend is ready
     API.get(`/api/admin/teacher/salary-lookup?month=${month}`)
       .then((res) => {
         //console.log("salary Data:", res.data);

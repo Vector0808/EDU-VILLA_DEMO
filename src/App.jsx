@@ -23,6 +23,8 @@ const Addashboard = lazy(() => import("./ADMIN/Addashboard"));
 const UpdateStudent = lazy(() => import("./ADMIN/UpdateStudent"));
 const UpdateTeacher = lazy(() => import("./ADMIN/UpdateTeacher"));
 const Notices = lazy(() => import("./ADMIN/Notices"));
+const Competition = lazy(() => import("./ADMIN/Competition"));
+const DailyPerformance = lazy(() => import("./ADMIN/DailyPerformance"));
 
 // Teacher routes
 const Salary = lazy(() => import("./TEACHER/Salary"));
@@ -185,6 +187,22 @@ function App() {
           element={
             <ProtectedRoutes allowedRoles={["admin"]}>
               <Notices />
+            </ProtectedRoutes>
+          }
+        />
+        <Route
+          path="/competition"
+          element={
+            <ProtectedRoutes allowedRoles={["admin"]}>
+              <Competition />
+            </ProtectedRoutes>
+          }
+        />
+        <Route
+          path="/dailyperformance"
+          element={
+            <ProtectedRoutes allowedRoles={["admin"]}>
+              <DailyPerformance />
             </ProtectedRoutes>
           }
         />

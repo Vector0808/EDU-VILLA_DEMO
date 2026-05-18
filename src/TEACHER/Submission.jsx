@@ -24,14 +24,6 @@ const Submission = () => {
             setTeacher(resProfile.data);
         } catch (error) {
             console.error("Failed to fetch teacher profile:", error);
-
-            // ✅ Dummy teacher data
-            setTeacher({
-                name: "Rahul Sharma",
-                phone: "9876543210",
-                email: "rahul.sharma@gmail.com",
-                photo: "/men.png",
-            });
         }
 
         try {
@@ -59,22 +51,9 @@ const Submission = () => {
             }
         } catch (error) {
             console.error("Failed to fetch submissions:", error);
-
-            // ✅ Dummy submissions
-            const dummySubs = [
-                { student_name: "", class: "", file_url: "", file_type: "" },
-                { student_name: "", class: "", file_url: "", file_type: "" },
-                { student_name: "", class: "", file_url: "", file_type: "" },
-                { student_name: "", class: "", file_url: "", file_type: "" },
-                { student_name: "", class: "", file_url: "", file_type: "" },
-                { student_name: "", class: "", file_url: "", file_type: "" },
-            ];
-
-            setSubmissions(dummySubs);
-
-            const uniqueClasses = [...new Set(dummySubs.map(s => s.class))];
-            setTabs(uniqueClasses);
-            setActiveTab(uniqueClasses[0]);
+            setSubmissions([]);
+            setTabs(['Class 1']);
+            setActiveTab('Class 1');
         }
     };
 
@@ -111,13 +90,13 @@ const Submission = () => {
                         />
                         <div className="flex mt-[20px] gap-[30px]">
                             <p className="text-black text-sm font-semibold font-['Poppins'] capitalize">
-                                Name: {teacher?.name || "Teacher Name"}
+                                Name: {teacher?.name}
                             </p>
                             <p className="text-black text-sm font-semibold font-['Poppins'] capitalize">
-                                Ph No: {teacher?.phone || "9556842525"}
+                                Ph No: {teacher?.phone}
                             </p>
                             <p className="text-black text-sm font-semibold font-['Poppins'] capitalize">
-                                Email: {teacher?.email || "mdraihanraza88@gmail.com"}
+                                Email: {teacher?.email}
                             </p>
                         </div>
                     </div>
@@ -221,13 +200,13 @@ const Submission = () => {
                     />
                     <div className="ml-4 text-left">
                         <p className="text-[#000] font-semibold font-[poppins] text-xs">
-                            Name: {teacher?.name || "Teacher Name"}
+                            Name: {teacher?.name}
                         </p>
                         <p className="font-semibold font-[poppins] text-xs">
-                            Ph No: {teacher?.phone || "9556842525"}
+                            Ph No: {teacher?.phone}
                         </p>
                         <p className="font-semibold font-[poppins] break-all text-xs">
-                            Email: {teacher?.email || "mdraihanraza88@gmail.com"}
+                            Email: {teacher?.email}
                         </p>
                     </div> 
                 </div>

@@ -27,8 +27,6 @@ const CheckInfee = () => {
         setStudents(res.data); // Must return: [{ id, name, status, amount }]
       } catch (err) {
         console.error("Failed to fetch fee data:", err);
-
-        // 🔹 Dummy data for UI polishing
       }
     };
     fetchFees();

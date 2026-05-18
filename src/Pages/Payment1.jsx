@@ -165,7 +165,7 @@ const Payment1 = () => {
             <div className="ml-[20px] space-y-1">
               <div className="flex items-start w-full">
                 <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
-                <span className=" flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-black truncate ">{student.FullName || "md raihan fdgfdgfg raza"}</span>
+                <span className=" flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-black truncate ">{student.FullName}</span>
               </div>
               <div className="flex items-start w-full">
                 <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
@@ -173,7 +173,7 @@ const Payment1 = () => {
               </div>
               <div className="flex items-start w-full">
                 <span className="w-[52px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
-                <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo || "456546545"}</span>
+                <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo}</span>
               </div>
               <div className="flex items-start">
                 <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>

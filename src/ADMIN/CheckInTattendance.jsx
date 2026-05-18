@@ -23,8 +23,6 @@ const CheckInTattendance = () => {
       })
       .catch((err) => {
         console.error("Error fetching attendance data:", err);
-
-        // 🔹 Dummy teacher attendance data
         setAttendanceData([]);
       });
   }, [month]);

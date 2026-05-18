@@ -9,13 +9,6 @@ import {
   FaTrash,
 } from "react-icons/fa";
 
-const mockStudent = {
-  name: "Raihan Raza",
-  phone: "9556842525",
-  class: "IX",
-  rollNo: "01", 
-};
-
 const LiveVideo = ({ stream }) => {
   const videoRef = useRef(null);
 
@@ -37,7 +30,6 @@ const LiveVideo = ({ stream }) => {
 };
 
 const StudentSubmit = () => {
-  const useMock = false;
   const [student, setStudent] = useState({
     id: "",
     name: "",
@@ -65,14 +57,6 @@ const StudentSubmit = () => {
   const [selectedTeacher, setSelectedTeacher] = useState("");
 
   useEffect(() => {
-    if (useMock) {
-      setTimeout(() => {
-        setStudent(mockStudent);
-        setLoading(false);
-      }, 400);
-      return;
-    }
-
     const fetchData = async () => {
       try {
         setLoading(true);
@@ -80,10 +64,15 @@ const StudentSubmit = () => {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
         });
 
-        setStudent(assignmentsRes.data.student || mockStudent);
+        setStudent(assignmentsRes.data.student || {
+          id: "",
+          name: "",
+          phone: "",
+          class: "",
+          rollNo: "",
+        });
       } catch (err) {
         console.error("Error fetching:", err);
-        setStudent(mockStudent);
       } finally {
         setLoading(false);
       }
@@ -93,25 +82,13 @@ const StudentSubmit = () => {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
         });
         const fetchedTeachers = teacherRes.data.teachers || teacherRes.data || [];
-        setTeachers(
-          fetchedTeachers.length > 0
-            ? fetchedTeachers
-            : [
-                { id: "d1", name: "Raihan Raza (Dummy)" },
-                { id: "d2", name: "Tausif (Dummy)" },
-              ]
-        );
+        setTeachers(fetchedTeachers);
       } catch (err) {
         console.error("Error fetching teachers:", err);
-        // Fallback dummy teachers so UI can be tested
-        setTeachers([
-          { id: "d1", name: "Raihan Raza (Dummy)" },
-          { id: "d2", name: "Tausif (Dummy)" },
-        ]);
       }
     };
     fetchData();
-  }, [useMock]);
+  }, []);
 
   useEffect(() => {
     return () => {

@@ -14,37 +14,6 @@ const MarkAttendance = () => {
     new Date().toISOString().split("T")[0] 
   );
 
-  // Fetch data from backend (centralized API)
-  {
-    /*} useEffect(() => {
-    const fetchAttendance = async () => {
-      const id = localStorage.getItem("teacher_Id")
-      try {
-       const res = await API.get(`/api/admin/teachers`);
-setAttendanceData(Array.isArray(res.data) ? res.data : res.data.teachers || []);
-      } catch (error) {
-        console.error("Error fetching attendance:", error);
-
-        // Dummy data fallback
-        setAttendanceData([
-          { id: 1, name: "Raihan Sir", status: "Present" },
-          { id: 2, name: "Tauseef Sir", status: "Absent" },
-          { id: 3, name: "Ghulam Sir", status: "Present" },
-          { id: 4, name: "Wasim Sir", status: "Present" },
-          { id: 5, name: "Farhan Sir", status: "Absent" },
-          { id: 6, name: "Faizan Sir", status: "Present" },
-          { id: 7, name: "Adil Sir", status: "Present" },
-          { id: 8, name: "Nayab Sir", status: "Absent" },
-          { id: 9, name: "Aquib Sir", status: "Absent" },
-          { id: 10, name: "Saheb Sir", status: "Absent" },
-        ]);
-      }
-    };
-
-    fetchAttendance();
-  }, []); {*/
-  }
-
   useEffect(() => {
     const fetchData = async () => {
       try {

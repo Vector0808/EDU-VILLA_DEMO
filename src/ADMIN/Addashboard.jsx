@@ -237,14 +237,6 @@ const Addashboard = () => {
   // 🔥 Approvals API CALL
   useEffect(() => {
     const fetchApprovals = async () => {
-      const dummyData = [
-        { id: 1, student_name: "Alvina Firdos", file_url: "" },
-        { id: 2, student_name: "Shagufta Sakahawat", file_url: "" },
-        { id: 3, student_name: "Oniba Naaz", file_url: "" },
-        { id: 4, student_name: "Sayma Naaz", file_url: "" },
-        { id: 5, student_name: "Maryam G", file_url: "" },
-      ];
-
       try {
         const res = await API.get("/api/admin/dashboard/approvals");
         if (
@@ -255,13 +247,11 @@ const Addashboard = () => {
         ) {
           setApprovalsData(res.data.data);
         } else {
-          // Setting dummy data if API succeeds but data is empty
-          setApprovalsData(dummyData);
+          setApprovalsData([]);
         }
       } catch (err) {
         console.log("Approvals API FAILED", err);
-        // Setting dummy data on API failure for testing
-        setApprovalsData(dummyData);
+        setApprovalsData([]);
       }
     };
     fetchApprovals();

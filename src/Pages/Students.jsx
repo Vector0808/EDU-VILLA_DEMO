@@ -6,15 +6,7 @@ import { FaPlus, FaPaperPlane, FaRegImage, FaTrophy } from 'react-icons/fa';
 import { Loader2 } from 'lucide-react';
 import API from '../API/axiosConfig';
 
-const mockStudent = {
-  name: "Raihan Raza",
-  phone: "9556842525",
-  class: "IX",
-  rollNo: "01",
-};
-
 const Students = () => {
-  const useMock = false;
   const [student, setStudent] = useState({
     id: "",
     name: "",
@@ -29,10 +21,7 @@ const Students = () => {
   const [examLinks, setExamLinks] = useState([]);
   const [notices, setNotices] = useState([]);
   const [links, setLinks] = useState([]);
-  const [leaderboard, setLeaderboard] = useState([
-    { rank: "1st", name: "Ruqayya Begum" },
-    { rank: "2nd", name: "Rehan Raza" }
-  ]);
+  const [leaderboard, setLeaderboard] = useState([]);
 
   const [adminIssueSubject, setAdminIssueSubject] = useState('');
   const [adminIssueMsg, setAdminIssueMsg] = useState('');
@@ -51,6 +40,15 @@ const Students = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
+        const studentRes = await API.get("/api/student/homework", {
+          headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+        });
+        if (studentRes.data && studentRes.data.student) {
+          setStudent(studentRes.data.student);
+        }
+      } catch(e) { console.log("Error fetching student profile", e); }
+
+      try {
         const liveRes = await API.get("/api/student/dashboard/live-classes-view");
         setLiveClasses(liveRes.data);
       } catch(e) { console.log("Error fetching live classes", e); }
@@ -65,7 +63,13 @@ const Students = () => {
         setNotices(noticeRes.data);
       } catch(e) { console.log("Error fetching notices", e); }
       
-      setTeachersList([{id: 1, name: 'Teacher 1'}, {id: 2, name: 'Teacher 2'}]);
+      try {
+        const teacherRes = await API.get("/api/teachers", {
+          headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+        });
+        const fetchedTeachers = teacherRes.data.teachers || teacherRes.data || [];
+        setTeachersList(fetchedTeachers);
+      } catch(e) { console.log("Error fetching teachers", e); }
     };
     fetchData();
   }, []);
@@ -175,19 +179,19 @@ const Students = () => {
           <div className="ml-[20px] space-y-1">
             <div className="flex items-start w-full">
               <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
-              <span className="flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-black truncate">{student.name || "ghulam mohiuddin"}</span>
+              <span className="flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-black truncate">{student.name}</span>
             </div>
             <div className="flex items-start">
               <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black">{student.class || student.class_id || "ghdsfghfdg"}</span>
+              <span className="font-semibold text-xs font-[Poppins] text-black">{student.class || student.class_id}</span>
             </div>
             <div className="flex items-start">
               <span className="w-[52px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo || "hjgfhdgfhdgfhjjkdfh" }</span>
+              <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo}</span>
             </div>
             <div className="flex items-start">
               <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black">{student.phone || "hjgfdjfhjkfhjk"}</span>
+              <span className="font-semibold text-xs font-[Poppins] text-black">{student.phone}</span>
             </div>
           </div>
         </div>
