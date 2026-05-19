@@ -101,7 +101,7 @@ const Login2 = () => {
             Welcome to
           </h1>
           <h2 className="text-5xl font-extrabold text-[#576238] ml-[30px] mb-6 max-sm:ml-0 max-sm:text-4xl text-center">
-            EduVilla
+            Makhdumiya
           </h2>
 
           {/* Role Selection */}
