@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { FaHeadset, FaSignOutAlt, FaTrophy, FaChartLine } from "react-icons/fa";
+import { FaHeadset, FaSignOutAlt, FaTrophy, FaChartLine, FaClipboardList } from "react-icons/fa";
 import Ghulam from "../assets/Ghulam.png";
 import Calender from "../assets/Calendar.png"
 import dashboard from  "../assets/dashboard.svg"
@@ -211,6 +211,7 @@ const ADSidemenu = () => {
         <NavItem img={<img src={Fee} alt="notice" className="h-10 w-10" />} label="Notices" to = "/notices" /> 
         <NavItem img={<FaTrophy className="h-7 w-7 text-[#586734] mx-1 bg-white p-1 rounded-full" />} label="Competition" to="/competition" />
         <NavItem img={<FaChartLine className="h-7 w-7 text-[#586734] mx-1 bg-white p-1 rounded-full" />} label="Daily Performance" to="/dailyperformance" />
+        <NavItem img={<FaClipboardList className="h-7 w-7 text-[#586734] mx-1 bg-white p-1 rounded-full" />} label="Assignment Supervision" to="/assignmentsupervision" />
       </div>
 
       {/* Bottom Buttons */}
