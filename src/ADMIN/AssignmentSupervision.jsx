@@ -5,6 +5,7 @@ import { FaUserCircle, FaImage, FaMicrophone, FaVideo, FaEye, FaDownload } from 
 const AssignmentSupervision = () => {
   const [activeTabAssignments, setActiveTabAssignments] = useState("Class 1");
   const [activeTabSubmission, setActiveTabSubmission] = useState("Class 1");
+  const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
 
   const classes = ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5"];
 
@@ -24,16 +25,24 @@ const AssignmentSupervision = () => {
       
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex justify-between items-center px-8 py-5 border-b-2 border-[#D5D0B5] bg-[#F0EADC]">
-          <h1 className="text-3xl font-bold text-[#627244]">ASSIGNMENT SUPERVISION</h1>
+        <div className="h-[50px] flex items-center justify-between ml-[30px] pt-[20px] pr-8 shrink-0">
+          <h1 className="text-4xl font-[Poppins] font-semibold text-[#586734]">
+            ASSIGNMENT SUPERVISION
+          </h1>
+
           <div className="flex items-center gap-3">
-            <FaUserCircle className="text-4xl text-[#627244]" />
-            <div className="text-right">
-              <div className="text-sm font-extrabold text-black uppercase">ADMIN USER</div>
-              <div className="text-xs text-black font-bold">mdraihanraza@admin.com</div>
+            <div className="flex items-center space-x-[15px]">
+              <div className="bg-green-900 text-white w-[40px] h-[40px] rounded-full flex items-center justify-center">
+                👤
+              </div>
+              <div className="text-sm">
+                <div className="font-semibold">{admininfo?.name}</div>
+                <div className="text-xs">{admininfo?.email}</div>
+              </div>
             </div>
           </div>
         </div>
+        <div className="border-b border-[#576238] mt-[16px] -mx-8 mb-[30px]"></div>
 
         {/* Content */}
         <div className="flex-1 overflow-auto p-6 flex gap-6">
