@@ -632,11 +632,16 @@ const Addashboard = () => {
                       </span>
                       <a
                         href={item.link || "#"}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="flex-1 text-center text-blue-500 text-[11px] font-medium hover:underline px-4 truncate"
                       >
-                        {item.message || "View Details"}
+                        {item.link || item.message || "View Details"}
                       </a>
-                      <button className="bg-[#586734] text-white px-5 py-1.5 rounded-md text-xs font-bold shadow-sm hover:opacity-90 shrink-0 w-24">
+                      <button 
+                        onClick={() => item.link && window.open(item.link, "_blank")}
+                        className="bg-[#586734] text-white px-5 py-1.5 rounded-md text-xs font-bold shadow-sm hover:opacity-90 shrink-0 w-24"
+                      >
                         {activeTab === "Live Classes" ? "Join Now" : "View"}
                       </button>
                     </div>
