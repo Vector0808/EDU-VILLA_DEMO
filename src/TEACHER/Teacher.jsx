@@ -139,17 +139,25 @@ const Teacher = () => {
 
         try {
           const liveRes = await API.get("/api/teachers/dashboard/my-live-classes");
-          setLiveClasses(liveRes.data);
+          setLiveClasses(liveRes.data.data || []);
         } catch(e) { console.log("Error fetching live classes", e); }
 
         try {
           const examRes = await API.get("/api/teachers/dashboard/my-exams");
-          setExamLinks(examRes.data);
+          setExamLinks(
+  Array.isArray(examRes.data)
+    ? examRes.data
+    : []
+);
         } catch(e) { console.log("Error fetching exam links", e); }
 
         try {
           const noticeRes = await API.get("/api/teachers/dashboard/notices");
-          setNotices(noticeRes.data);
+          setNotices(
+  Array.isArray(noticeRes.data)
+    ? noticeRes.data
+    : []
+);
         } catch(e) { console.log("Error fetching notices", e); }
       };
       fetchData();
@@ -399,7 +407,10 @@ const Teacher = () => {
             </div>
             
             <div className="p-4 sm:p-5 flex-1 flex flex-col space-y-4 overflow-y-auto overflow-x-hidden">
-               {(activeTabLeft === 'Live Classes' ? liveClasses : examLinks).map((item, i) => (
+               {(Array.isArray(activeTabLeft === 'Live Classes' ? liveClasses : examLinks)
+  ? (activeTabLeft === 'Live Classes' ? liveClasses : examLinks)
+  : []
+).map((item, i) => (
                   <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-1 border-b sm:border-none border-gray-100 pb-3 sm:pb-0">
                      <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-1 sm:gap-2 w-full sm:w-auto overflow-hidden">
                         <span className="font-bold text-black text-[12px] sm:text-[13px] whitespace-nowrap">Class {item.class_id} - {item.subject}</span>
@@ -432,7 +443,7 @@ const Teacher = () => {
             
             <div className="px-4 sm:px-5 pb-5 flex-1 flex flex-col space-y-4 overflow-hidden">
               <div className="border border-gray-300 p-4 flex-1 flex flex-col space-y-4 rounded overflow-y-auto overflow-x-hidden">
-                 {competitions.map((item, i) => (
+                 {(Array.isArray(competitions) ? competitions : []).map((item, i) => (
                     <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-1 border-b sm:border-none border-gray-100 pb-3 sm:pb-0 last:border-0 last:pb-0">
                        <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-1 sm:gap-2 w-full sm:w-auto overflow-hidden">
                           <span className="font-bold text-black text-[12px] sm:text-[13px] whitespace-nowrap">{item.name}</span>
