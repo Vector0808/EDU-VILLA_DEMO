@@ -130,20 +130,20 @@ const MarkAttendance = () => {
           {/* Title */}
           <div>
             <div className="flex justify-between items-center ]  mb-[10px]  ">
-              <h1 className="text-4xl font-['Poppins'] font-semibold ml-[32px] mt-[10px] text-[#38283E]">
+              <h1 className="text-4xl font-['Poppins'] font-semibold ml-[32px] mt-[10px] text-[#576238]">
                 MARK ATTENDANCE
               </h1>
               <div className="flex items-center mt-[10px] ">
-                <div className="bg-[#38283E] text-white w-10 h-10 rounded-full flex items-center justify-center">
+                <div className="bg-[#576238] text-white w-10 h-10 rounded-full flex items-center justify-center">
                   👤
                 </div>
-                <div className="text-sm ml-[15px] text-[#38283E] mr-[15px]">
+                <div className="text-sm ml-[15px] text-[#576238] mr-[15px]">
                   <div className="font-semibold">{admininfo?.name}</div>
                   <div className="text-xs">{admininfo?.email}</div>
                 </div>
               </div>
             </div>
-            <div className="border-b -mx-0.25 mb-[30px] mt-[16px] border-[#38283E]"></div>
+            <div className="border-b -mx-0.25 mb-[30px] mt-[16px] border-[#576238]"></div>
 
             <input
               type="date"
@@ -156,7 +156,7 @@ const MarkAttendance = () => {
             <div className=" ml-[30px] pb-[30px] mr-[30px] ">
               <table className="w-full  text-center">
                 <thead className="w-full">
-                  <tr className="bg-[#38283E] text-base font-semibold font-['Poppins'] capitalize text-white">
+                  <tr className="bg-[#576238] text-base font-semibold font-['Poppins'] capitalize text-white">
                     <th className="p-3 ">Serial No</th>
                     <th className="p-3 ">Name</th>
                     <th className="p-3 grid  ">Status</th>

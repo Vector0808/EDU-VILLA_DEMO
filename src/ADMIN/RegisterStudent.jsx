@@ -226,7 +226,7 @@ const RegisterStudent = () => {
         <div className="min-h-screen bg-[#F0EADC] pr-8 pl-4     font-sans">
           {/* Header */}
           <div className="flex pt-[10px]    flex-row justify-between items-center mb-[10px]  ">
-            <h1 className="justify-start font-['Poppins'] text-[#38283E]  text-4xl font-semibold ">
+            <h1 className="justify-start font-['Poppins'] text-[#576238]  text-4xl font-semibold ">
               REGISTER STUDENT
             </h1>
 
@@ -240,7 +240,7 @@ const RegisterStudent = () => {
               </div>
             </div> 
           </div>
-          <div className="border-b border-[#38283E] mt-[16px] -mx-8 mb-[30px]  "></div>
+          <div className="border-b border-[#576238] mt-[16px] -mx-8 mb-[30px]  "></div>
 
           {/* Error Message */}
           {error && (

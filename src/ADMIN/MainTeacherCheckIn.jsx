@@ -77,28 +77,28 @@ const MainTeacherCheckIn = () => {
         <div className="bg-[#F0EADC]  min-h-screen print:p-0 print:bg-white">
           {/* Header */}
           <div className="flex justify-between items-center mb-[16px]">
-            <h1 className="text-4xl font-semibold ml-[48px] mt-[10px] font-['Poppins'] text-[#38283E]">
+            <h1 className="text-4xl font-semibold ml-[48px] mt-[10px] font-['Poppins'] text-[#576238]">
               CHECK IN
             </h1>
             <div className="flex items-center mt-[10px]">
-              <div className="bg-[#38283E] text-white w-10 h-10 rounded-full flex items-center justify-center">
+              <div className="bg-[#576238] text-white w-10 h-10 rounded-full flex items-center justify-center">
                 👤
               </div>
-              <div className="text-sm ml-[15px] text-[#38283E] mr-[15px]">
+              <div className="text-sm ml-[15px] text-[#576238] mr-[15px]">
                 <div className="font-semibold">{admininfo?.name}</div>
                 <div className="text-xs">{admininfo?.email}</div>
               </div>
             </div>
           </div>
 
-          <div className="border-b mb-[30px] border-[#38283E]"></div>
+          <div className="border-b mb-[30px] border-[#576238]"></div>
 
           {/* Teacher Name */}
           <div className="flex items-center gap-3 ml-[10px] mb-[30px]">
             {/* Back Arrow */}
             <button
               onClick={() => navigate(-1)}
-              className="bg-[#38283E] hover:bg-[#4b582e] text-white rounded-full w-10 h-10 flex items-center justify-center shadow-md transition-all"
+              className="bg-[#576238] hover:bg-[#4b582e] text-white rounded-full w-10 h-10 flex items-center justify-center shadow-md transition-all"
             >
               <ArrowLeft size={22} />
             </button>
@@ -114,7 +114,7 @@ const MainTeacherCheckIn = () => {
           <div className="h-auto w-auto  mr-[15px] ml-[10px] mb-6 bg-transparent rounded-md border border-[#CAC8B3] ">
             <table className="w-full  border-collapse">
               <thead className="">
-                <tr className="bg-[#38283E] text-[#FFFFFF]">
+                <tr className="bg-[#576238] text-[#FFFFFF]">
                   <th className="px-4 py-2 text-left text-xl font-semibold font-['Poppins'] capitalize">
                     Personal Information
                   </th>
@@ -202,7 +202,7 @@ const MainTeacherCheckIn = () => {
 
           {/* Attendance */}
           <div className="  border-t border-b border-[#B6B79E] justify-between items-center flex flex-row   ">
-            <h3 className="text-[#38283E] pt-[15px] text-6xl  ml-[30px] font-semibold font-['Poppins'] capitalize mb-2">
+            <h3 className="text-[#576238] pt-[15px] text-6xl  ml-[30px] font-semibold font-['Poppins'] capitalize mb-2">
               ATTENDANCE
             </h3>
             <div className="flex gap-[80px]">
@@ -211,7 +211,7 @@ const MainTeacherCheckIn = () => {
                 alt="attendance"
                 className="w-[150px]  "
               />
-              <span className="text-8xl mt-7 mr-[30px] font-extrabold font-['Poppins'] capitalize   text-[#38283E]">
+              <span className="text-8xl mt-7 mr-[30px] font-extrabold font-['Poppins'] capitalize   text-[#576238]">
                 {attendance}%
               </span>
             </div>
@@ -220,7 +220,7 @@ const MainTeacherCheckIn = () => {
           {/* Salary Section */}
           {/* Top Row: Heading + Dropdown */}
           <div className="flex items-center ml-[30px] mt-[30px] gap-[27px]  mb-6">
-            <h4 className=" justify-start text-[#38283E] text-4xl font-bold font-['Poppins'] capitalize">
+            <h4 className=" justify-start text-[#576238] text-4xl font-bold font-['Poppins'] capitalize">
               PAY SALARY
             </h4>
             <select

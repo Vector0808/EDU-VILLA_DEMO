@@ -61,12 +61,12 @@ const Submission = () => {
 }, []);
 
     const getFileIcon = (fileType) => {
-        if (!fileType) return <FileText className="w-5 h-5 text-[#38283E]" />;
-        if (fileType.includes("video")) return <Video className="w-5 h-5 text-[#38283E]" />;
-        if (fileType.includes("audio")) return <Mic className="w-5 h-5 text-[#38283E]" />;
-        if (fileType.includes("image")) return <ImageIcon className="w-5 h-5 text-[#38283E]" />;
-        if (fileType.includes("pdf")) return <FileText className="w-5 h-5 text-[#38283E]" />;
-        return <FileText className="w-5 h-5 text-[#38283E]" />;
+        if (!fileType) return <FileText className="w-5 h-5 text-[#576238]" />;
+        if (fileType.includes("video")) return <Video className="w-5 h-5 text-[#576238]" />;
+        if (fileType.includes("audio")) return <Mic className="w-5 h-5 text-[#576238]" />;
+        if (fileType.includes("image")) return <ImageIcon className="w-5 h-5 text-[#576238]" />;
+        if (fileType.includes("pdf")) return <FileText className="w-5 h-5 text-[#576238]" />;
+        return <FileText className="w-5 h-5 text-[#576238]" />;
     };
 
     const filteredSubmissions = submissions.filter(s => s.class === activeTab);

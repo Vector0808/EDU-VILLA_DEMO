@@ -55,20 +55,20 @@ const MainCheckIn = () => {
         <div className="bg-[#F0EADC]   min-h-screen ">
           {/* Header */}
           <div className="flex justify-between items-center ]  mb-[16px]  ">
-            <h1 className="text-4xl font-semibold font-['Poppins'] ml-[48px] mt-[10px] text-[#38283E]">
+            <h1 className="text-4xl font-semibold font-['Poppins'] ml-[48px] mt-[10px] text-[#576238]">
               CHECK IN
             </h1>
             <div className="flex items-center mt-[10px] ">
-              <div className="bg-[#38283E] text-white w-10 h-10 rounded-full flex items-center justify-center">
+              <div className="bg-[#576238] text-white w-10 h-10 rounded-full flex items-center justify-center">
                 👤
               </div>
-              <div className="text-sm ml-[15px] text-[#38283E] mr-[15px]">
+              <div className="text-sm ml-[15px] text-[#576238] mr-[15px]">
                 <div className="font-semibold">{admininfo?.name}</div>
                 <div className="text-xs">{admininfo?.email}</div>
               </div> 
             </div> 
           </div>
-          <div className="border-b -mx-0.25 mt-[10px] mb-[30px] border-[#38283E]"></div>
+          <div className="border-b -mx-0.25 mt-[10px] mb-[30px] border-[#576238]"></div>
           {/* Top Buttons */}
           <div className="flex pl-[30px] gap-3 mb-6 items-center">
             <button className=" text-black inline-flex justify-center items-center gap-2 h-[36px] w-auto px-3.5 py-2 bg-[#FFD95D] rounded-[5px] font-bold">

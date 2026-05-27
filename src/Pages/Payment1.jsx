@@ -194,7 +194,7 @@ const Payment1 = () => {
             <select
               value={month}
               onChange={(e) => setMonth(e.target.value)}
-              className="p-2 ml-[35px] text-center text-black text-lg font-semibold capitalize outline-1 rounded-[5px] outline-[#38283E]
+              className="p-2 ml-[35px] text-center text-black text-lg font-semibold capitalize outline-1 rounded-[5px] outline-[#576238]
               max-sm:ml-0 max-sm:w-[90%]"
             >
               <option value="">Select Month</option>
@@ -315,12 +315,12 @@ const Payment1 = () => {
             <div className="flex-1 flex justify-center items-center max-sm:hidden mr-10 pb-20">
               <div className="relative w-72 h-72 flex items-center justify-center">
                 {/* Rotating Dashed Circle */}
-                <div className="absolute inset-0 border-[3px] border-dashed border-[#38283E] rounded-full animate-[spin_12s_linear_infinite] opacity-40"></div>
+                <div className="absolute inset-0 border-[3px] border-dashed border-[#576238] rounded-full animate-[spin_12s_linear_infinite] opacity-40"></div>
                 
                 {/* Floating Icons */}
                 <div className="absolute top-0 -mt-6 animate-bounce">
                   <div className="bg-white p-3 rounded-full shadow-md border border-gray-200">
-                    <CreditCard className="w-8 h-8 text-[#38283E]" />
+                    <CreditCard className="w-8 h-8 text-[#576238]" />
                   </div>
                 </div>
                 

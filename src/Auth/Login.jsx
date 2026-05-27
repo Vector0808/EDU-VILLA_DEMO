@@ -59,7 +59,7 @@ const handleLogin = async (e) => {
               <input onChange={(e) => setName(e.target.value)} type="text" placeholder='User Name' className='w-80 h-14 pl-3.5 pr-14 py-2 bg-[#ffd95d] rounded-[10px] inline-flex justify-start items-center '/>
          <input onChange={(e) => setPassword(e.target.value)} type="password" placeholder='Password' className='w-80 h-14 pl-3.5 pr-14 py-2 bg-[#ffd95d] rounded-[10px] inline-flex justify-start items-center '/>
         </form>
-        <button type='Submit' onClick={handleLogin} className='w-80 h-11 px-7 py-1.5 bg-[#38283E] rounded-[10px] inline-flex justify-center  items-center  text-white text-base font-semibold font-[inter] hover:cursor-pointer hover:bg-[#3e4628] duration-300'>
+        <button type='Submit' onClick={handleLogin} className='w-80 h-11 px-7 py-1.5 bg-[#576238] rounded-[10px] inline-flex justify-center  items-center  text-white text-base font-semibold font-[inter] hover:cursor-pointer hover:bg-[#3e4628] duration-300'>
 
 <Link to="/dashboard" className='text-white'>Login</Link>
 

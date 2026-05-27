@@ -26,7 +26,7 @@ const Competition = () => {
         <div className="min-h-screen bg-[#F0EADC] pr-8 pl-[30px] font-sans pb-[30px]">
           {/* Header */}
           <div className="flex pt-[10px] flex-row justify-between items-center mb-[10px]">
-            <h1 className="justify-start text-[#38283E] text-4xl font-[Poppins] font-semibold uppercase">
+            <h1 className="justify-start text-[#576238] text-4xl font-[Poppins] font-semibold uppercase">
               COMPETITION
             </h1>
             <div className="flex items-center space-x-[15px]">
@@ -39,7 +39,7 @@ const Competition = () => {
               </div>
             </div>
           </div>
-          <div className="border-b border-[#38283E] mt-[16px] -mx-8 mb-[30px]"></div>
+          <div className="border-b border-[#576238] mt-[16px] -mx-8 mb-[30px]"></div>
           
           {/* Dashboard Stats */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">

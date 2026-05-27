@@ -229,28 +229,28 @@ const CheckInClass = () => {
         <div className="bg-[#F0EADC] w-full min-h-screen ">
           {/* Header */}
           <div className="flex justify-between items-center mb-[16px]">
-            <h1 className="text-4xl font-semibold ml-[48px] mt-[10px] font-['Poppins'] text-[#38283E]">
+            <h1 className="text-4xl font-semibold ml-[48px] mt-[10px] font-['Poppins'] text-[#576238]">
               CHECK IN
             </h1>
             <div className="flex items-center mt-[10px]">
-              <div className="bg-[#38283E] text-white w-10 h-10 rounded-full flex items-center justify-center">
+              <div className="bg-[#576238] text-white w-10 h-10 rounded-full flex items-center justify-center">
                 👤
               </div>
-              <div className="text-sm ml-[15px] text-[#38283E] mr-[15px]">
+              <div className="text-sm ml-[15px] text-[#576238] mr-[15px]">
                 <div className="font-semibold">{admininfo?.name}</div>
                 <div className="text-xs">{admininfo?.email}</div>
               </div>
             </div>
           </div>
 
-          <div className="border-b mb-[30px] border-[#38283E]"></div>
+          <div className="border-b mb-[30px] border-[#576238]"></div>
 
           {/* Student Header */}
           <div className="flex items-center gap-3 ml-[10px] mb-[30px]">
             {/* Back Arrow */}
             <button
               onClick={() => navigate(-1)}
-              className="bg-[#38283E] hover:bg-[#4b582e] text-white rounded-full w-10 h-10 flex items-center justify-center shadow-md transition-all"
+              className="bg-[#576238] hover:bg-[#4b582e] text-white rounded-full w-10 h-10 flex items-center justify-center shadow-md transition-all"
             >
               <ArrowLeft size={22} />
             </button>
@@ -265,7 +265,7 @@ const CheckInClass = () => {
           <div className="h-[300px] w-auto  mr-[10px] ml-[10px] mb-6 bg-transparent rounded-4xl border border-[#CAC8B3] ">
             <table className="w-full  border-collapse">
               <thead className="">
-                <tr className="bg-[#38283E] text-[#FFFFFF]">
+                <tr className="bg-[#576238] text-[#FFFFFF]">
                   <th className="px-4 py-2 text-left text-xl font-semibold font-['Poppins'] capitalize">
                     Personal Information
                   </th>
@@ -326,7 +326,7 @@ const CheckInClass = () => {
 
           {/* Attendance */}
           <div className="  border-t border-b border-[#B6B79E] justify-between items-center flex flex-row   ">
-            <h3 className="text-[#38283E] pt-[15px] text-6xl  ml-[30px] font-semibold font-['Poppins'] capitalize mb-2">
+            <h3 className="text-[#576238] pt-[15px] text-6xl  ml-[30px] font-semibold font-['Poppins'] capitalize mb-2">
               ATTENDANCE
             </h3>
             <div className="flex gap-[80px]">
@@ -335,7 +335,7 @@ const CheckInClass = () => {
                 alt="attendance"
                 className="w-[150px]  "
               />
-              <span className="text-8xl mt-7 mr-[30px] font-extrabold font-['Poppins'] capitalize   text-[#38283E]">
+              <span className="text-8xl mt-7 mr-[30px] font-extrabold font-['Poppins'] capitalize   text-[#576238]">
                 {attendance}
               </span>
             </div>
@@ -378,7 +378,7 @@ const CheckInClass = () => {
                       placeholder="Remarks"
                       value={remarks}
                       onChange={(e) => setRemarks(e.target.value)}
-                      className=" opacity-70 text-center mr-[7px] text-Moss text-xl font-bold font-['Poppins'] w-36 h-10 px-2.5 py-2 bg-neutral-200 rounded-[10px] outline-[1px] outline-[#38283E]  outline-offset-[-1.50px] outline-Moss inline-flex justify-center items-center gap-2"
+                      className=" opacity-70 text-center mr-[7px] text-Moss text-xl font-bold font-['Poppins'] w-36 h-10 px-2.5 py-2 bg-neutral-200 rounded-[10px] outline-[1px] outline-[#576238]  outline-offset-[-1.50px] outline-Moss inline-flex justify-center items-center gap-2"
                     />
                     <button
                       onClick={handleRemarksSubmit}

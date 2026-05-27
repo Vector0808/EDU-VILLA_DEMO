@@ -367,7 +367,7 @@ const Addashboard = () => {
             </div>
           </div>
         </div>
-        <div className="border-b border-[#38283E] mt-[16px] -mx-8 mb-[30px]  "></div>
+        <div className="border-b border-[#576238] mt-[16px] -mx-8 mb-[30px]  "></div>
 
         {/* MAIN GRID */}
         <div className="flex-1 flex flex-col p-6 overflow-y-auto gap-5">

@@ -116,7 +116,7 @@ const Academic = () => {
                 GRADES
               </h2>
 
-              <div className="bg-[#38283E] text-white p-3 sm:ml-[30px] rounded-t-lg sm:w-[920px] w-full flex justify-between items-center">
+              <div className="bg-[#576238] text-white p-3 sm:ml-[30px] rounded-t-lg sm:w-[920px] w-full flex justify-between items-center">
                 <span className="text-white text-lg font-semibold sm:ml-[30px] font-['Poppins']">
                   Result
                 </span>
@@ -129,7 +129,7 @@ const Academic = () => {
                     <option
                       key={term}
                       value={term}
-                      className="text-white bg-[#38283E]"
+                      className="text-white bg-[#576238]"
                     >
                       {term}
                     </option>
@@ -173,7 +173,7 @@ const Academic = () => {
                   <span className="text-black font-bold text-[22px] mt-1 font-['Poppins']">Score</span>
                 </div>
                 <div>
-                  <p className="text-[75px] sm:text-[90px] leading-none font-extrabold text-[#38283E] font-['Poppins'] tracking-tighter">
+                  <p className="text-[75px] sm:text-[90px] leading-none font-extrabold text-[#576238] font-['Poppins'] tracking-tighter">
                     {remarks === "N/A" ? "82%" : remarks}
                   </p>
                 </div>

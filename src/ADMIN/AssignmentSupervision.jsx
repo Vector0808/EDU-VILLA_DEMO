@@ -42,7 +42,7 @@ const AssignmentSupervision = () => {
             </div>
           </div>
         </div>
-        <div className="border-b border-[#38283E] mt-[16px] -mx-8 mb-[30px]"></div>
+        <div className="border-b border-[#576238] mt-[16px] -mx-8 mb-[30px]"></div>
 
         {/* Content */}
         <div className="flex-1 overflow-auto p-6 flex gap-6">

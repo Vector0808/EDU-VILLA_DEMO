@@ -179,7 +179,7 @@ const UpdateStudent = ({ studentID, onClose }) => {
   const formContent = (
     <>
       <div className="flex pt-[px] flex-row justify-between items-center mb-[6px]">
-        <h1 className="justify-start text-[#38283E] text-4xl font-semibold ">
+        <h1 className="justify-start text-[#576238] text-4xl font-semibold ">
           UPDATE STUDENT
         </h1>
 
@@ -194,7 +194,7 @@ const UpdateStudent = ({ studentID, onClose }) => {
           {onClose && (
             <button
               onClick={onClose}
-              className="text-4xl text-[#38283E] hover:text-red-600 ml-4 pb-2"
+              className="text-4xl text-[#576238] hover:text-red-600 ml-4 pb-2"
               type="button"
             >
               &times;
@@ -202,7 +202,7 @@ const UpdateStudent = ({ studentID, onClose }) => {
           )}
         </div>
       </div>
-      <div className="border-b-2 border-[#38283E] -mx-8 mb-[30px]"></div>
+      <div className="border-b-2 border-[#576238] -mx-8 mb-[30px]"></div>
       {error && <div className="mb-4 p-2 bg-red-700 text-white">{error}</div>}
 
       <form

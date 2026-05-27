@@ -82,17 +82,17 @@ const DashBoard = () => {
           <div className="border-b sm:mt-[5.7px] font-[Poppins] mb-[30px] border-[#A3A68A]" />
 
           {/* Personal Info */}
-          <section className="rounded-[10px] border border-[#38283E] mx-[30px] mb-6">
-            <h3 className="bg-[#38283E] px-4 py-2 rounded-t text-white text-xl font-semibold">
+          <section className="rounded-[10px] border border-[#576238] mx-[30px] mb-6">
+            <h3 className="bg-[#576238] px-4 py-2 rounded-t text-white text-xl font-semibold">
               Personal Information
             </h3>
-            <dl className="divide-y divide-[#38283E]">
+            <dl className="divide-y divide-[#576238]">
               {Object.entries(student.personalInfo).map(([k, v]) => (
                 <div
                   key={k}
                   className="grid grid-cols-[15%_85%] px-4 py-2 relative"
                 >
-                  <span className="absolute left-[15%] border-l border-[#38283E] h-full" />
+                  <span className="absolute left-[15%] border-l border-[#576238] h-full" />
                   <dt className="pr-4 text-black text-base font-semibold capitalize">
                     {k.replace(/([A-Z])/g, " $1")}:
                   </dt>
@@ -105,17 +105,17 @@ const DashBoard = () => {
           </section>
 
           {/* Address */}
-          <section className="rounded-[10px] border border-[#38283E] mx-[30px]">
-            <h3 className="bg-[#38283E] px-4 py-2 rounded-t text-white text-xl font-semibold">
+          <section className="rounded-[10px] border border-[#576238] mx-[30px]">
+            <h3 className="bg-[#576238] px-4 py-2 rounded-t text-white text-xl font-semibold">
               Address
             </h3>
-            <dl className="divide-y divide-[#38283E]">
+            <dl className="divide-y divide-[#576238]">
               {Object.entries(student.address).map(([k, v]) => (
                 <div
                   key={k}
                   className="grid grid-cols-[10%_90%] px-4 py-2 relative"
                 >
-                  <span className="absolute left-[10%] border-l border-[#38283E] h-full" />
+                  <span className="absolute left-[10%] border-l border-[#576238] h-full" />
                   <dt className="pr-4 text-black text-base font-semibold capitalize">
                     {k.replace(/([A-Z])/g, " $1")}:
                   </dt>
@@ -169,11 +169,11 @@ const DashBoard = () => {
 
         {/* Personal Info */}
      <div className="px-3">
-         <section className="rounded-lg border border-[#38283E] mb-4 ">
-          <h3 className="bg-[#38283E] text-white text-lg font-semibold px-3 py-2 rounded-t">
+         <section className="rounded-lg border border-[#576238] mb-4 ">
+          <h3 className="bg-[#576238] text-white text-lg font-semibold px-3 py-2 rounded-t">
             Personal Information
           </h3>
-          <dl className="divide-y divide-[#38283E]">
+          <dl className="divide-y divide-[#576238]">
             {Object.entries(student.personalInfo).map(([k, v]) => (
               <div key={k} className="grid grid-cols-[45%_55%] px-3 py-2">
                 <dt className="text-black text-sm font-semibold capitalize">
@@ -190,11 +190,11 @@ const DashBoard = () => {
 
         {/* Address */}
       <div className="px-3">
-          <section className="rounded-lg border border-[#38283E]">
-          <h3 className="bg-[#38283E] text-white text-lg font-semibold px-3 py-2 rounded-t">
+          <section className="rounded-lg border border-[#576238]">
+          <h3 className="bg-[#576238] text-white text-lg font-semibold px-3 py-2 rounded-t">
             Address
           </h3>
-          <dl className="divide-y divide-[#38283E]">
+          <dl className="divide-y divide-[#576238]">
             {Object.entries(student.address).map(([k, v]) => (
               <div key={k} className="grid grid-cols-[45%_55%] px-3 py-2">
                 <dt className="text-black text-sm font-semibold capitalize">
