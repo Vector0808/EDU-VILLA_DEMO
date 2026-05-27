@@ -50,7 +50,7 @@ const DeleteTeacher = ({ teacherId, onClose }) => {
           <button
             onClick={handleDelete}
             disabled={loading}
-            className="w-36 cursor-pointer h-10 px-2.5 py-2 bg-red-700 rounded-[100px]  outline-[1.50px] outline-offset-[-1.50px] outline-[#576238] inline-flex justify-center items-center gap-2"
+            className="w-36 cursor-pointer h-10 px-2.5 py-2 bg-red-700 rounded-[100px]  outline-[1.50px] outline-offset-[-1.50px] outline-[#38283E] inline-flex justify-center items-center gap-2"
           >
             <span className='text-center justify-start text-white text-xl font-bold font-["Poppins"]'>
               {" "}

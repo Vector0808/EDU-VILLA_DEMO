@@ -181,7 +181,7 @@ const TeacherAssign = () => {
                 <div className="border-b -mx-0.25 mb-[30px] mt-[6px] border-[#A3A68A]"></div>
 
                 {/* Title */}
-                <div className=" w-[1215px] h-14 bg-[#D3DABE]  mx-[15px] rounded-[5px] gap-[2.5px] border-b-[3px] border-[#576238] flex items-center justify-center ">
+                <div className=" w-[1215px] h-14 bg-[#D3DABE]  mx-[15px] rounded-[5px] gap-[2.5px] border-b-[3px] border-[#38283E] flex items-center justify-center ">
                   <img src="/assign.svg" alt="" className="w-6 h-6  " />
                   <p className="text-center justify-start text-black text-2xl font-semibold font-['Inter'] capitalize">
                     Assignment
@@ -192,7 +192,7 @@ const TeacherAssign = () => {
                 <div className="flex ml-[15px] ">
                   {/* Sidebar */}
                   <div className="bg-transparent  mt-[20px]  mr-[20px] rounded">
-                    <h2 className="w-36  rounded-[5px]  outline-1 outline-offset-[-1px] outline-[#576238] inline-flex justify-center items-center text-center  mb-[20px]  text-black text-2xl font-semibold font-['Inter'] capitalize">
+                    <h2 className="w-36  rounded-[5px]  outline-1 outline-offset-[-1px] outline-[#38283E] inline-flex justify-center items-center text-center  mb-[20px]  text-black text-2xl font-semibold font-['Inter'] capitalize">
                       CLASSES
                     </h2>
                     <ul className="space-y-[15px]">
@@ -221,7 +221,7 @@ const TeacherAssign = () => {
                   </div>
 
                   {/* Assignment Form (DESKTOP) */}
-                  <div className="flex flex-col border w-[1050px] h-auto pb-[20px] border-[#576238] rounded-[10px] mt-[20px] ">
+                  <div className="flex flex-col border w-[1050px] h-auto pb-[20px] border-[#38283E] rounded-[10px] mt-[20px] ">
                     {/* Two-column layout */}
                     <div className="flex ">
                       {/* Left side: Title + Subject + Textarea + Submit */}
@@ -292,7 +292,7 @@ const TeacherAssign = () => {
                       {/* Right side: File Upload + Upload button */}
                       <div className="flex flex-col justify-start gap-4 px-[15px]">
                         {/* File Upload Box */}
-                        <div className="border-2 border-dashed w-106 h-48 mt-[55px] border-[#576238] rounded-[10px] flex items-center justify-center text-[#576238] text-lg font-semibold cursor-pointer">
+                        <div className="border-2 border-dashed w-106 h-48 mt-[55px] border-[#38283E] rounded-[10px] flex items-center justify-center text-[#38283E] text-lg font-semibold cursor-pointer">
                           <label className="cursor-pointer flex flex-col items-center justify-center text-xl font-bold">
                             <input
                               type="file"
@@ -301,7 +301,7 @@ const TeacherAssign = () => {
                             />
 
                             {file ? (
-                              <span className="text-base text-[#576238] break-all px-3 text-center">
+                              <span className="text-base text-[#38283E] break-all px-3 text-center">
                                 {file.name}
                               </span>
                             ) : (
@@ -463,7 +463,7 @@ const TeacherAssign = () => {
               <div className="border  -mx-3   mb-[15px] border-[#A3A68A]" />
 
               {/* Assignment title bar */}
-              <div className="w-auto   h-12 bg-[#D3DABE]  rounded-[5px] border-b-[3px] border-[#576238] flex items-center justify-center mb-3">
+              <div className="w-auto   h-12 bg-[#D3DABE]  rounded-[5px] border-b-[3px] border-[#38283E] flex items-center justify-center mb-3">
                 <img src="/assign.svg" alt="" className="w-5  h-5 mr-2" />
                 <p className="text-black text-lg font-semibold font-['Inter'] capitalize">
                   Assignment
@@ -474,7 +474,7 @@ const TeacherAssign = () => {
               <div className="flex   gap-3">
                 {/* Classes column – small like screenshot */}
                 <div className="">
-                  <h2 className="w-15 rounded-[5px] outline outline-[#576238] flex justify-center items-center text-center mb-2 text-black text-xs font-semibold font-['Inter']">
+                  <h2 className="w-15 rounded-[5px] outline outline-[#38283E] flex justify-center items-center text-center mb-2 text-black text-xs font-semibold font-['Inter']">
                     Classes
                   </h2>
                   <ul className="space-y-1.5">
@@ -557,7 +557,7 @@ const TeacherAssign = () => {
                   </button>
 
                   {/* Upload area */}
-                  <div className="border-2 border-dashed w-full h-32 border-[#576238] rounded-[10px] flex items-center justify-center text-[#576238] text-xs font-semibold cursor-pointer bg-[#F0EADC]">
+                  <div className="border-2 border-dashed w-full h-32 border-[#38283E] rounded-[10px] flex items-center justify-center text-[#38283E] text-xs font-semibold cursor-pointer bg-[#F0EADC]">
                     <label className="cursor-pointer flex flex-col items-center justify-center text-xl font-bold">
                       <input
                         type="file"
@@ -566,7 +566,7 @@ const TeacherAssign = () => {
                       />
 
                       {file ? (
-                        <span className="text-xs text-[#576238] break-words line-clamp-2 px-2 text-center max-w-full">
+                        <span className="text-xs text-[#38283E] break-words line-clamp-2 px-2 text-center max-w-full">
                           {file.name}
                         </span>
                       ) : (

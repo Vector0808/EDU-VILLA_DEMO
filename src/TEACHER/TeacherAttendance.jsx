@@ -217,7 +217,7 @@ const TeacherAttendance = () => {
           <div className="ml-[30px] pb-[30px] mr-[30px]">
             <table className="w-full text-center">
               <thead>
-                <tr className="bg-[#576238] text-base font-semibold font-['Poppins'] text-white">
+                <tr className="bg-[#38283E] text-base font-semibold font-['Poppins'] text-white">
                   <th className="p-3">Roll No</th>
                   <th className="p-3">Name</th>
                   <th className="p-3">Status</th>
@@ -345,7 +345,7 @@ const TeacherAttendance = () => {
         <div className="mt-3 mx-3">
           <table className="w-full text-center">
             <thead>
-              <tr className="bg-[#576238] text-white text-sm">
+              <tr className="bg-[#38283E] text-white text-sm">
                 <th className="p-2">Date</th>
                 <th className="p-2">Status</th>
               </tr>

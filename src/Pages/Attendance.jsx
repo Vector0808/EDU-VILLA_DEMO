@@ -120,7 +120,7 @@ const Attendance = () => {
 
           {/* Title */}
           <div className="justify-between items-center flex flex-row">
-            <h1 className="text-[#576238] pt-[15px] text-6xl ml-[30px] font-semibold font-['Poppins'] capitalize mb-2">
+            <h1 className="text-[#38283E] pt-[15px] text-6xl ml-[30px] font-semibold font-['Poppins'] capitalize mb-2">
               ATTENDANCE
             </h1>
             <div className="flex gap-[80px]">
@@ -129,7 +129,7 @@ const Attendance = () => {
                 alt="attendance"
                 className="w-[150px]"
               />
-              <span className="text-8xl mt-7 mr-[30px] font-extrabold font-['Poppins'] text-[#576238]">
+              <span className="text-8xl mt-7 mr-[30px] font-extrabold font-['Poppins'] text-[#38283E]">
                 {attendancePercentage}%
               </span>
             </div>
@@ -166,7 +166,7 @@ const Attendance = () => {
           <div className="ml-[30px] pb-[30px] mr-[30px]">
             <table className="w-full text-center">
               <thead>
-                <tr className="bg-[#576238] text-base font-semibold font-['Poppins'] text-white">
+                <tr className="bg-[#38283E] text-base font-semibold font-['Poppins'] text-white">
                   <th className="p-2">Date</th>
                   <th className="p-3">Present</th>
                   <th className="p-3">Absent</th>
@@ -248,7 +248,7 @@ const Attendance = () => {
         <div className="border border-[#A3A68A] -mx-3 mb-[15px]"></div>
 
        <div className="px-3">
-         <h1 className="text-[#576238] text-left text-3xl font-semibold font-['Poppins']">
+         <h1 className="text-[#38283E] text-left text-3xl font-semibold font-['Poppins']">
           ATTENDANCE
         </h1>
 
@@ -258,7 +258,7 @@ const Attendance = () => {
             alt="attendance"
             className="w-[120px] h-[120px]"
           />
-          <h1 className="text-5xl font-extrabold font-['Poppins'] text-[#576238]">
+          <h1 className="text-5xl font-extrabold font-['Poppins'] text-[#38283E]">
             {attendancePercentage}%
           </h1>
         </div>
@@ -268,7 +268,7 @@ const Attendance = () => {
           <select
             value={selectedMonth}
             onChange={(e) => setSelectedMonth(e.target.value)}
-            className="border-1 border-[#576238] rounded-sm px-1 py-1 font-semibold font-['Poppins]"
+            className="border-1 border-[#38283E] rounded-sm px-1 py-1 font-semibold font-['Poppins]"
           >
             {[
               "Select Month",
@@ -294,7 +294,7 @@ const Attendance = () => {
         <div className="overflow-x-auto">
           <table className="w-full border border-[#CAC8B3] text-center rounded-lg shadow-md">
             <thead>
-              <tr className="bg-[#576238] text-sm font-semibold text-white font-['Poppins']">
+              <tr className="bg-[#38283E] text-sm font-semibold text-white font-['Poppins']">
                 <th className="p-2 border border-[#CAC8B3]">Date</th>
                 <th className="p-2 border border-[#CAC8B3]">Status</th>
               </tr>

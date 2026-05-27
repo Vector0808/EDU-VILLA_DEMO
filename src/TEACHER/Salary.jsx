@@ -110,7 +110,7 @@ const Salary = () => {
 
             <table className="w-full border border-[#CAC8B3] border-collapse">
               <thead>
-                <tr className="bg-[#576238] font-semibold font-['Poppins'] text-white">
+                <tr className="bg-[#38283E] font-semibold font-['Poppins'] text-white">
                   <th className="w-[110px] py-2 text-left pl-3">Month</th>
                   <th className="w-[400px]  py-2 text-left pl-3">Amount</th>
                   <th className="w-[600px]  py-2 text-left pl-3">
@@ -202,7 +202,7 @@ const Salary = () => {
             </div>
             <table className="min-w-[400px] border border-[#CAC8B3] border-collapse text-sm">
               <thead>
-                <tr className="bg-[#576238] text-white">
+                <tr className="bg-[#38283E] text-white">
                   <th className="py-2 pl-2 text-left">Month</th>
                   <th className="py-2 pl-2 text-left">Amount</th>
                   <th className="py-2 pl-2 text-left">Date</th>

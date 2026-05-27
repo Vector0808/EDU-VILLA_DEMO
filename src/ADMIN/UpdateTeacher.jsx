@@ -137,7 +137,7 @@ const UpdateTeacher = ({ teacherID, onClose }) => {
   const formContent = (
     <>
       <div className="flex pt-[px] flex-row justify-between items-center mb-[6px]">
-        <h1 className="justify-start text-[#576238] text-4xl font-semibold ">UPDATE TEACHER</h1>
+        <h1 className="justify-start text-[#38283E] text-4xl font-semibold ">UPDATE TEACHER</h1>
 
         <div className="flex items-center space-x-[15px]">
           <div className="bg-green-900 text-white w-[40px] h-[40px] rounded-full flex items-center justify-center">
@@ -150,7 +150,7 @@ const UpdateTeacher = ({ teacherID, onClose }) => {
           {onClose && (
             <button
               onClick={onClose}
-              className="text-4xl text-[#576238] hover:text-red-600 ml-4 pb-2"
+              className="text-4xl text-[#38283E] hover:text-red-600 ml-4 pb-2"
               type="button"
             >
               &times;
@@ -158,7 +158,7 @@ const UpdateTeacher = ({ teacherID, onClose }) => {
           )}
         </div>
       </div>
-      <div className="border-b-2 border-[#576238] -mx-8 mb-[30px]"></div>
+      <div className="border-b-2 border-[#38283E] -mx-8 mb-[30px]"></div>
       {error && <div className="mb-4 p-2 bg-red-700 text-white">{error}</div>}
 
       <form onSubmit={handleUpdate} className="grid grid-cols-1 md:grid-cols-2 gap-6">

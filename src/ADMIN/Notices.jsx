@@ -283,7 +283,7 @@ const Notices = () => {
         <div className="min-h-screen bg-[#F0EADC] pr-8 pl-[30px] font-sans pb-[30px]">
           {/* Header */}
           <div className="flex pt-[10px] flex-row justify-between items-center mb-[10px]">
-            <h1 className="justify-start text-[#576238] text-4xl font-[Poppins] font-semibold uppercase">
+            <h1 className="justify-start text-[#38283E] text-4xl font-[Poppins] font-semibold uppercase">
               NOTICES
             </h1>
 
@@ -297,7 +297,7 @@ const Notices = () => {
               </div>
             </div>
           </div>
-          <div className="border-b border-[#576238] mt-[16px] -mx-8 mb-[30px]"></div>
+          <div className="border-b border-[#38283E] mt-[16px] -mx-8 mb-[30px]"></div>
 
           {/* Grid Layout */}
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
