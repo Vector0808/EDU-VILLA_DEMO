@@ -193,7 +193,7 @@ const TeacherSelfat = () => {
           <img
             src={teacher.photo || "/men.png"}
             alt="Teacher"
-            className="w-[64px] h-[84px] rounded-md"
+            className="w-[64px] h-[84px] rounded-md object-cover"
           />
           <div className="ml-4 text-left">
             <p className="text-[#000] font-semibold font-[poppins] text-xs">
