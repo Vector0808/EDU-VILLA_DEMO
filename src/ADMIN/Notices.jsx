@@ -58,7 +58,7 @@ const CardHeader = ({ leftTitle, rightTitle, highlightSide }) => {
   )
 }
 
-const IssueCard = ({ title, time, desc, showDelete, attachmentUrl }) => (
+const IssueCard = ({ title, time, desc, showDelete, attachmentUrl, onDelete }) => (
   <div className="flex border border-gray-200 rounded-md p-4 items-start bg-white">
     <Avatar />
     <div className="flex-1 min-w-0 ml-4">
@@ -67,7 +67,10 @@ const IssueCard = ({ title, time, desc, showDelete, attachmentUrl }) => (
         <div className="flex items-center gap-3 shrink-0 ml-2">
           <span className="text-[11px] text-gray-400 font-medium">{time}</span>
           {showDelete && (
-            <button className="text-gray-500 hover:text-red-500 transition-colors">
+            <button 
+              className="text-gray-500 hover:text-red-500 transition-colors"
+              onClick={onDelete}
+            >
               <TrashIcon />
             </button>
           )}
@@ -218,6 +221,28 @@ const Notices = () => {
     fetchStudentNotices();
     fetchTeacherNotices();
   }, []);
+
+  const handleDeleteNotice = async (noticeId, target) => {
+    if (!window.confirm("Are you sure you want to delete this notice?")) return;
+    
+    try {
+      const res = await fetch(`${API_BASE}/api/admin/notices/delete-notice/${noticeId}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert("Notice deleted successfully");
+        if (target === 'student') fetchStudentNotices();
+        else fetchTeacherNotices();
+      } else {
+        alert(data.message || data.error || "Failed to delete notice");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error deleting notice");
+    }
+  };
 
   const handleSendNotice = async (target) => {
     const data = target === 'student' ? studentNoticeData : teacherNoticeData;
@@ -389,6 +414,8 @@ const Notices = () => {
                       time={formatDate(notice.created_at)} 
                       desc={notice.message} 
                       attachmentUrl={notice.attachment}
+                      showDelete={true}
+                      onDelete={() => handleDeleteNotice(notice.id, 'student')}
                     />
                   )) : (
                     <p className="text-sm text-gray-500 text-center py-4">No notices found.</p>
@@ -485,6 +512,8 @@ const Notices = () => {
                       time={formatDate(notice.created_at)} 
                       desc={notice.message} 
                       attachmentUrl={notice.attachment}
+                      showDelete={true}
+                      onDelete={() => handleDeleteNotice(notice.id, 'teacher')}
                     />
                   )) : (
                     <p className="text-sm text-gray-500 text-center py-4">No notices found.</p>
