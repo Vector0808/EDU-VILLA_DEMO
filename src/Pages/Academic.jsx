@@ -84,7 +84,7 @@ const Academic = () => {
               <img
                 src={student.photo || "/men.png"}
                 alt="Student"
-                className="w-[64px] h-[84px] rounded-full"
+                className="w-[64px] h-[84px] rounded-full object-cover"
               />
               <div className="ml-[20px] space-y-1">
                 <div className="flex items-start w-full">
