@@ -1,6 +1,7 @@
-import React, { Suspense, lazy } from "react";
+import React, { Suspense, lazy, useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 import ProtectedRoutes from "./ProtectedRoutes";
+import { requestForToken, onMessageListener } from "./firebase";
 
 
 const Login2 = lazy(() => import("./Auth/Login2"));
@@ -49,6 +50,17 @@ const Students = lazy(() => import("./Pages/Students"));
 const StudentSubmit = lazy(() => import("./Pages/studentSubmit"));
 
 function App() {
+  useEffect(() => {
+    // Request permission and get push token
+    requestForToken();
+
+    // Listen for incoming foreground messages
+    onMessageListener().then(payload => {
+      console.log('Received foreground message: ', payload);
+      // You can add a toast notification here to display the payload
+    }).catch(err => console.log('Failed to listen to messages: ', err));
+  }, []);
+
   return (
     <Suspense>
      
