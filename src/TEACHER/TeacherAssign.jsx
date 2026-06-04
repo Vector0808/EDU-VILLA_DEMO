@@ -1,11 +1,30 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-unused-vars */
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import API from "../API/axiosConfig"; // centralized axios instance
 import Group from "../assets/Group.png";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import TSidemenu from "./TSidemenu";
 import { Trash2, Download, ChevronDown, ChevronUp, Search, Loader2 } from "lucide-react";
+import { FaMicrophone, FaVideo, FaFilePdf, FaTrash } from "react-icons/fa";
+
+const LiveVideo = ({ stream }) => {
+  const videoRef = useRef(null);
+  useEffect(() => {
+    if (videoRef.current && stream) {
+      videoRef.current.srcObject = stream;
+    }
+  }, [stream]);
+  return (
+    <video
+      ref={videoRef}
+      autoPlay
+      muted
+      playsInline
+      className="h-full w-full object-contain bg-black rounded-[10px]"
+    />
+  );
+};
 
 const TeacherAssign = () => {
   const [classSelected, setClassSelected] = useState("Class 1");
@@ -17,6 +36,17 @@ const TeacherAssign = () => {
   const [file, setFile] = useState(null);
   const [uploading, setUploading] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+
+  // Recording states
+  const [previewUrl, setPreviewUrl] = useState(null);
+  const [fileType, setFileType] = useState(null);
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordingType, setRecordingType] = useState(null);
+
+  const mediaRecorderRef = useRef(null);
+  const streamRef = useRef(null);
+  const chunksRef = useRef([]);
+  const cancelRecordingRef = useRef(false);
 
   const [assignments, setAssignments] = useState([]);
   const [editingId, setEditingId] = useState(null);
@@ -103,7 +133,109 @@ const TeacherAssign = () => {
   };
 
   const handleClassClick = (cls) => setClassSelected(cls);
-  const handleFileChange = (e) => setFile(e.target.files[0]);
+
+  useEffect(() => {
+    return () => {
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((track) => track.stop());
+      }
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+      }
+    };
+  }, [previewUrl]);
+
+  const startRecording = async (type) => {
+    try {
+      const constraints = type === "video" ? { video: true, audio: true } : { audio: true };
+      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      streamRef.current = stream;
+
+      const mediaRecorder = new MediaRecorder(stream);
+      mediaRecorderRef.current = mediaRecorder;
+      chunksRef.current = [];
+
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunksRef.current.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        if (cancelRecordingRef.current) {
+          cancelRecordingRef.current = false;
+          setIsRecording(false);
+          setRecordingType(null);
+          if (streamRef.current) {
+            streamRef.current.getTracks().forEach((track) => track.stop());
+            streamRef.current = null;
+          }
+          return;
+        }
+
+        const mimeType = mediaRecorder.mimeType || (type === "video" ? "video/webm" : "audio/webm");
+        const blob = new Blob(chunksRef.current, { type: mimeType });
+        const ext = type === "video" ? "mp4" : "mp3";
+        const fileObj = new File([blob], `recording.${ext}`, { type: blob.type });
+
+        setFile(fileObj);
+        setPreviewUrl(URL.createObjectURL(blob));
+        setFileType(type);
+        setRecordingType(null);
+
+        if (streamRef.current) {
+          streamRef.current.getTracks().forEach((track) => track.stop());
+          streamRef.current = null;
+        }
+      };
+
+      mediaRecorder.start(250);
+      setIsRecording(true);
+      setRecordingType(type);
+      setFile(null);
+      setPreviewUrl(null);
+      setFileType(type);
+    } catch (err) {
+      console.error("Error accessing media devices.", err);
+      alert("Could not access camera or microphone. Please allow permissions.");
+    }
+  };
+
+  const stopRecording = () => {
+    if (mediaRecorderRef.current && isRecording) {
+      try { mediaRecorderRef.current.requestData(); } catch (e) {}
+      mediaRecorderRef.current.stop();
+      setIsRecording(false);
+    }
+  };
+
+  const cancelRecording = () => {
+    if (mediaRecorderRef.current && isRecording) {
+      cancelRecordingRef.current = true;
+      mediaRecorderRef.current.stop();
+    }
+  };
+
+  const deleteRecording = () => {
+    setFile(null);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl(null);
+    setFileType(null);
+  };
+
+  const handleFileChange = (e) => {
+    const selectedFile = e.target.files[0];
+    if (selectedFile) {
+      setFile(selectedFile);
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      setPreviewUrl(URL.createObjectURL(selectedFile));
+      setFileType("file");
+      setIsRecording(false);
+      setRecordingType(null);
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
+      }
+    }
+  };
 
   const handleSubmit = async () => {
     if (!title || !subject || !sectionSelected) {
@@ -129,6 +261,8 @@ const TeacherAssign = () => {
       setSubject("");
       setDescription("");
       setFile(null);
+      setPreviewUrl(null);
+      setFileType(null);
       setUploading(false);
     } catch (error) {
       console.error("Submit error:", error);
@@ -290,24 +424,65 @@ const TeacherAssign = () => {
                       </div>
 
                       {/* Right side: File Upload + Upload button */}
-                      <div className="flex flex-col justify-start gap-4 px-[15px]">
-                        {/* File Upload Box */}
-                        <div className="border-2 border-dashed w-106 h-48 mt-[55px] border-[#576238] rounded-[10px] flex items-center justify-center text-[#576238] text-lg font-semibold cursor-pointer">
-                          <label className="cursor-pointer flex flex-col items-center justify-center text-xl font-bold">
-                            <input
-                              type="file"
-                              className="hidden"
-                              onChange={handleFileChange}
-                            />
-
-                            {file ? (
-                              <span className="text-base text-[#576238] break-all px-3 text-center">
-                                {file.name}
-                              </span>
+                      <div className="flex flex-col justify-start gap-2 px-[15px]">
+                        {/* Desktop Media Box */}
+                        <div className="border-2 border-dashed w-106 h-48 mt-[55px] border-[#576238] bg-white rounded-[10px] flex items-center justify-center text-[#576238] relative overflow-hidden">
+                          {recordingType === "video" ? (
+                            <LiveVideo stream={streamRef.current} />
+                          ) : previewUrl ? (
+                            fileType === "video" ? (
+                              <video src={previewUrl} controls playsInline className="h-full w-full object-contain bg-black rounded-[10px]" />
+                            ) : fileType === "audio" ? (
+                              <audio src={previewUrl} controls className="w-full max-w-sm px-4" />
                             ) : (
-                              <span>Select assignment 📎</span>
-                            )}
-                          </label>
+                              <div className="flex flex-col items-center">
+                                <FaFilePdf className="text-4xl text-gray-400 mb-2" />
+                                <span className="text-gray-600 font-medium text-center break-all px-4 text-sm">
+                                  {file?.name}
+                                </span>
+                              </div>
+                            )
+                          ) : recordingType === "audio" ? (
+                            <div className="flex flex-col items-center text-red-500 animate-pulse">
+                              <FaMicrophone className="text-4xl mb-2" />
+                              <span className="font-bold text-sm">Recording Audio...</span>
+                            </div>
+                          ) : (
+                            <span className="text-lg font-semibold">Preview 📎</span>
+                          )}
+                        </div>
+                        
+                        {/* Desktop Buttons */}
+                        <div className="flex flex-wrap justify-center gap-2">
+                          {!isRecording && !file && (
+                            <>
+                              <button onClick={() => startRecording("audio")} className="bg-[#576238] hover:bg-[#4d5738] text-white px-3 py-1.5 rounded-[5px] text-sm font-semibold flex items-center gap-1 transition-colors">
+                                Voice <FaMicrophone />
+                              </button>
+                              <button onClick={() => startRecording("video")} className="bg-[#576238] hover:bg-[#4d5738] text-white px-3 py-1.5 rounded-[5px] text-sm font-semibold flex items-center gap-1 transition-colors">
+                                Video <FaVideo />
+                              </button>
+                              <label className="bg-[#576238] hover:bg-[#4d5738] cursor-pointer text-white px-3 py-1.5 rounded-[5px] text-sm font-semibold flex items-center gap-1 transition-colors">
+                                File <FaFilePdf />
+                                <input type="file" className="hidden" onChange={handleFileChange} />
+                              </label>
+                            </>
+                          )}
+                          {isRecording && (
+                            <>
+                              <button onClick={stopRecording} className="bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-[5px] text-sm font-semibold flex items-center gap-1 transition-colors">
+                                {recordingType === "audio" ? "Save Voice" : "Save Video"} <FaMicrophone />
+                              </button>
+                              <button onClick={cancelRecording} className="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-[5px] text-sm font-semibold flex items-center gap-1 transition-colors">
+                                Cancel <FaTrash />
+                              </button>
+                            </>
+                          )}
+                          {file && !isRecording && (
+                            <button onClick={deleteRecording} className="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-[5px] text-sm font-semibold flex items-center gap-1 transition-colors">
+                              Remove <FaTrash />
+                            </button>
+                          )}
                         </div>
 
                         {/* Upload button */}
@@ -556,23 +731,64 @@ const TeacherAssign = () => {
                     )}
                   </button>
 
-                  {/* Upload area */}
-                  <div className="border-2 border-dashed w-full h-32 border-[#576238] rounded-[10px] flex items-center justify-center text-[#576238] text-xs font-semibold cursor-pointer bg-[#F0EADC]">
-                    <label className="cursor-pointer flex flex-col items-center justify-center text-xl font-bold">
-                      <input
-                        type="file"
-                        className="hidden"
-                        onChange={handleFileChange}
-                      />
-
-                      {file ? (
-                        <span className="text-xs text-[#576238] break-words line-clamp-2 px-2 text-center max-w-full">
-                          {file.name}
-                        </span>
+                  {/* Mobile Upload Area */}
+                  <div className="border-2 border-dashed w-full h-32 border-[#576238] rounded-[10px] flex items-center justify-center text-[#576238] text-xs font-semibold bg-[#F0EADC] relative overflow-hidden">
+                    {recordingType === "video" ? (
+                      <LiveVideo stream={streamRef.current} />
+                    ) : previewUrl ? (
+                      fileType === "video" ? (
+                        <video src={previewUrl} controls playsInline className="h-full w-full object-contain bg-black rounded-[10px]" />
+                      ) : fileType === "audio" ? (
+                        <audio src={previewUrl} controls className="w-full px-2" />
                       ) : (
-                        <span>Select assignment</span>
-                      )}
-                    </label>
+                        <div className="flex flex-col items-center">
+                          <FaFilePdf className="text-2xl text-gray-400 mb-1" />
+                          <span className="text-gray-600 font-medium text-center break-all px-2 text-xs">
+                            {file?.name}
+                          </span>
+                        </div>
+                      )
+                    ) : recordingType === "audio" ? (
+                      <div className="flex flex-col items-center text-red-500 animate-pulse">
+                        <FaMicrophone className="text-2xl mb-1" />
+                        <span className="font-bold text-xs">Recording...</span>
+                      </div>
+                    ) : (
+                      <span className="text-sm font-semibold">Preview</span>
+                    )}
+                  </div>
+                  
+                  {/* Mobile Buttons */}
+                  <div className="flex flex-wrap justify-center gap-1.5">
+                    {!isRecording && !file && (
+                      <>
+                        <button onClick={() => startRecording("audio")} className="bg-[#576238] hover:bg-[#4d5738] text-white px-2 py-1 rounded-[5px] text-[10px] font-semibold flex items-center gap-1 transition-colors">
+                          Voice <FaMicrophone />
+                        </button>
+                        <button onClick={() => startRecording("video")} className="bg-[#576238] hover:bg-[#4d5738] text-white px-2 py-1 rounded-[5px] text-[10px] font-semibold flex items-center gap-1 transition-colors">
+                          Video <FaVideo />
+                        </button>
+                        <label className="bg-[#576238] hover:bg-[#4d5738] cursor-pointer text-white px-2 py-1 rounded-[5px] text-[10px] font-semibold flex items-center gap-1 transition-colors">
+                          File <FaFilePdf />
+                          <input type="file" className="hidden" onChange={handleFileChange} />
+                        </label>
+                      </>
+                    )}
+                    {isRecording && (
+                      <>
+                        <button onClick={stopRecording} className="bg-green-600 hover:bg-green-700 text-white px-2 py-1 rounded-[5px] text-[10px] font-semibold flex items-center gap-1 transition-colors">
+                          {recordingType === "audio" ? "Save Voice" : "Save Video"} <FaMicrophone />
+                        </button>
+                        <button onClick={cancelRecording} className="bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded-[5px] text-[10px] font-semibold flex items-center gap-1 transition-colors">
+                          Cancel <FaTrash />
+                        </button>
+                      </>
+                    )}
+                    {file && !isRecording && (
+                      <button onClick={deleteRecording} className="bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded-[5px] text-[10px] font-semibold flex items-center gap-1 transition-colors">
+                        Remove <FaTrash />
+                      </button>
+                    )}
                   </div>
 
                   <button
