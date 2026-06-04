@@ -15,7 +15,7 @@ const Payment1 = () => {
     photo: "",
     rollNo: "",
   });
-  const [fees, setFees] = useState({});
+  const [amount, setAmount] = useState("");
   const [loading, setLoading] = useState(false);
   const [receiptFile, setReceiptFile] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -38,10 +38,6 @@ const Payment1 = () => {
     .then((res) => {
       setStudent(res.data.student || {});
 
-      // only update fees if month selected
-      if (month) {
-        setFees(res.data.fee_structure || {});
-      }
     })
     .catch((err) =>
       console.error("Error fetching payment data:", err)
@@ -50,15 +46,20 @@ const Payment1 = () => {
 }, [month]);
   
 
-  const totalAmount = fees.Total || 0;
-
   const handlePayment = async () => {
+    if (!amount || Number(amount) <= 0) {
+      return alert("Please enter a valid amount");
+    }
+    if (!month) {
+      return alert("Please select a month first");
+    }
+
     try {
       const token = localStorage.getItem("token");
 
       const res = await API.post(
         "/api/student/pay-now/initiate-payment",
-        { month: month, upi_id: "test@upi" },
+        { month: month, amount: Number(amount), upi_id: "test@upi" },
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -212,46 +213,21 @@ const Payment1 = () => {
             {/* LEFT SIDE (Table + Buttons) */}
             <div className="max-w-[600px] w-full max-sm:px-3 flex-shrink-0">
 
-              <table className="w-full text-left border-collapse max-sm:w-full">
-                <thead>
-                  <tr>
-                    <th colSpan={2}>
-                      <div className="ml-[30px] mr-[40px] w-[85%] border-b border-[#A09C92] max-sm:ml-0 max-sm:mr-0 max-sm:w-full">
-                        <div className="pb-[10px] text-lg text-black font-semibold max-sm:text-center">
-                          FEE BREAKDOWN
-                        </div>
-                      </div>
-                    </th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {Object.entries(fees).map(([item, amount]) => (
-                    <tr key={item}>
-                      <td colSpan={2}>
-                        <div className="ml-[50px] mr-[40px] w-[80%] border-b border-[#A09C92]
-                        max-sm:ml-0 max-sm:mr-0 max-sm:w-full">
-                          <div className="flex justify-between py-3 text-lg text-black font-semibold max-sm:text-base">
-                            <span>{item}</span>
-                            <span>{amount}</span>
-                          </div>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-
-                  <tr>
-                    <td colSpan={2}>
-                      <div className="ml-[50px] mr-[40px] w-[80%] border-[#A09C92] max-sm:ml-0 max-sm:mr-0 max-sm:w-full">
-                        <div className="flex justify-between py-3 text-lg text-black font-bold max-sm:text-base">
-                          <span>TOTAL AMOUNT</span>
-                          <span>{totalAmount}</span>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+              <div className="w-full ml-[30px] mr-[40px] max-sm:ml-0 max-sm:mr-0 max-sm:w-full">
+                <div className="pb-[10px] text-lg text-black font-semibold max-sm:text-center border-b border-[#A09C92] w-[85%] max-sm:w-full mb-4">
+                  ENTER AMOUNT
+                </div>
+                <div className="flex flex-col gap-2 w-[85%] max-sm:w-full">
+                  <label className="text-black font-semibold">Amount (₹)</label>
+                  <input
+                    type="number"
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
+                    placeholder="Enter amount to pay"
+                    className="p-3 rounded-[10px] border border-[#A09C92] bg-white outline-none focus:ring-2 focus:ring-[#576238]"
+                  />
+                </div>
+              </div>
 
               {/* ✅ Payment Buttons */}
               <div className="flex flex-col gap-4 mt-[20px] ml-[30px] max-sm:ml-0">
