@@ -28,6 +28,7 @@ const UpdateStudent = ({ studentID, onClose }) => {
   district: "",
   state: "",
   classname: "",
+  fee: "",
   photo: null,
 });
 
@@ -83,6 +84,7 @@ const UpdateStudent = ({ studentID, onClose }) => {
           district: studentData.district || "",
           state: studentData.state || "",
           classname: studentData.classname || "",
+          fee: studentData.fee || "",
         });
       } catch (err) {
         console.error(err);
@@ -145,6 +147,7 @@ const UpdateStudent = ({ studentID, onClose }) => {
       form.append("district", formData.district);
       form.append("state", formData.state);
       form.append("classname", formData.classname);
+      form.append("fee", formData.fee);
 
       // Append photo if changed
       if (formData.photo) {
@@ -384,6 +387,14 @@ const UpdateStudent = ({ studentID, onClose }) => {
               value={formData.classname}
               onChange={handleChange}
               options={classes}
+              required
+            />
+            <Input
+              label="Fee Amount"
+              name="fee"
+              type="number"
+              value={formData.fee}
+              onChange={handleChange}
               required
             />
             <div className="mt-[38px] ">

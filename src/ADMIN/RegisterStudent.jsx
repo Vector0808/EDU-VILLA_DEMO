@@ -38,6 +38,7 @@ const RegisterStudent = () => {
     pinCode: "",
     district: "",
     state: "",
+    fee: "",
   });
 
   // Fetch classes when component mounts
@@ -204,6 +205,7 @@ const RegisterStudent = () => {
         pinCode: "",
         district: "",
         state: "",
+        fee: "",
       });
       setSelectedClass("");
       setStudentImage(null); // Reset image
@@ -383,6 +385,16 @@ const RegisterStudent = () => {
                   onChange={handleChange}
                   required
                   placeholder="Section"
+                />
+
+                <Input
+                  label="Fee Amount"
+                  name="fee"
+                  type="number"
+                  value={formData.fee}
+                  onChange={handleChange}
+                  required
+                  placeholder="Enter Fee Amount"
                 />
 
                 <Input
