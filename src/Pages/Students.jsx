@@ -5,7 +5,7 @@ import Sidemenu from './Sidemenu';
 import { FaPlus, FaPaperPlane, FaRegImage, FaTrophy } from 'react-icons/fa';
 import { Loader2 } from 'lucide-react';
 import API from '../API/axiosConfig';
-
+import { Download } from "lucide-react";
 const Students = () => {
   const [student, setStudent] = useState({
     id: "",
@@ -255,6 +255,23 @@ const Students = () => {
                      <p className="text-[10px] font-bold text-gray-700 leading-tight">
                        {item.message}
                      </p>
+                     {item.attachment && (
+    <a
+        href={
+            item.attachment.startsWith("http")
+                ? item.attachment
+                : `https://erp2-0-2.onrender.com/${item.attachment.replace(/^\/+/, "")}`
+        }
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-3 inline-flex items-center gap-2 border 
+        border-gray-300 px-3 py-1.5 rounded-md text-xs 
+        font-semibold text-gray-700 hover:bg-gray-100"
+    >
+        <Download size={14} />
+        View Attachment
+    </a>
+)}
                    </div>
                  </div>
                ))}
