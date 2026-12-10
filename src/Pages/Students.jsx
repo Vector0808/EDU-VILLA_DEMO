@@ -96,7 +96,7 @@ const Students = () => {
       setAdminIssueMsg('');
       setAdminIssueFile(null);
     } catch(e) {
-      console.log(e);
+      console.log(e ||e.response?.data?.error || 'Error raising issue');
       alert(e.response?.data?.error || 'Error raising issue');
     } finally {
       setIsSendingAdmin(false);
