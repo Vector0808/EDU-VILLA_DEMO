@@ -202,8 +202,8 @@ const Students = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mx-[10px] lg:mx-[30px] mb-[30px]">
           
           {/* ----- Top Left: Live Classes / Exam Links ----- */}
-          <div className="bg-white flex flex-col  overflow-hidden min-h-[300px]">
-            <div className="flex bg-[#F5EDFD]">
+          <div className="bg-white flex flex-col overflow-hidden min-h-[300px] lg:h-[340px]">
+            <div className="flex bg-[#F5EDFD] shrink-0">
               <button 
                 className={`flex-1 sm:flex-none px-4 sm:px-6 py-2.5 font-bold text-[12px] sm:text-[13px] ${activeTabLeft === 'Live Classes' ? 'bg-[#D6C1F2] text-black' : 'text-gray-500 hover:bg-[#eae0f5]'}`}
                 onClick={() => setActiveTabLeft('Live Classes')}
@@ -218,9 +218,9 @@ const Students = () => {
               </button>
             </div>
             
-            <div className="p-5 flex-1 flex flex-col space-y-4 overflow-y-auto">
+            <div className="p-5 flex-1 min-h-0 flex flex-col space-y-4 overflow-y-auto">
                {(activeTabLeft === 'Live Classes' ? liveClasses : examLinks).map((item, i) => (
-                  <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-1 border-b sm:border-none border-gray-100 pb-3 sm:pb-0">
+                  <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-1 border-b sm:border-none border-gray-100 pb-3 sm:pb-0 shrink-0">
                      <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-1 sm:gap-2 w-full sm:w-auto overflow-hidden">
                         <span className="font-bold text-black text-[13px] whitespace-nowrap">Class {item.class_id} - {item.subject}</span>
                         <span className="text-[#007BFF] text-[13px] tracking-widest font-semibold truncate w-full sm:w-auto">'{item.link}'</span>
@@ -237,13 +237,13 @@ const Students = () => {
           </div>
 
           {/* ----- Top Right: Admin Notices ----- */}
-          <div className="bg-white flex flex-col overflow-hidden min-h-[300px]">
-            <div className="bg-[#A471E2] text-black font-bold text-[14px] px-5 py-2.5 w-max">
+          <div className="bg-white flex flex-col overflow-hidden min-h-[300px] lg:h-[340px]">
+            <div className="bg-[#A471E2] text-black font-bold text-[14px] px-5 py-2.5 w-max shrink-0">
               Admin
             </div>
-            <div className="p-5 flex-1 flex flex-col space-y-3 overflow-y-auto">
+            <div className="p-5 flex-1 min-h-0 flex flex-col space-y-3 overflow-y-auto">
                {notices.map((item, i) => (
-                 <div key={i} className="flex gap-4 border border-gray-200 rounded p-3">
+                 <div key={i} className="flex gap-4 border border-gray-200 rounded p-3 shrink-0">
                    <div className="w-10 h-10 bg-white rounded-full flex-shrink-0 flex items-center justify-center border border-gray-300 overflow-hidden p-0.5">
                      <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${item.title}&backgroundColor=ffffff`} className="w-full h-full object-cover" alt="Admin" />
                    </div>
