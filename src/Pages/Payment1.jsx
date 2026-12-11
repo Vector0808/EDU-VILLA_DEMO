@@ -48,48 +48,115 @@ const Payment1 = () => {
     )
     .finally(() => setLoading(false));
 }, [month]);
-  
 
-  const totalAmount = fees.Total || 0;
+  const handlePayment = async (paymentFor) => {
+  try {
+    if (!month) {
+      alert("Please select a month first");
+      return;
+    }
 
-  const handlePayment = async () => {
-    try {
-      const token = localStorage.getItem("token");
+    const token = localStorage.getItem("token");
 
-      const res = await API.post(
-        "/api/student/pay-now/initiate-payment",
-        { month: month, upi_id: "test@upi" },
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+    const res = await API.post(
+      "/api/student/pay-now/initiate-payment",
+      {
+        month: month,
+        payment_for: paymentFor
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      }
+    );
 
-      const data = res.data;
-      
+    const data = res.data;
 
+    // UAE - STRIPE
+    if (paymentFor === "uae") {
+      if (!data.checkout_url) {
+        throw new Error("Stripe checkout URL missing");
+      }
+
+      window.location.href = data.checkout_url;
+      return;
+    }
+
+    // INDIA - RAZORPAY
+    if (paymentFor === "india") {
       const options = {
         key: data.razorpay_key,
-        amount: data.amount * 100,
-        currency: data.currency,
+        amount: Number(data.amount) * 100,
+        currency: data.currency || "INR",
         name: "School Fee Payment",
         description: "Monthly fee collection",
         order_id: data.order_id,
+
         handler: function (response) {
-          alert("✅ Payment Successful!");
+          alert("Payment completed. Awaiting server verification.");
         },
+
         prefill: {
-          name: student.name,
+          name: student.FullName,
           email: student.email,
-          contact: student.phone,
+          contact: student.phone
         },
-        theme: { color: "#3399cc" },
+
+        theme: { color: "#3399cc" }
       };
 
       const rzp = new window.Razorpay(options);
       rzp.open();
-    } catch (err) {
-      console.error("Payment Error:", err);
-      alert("Payment Failed ❌");
     }
-  };
+
+  } catch (err) {
+    console.error("Payment Error:", err.response?.data || err);
+    alert(err.response?.data?.error || err.message || "Payment Failed");
+  }
+};
+  
+
+  const totalAmount = fees.Total || 0;
+
+  // const handlePayment = async () => {
+  //   try {
+  //     const token = localStorage.getItem("token");
+
+  //     const res = await API.post(
+  //       "/api/student/pay-now/initiate-payment",
+  //       { month: month, upi_id: "test@upi" },
+  //       { headers: { Authorization: `Bearer ${token}` } }
+  //     );
+
+  //     const data = res.data;
+      
+
+  //     const options = {
+  //       key: data.razorpay_key,
+  //       amount: data.amount * 100,
+  //       currency: data.currency,
+  //       name: "School Fee Payment",
+  //       description: "Monthly fee collection",
+  //       order_id: data.order_id,
+  //       handler: function (response) {
+  //         alert("Payment Successful!");
+  //       },
+  //       prefill: {
+  //         name: student.name,
+  //         email: student.email,
+  //         contact: student.phone,
+  //       },
+  //       theme: { color: "#3399cc" },
+  //     };
+
+  //     const rzp = new window.Razorpay(options);
+  //     rzp.open();
+  //   } catch (err) {
+  //     console.error("Payment Error:", err);
+  //     alert("Payment Failed ❌");
+  //   }
+  // };
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
@@ -133,7 +200,7 @@ const Payment1 = () => {
       <main className="flex-1 overflow-y-auto w-full bg-[#F0EADC]">
         <div className="w-full min-h-screen pb-[30px] text-gray-800 bg-[#F0EADC]">
 
-          {/* ✅ STUDENT HEADER (Responsive) */}
+          {/*  STUDENT HEADER (Responsive) */}
           <div className="hidden sm:flex flex-row gap-[30px]">
             <img
               src={student.photo || "/men.png"}
@@ -189,7 +256,7 @@ const Payment1 = () => {
             FEE COLLECTION
           </h2>
 
-          {/* ✅ Month Selector - Mobile full width */}
+          {/* Month Selector - Mobile full width */}
           <div className="mb-[15px] max-sm:flex max-sm:justify-center">
             <select
               value={month}
@@ -207,7 +274,7 @@ const Payment1 = () => {
             </select>
           </div>
 
-          {/* ✅ TWO COLUMN LAYOUT */}
+          {/*  TWO COLUMN LAYOUT */}
           <div className="flex flex-row max-sm:flex-col gap-[50px] w-full mt-[10px]">
             {/* LEFT SIDE (Table + Buttons) */}
             <div className="max-w-[600px] w-full max-sm:px-3 flex-shrink-0">
@@ -253,25 +320,24 @@ const Payment1 = () => {
                 </tbody>
               </table>
 
-              {/* ✅ Payment Buttons */}
+              {/* Payment Buttons */}
               <div className="flex flex-col gap-4 mt-[20px] ml-[30px] max-sm:ml-0">
-                <button
-                  onClick={handlePayment}
-                  className="w-[539px] h-11 bg-black rounded-[10px] 
-                  flex justify-center items-center text-white font-semibold
-                  max-sm:w-full max-sm:h-12 transition-transform active:scale-95"
-                >
-                  Pay to Indian Account
-                </button>
+              payment button 
 
-                <button
-                  onClick={() => alert("UAE Payment integration pending")}
-                  className="w-[539px] h-11 bg-black rounded-[10px] 
-                  flex justify-center items-center text-white font-semibold
-                  max-sm:w-full max-sm:h-12 transition-transform active:scale-95"
-                >
-                  Pay to UAE Account
-                </button>
+
+<button
+  onClick={() => handlePayment("india")}
+  className="w-[539px] h-11 bg-black rounded-[10px] flex justify-center items-center text-white font-semibold max-sm:w-full max-sm:h-12"
+>
+  Pay to Indian Account
+</button>
+
+<button
+  onClick={() => handlePayment("uae")}
+  className="w-[539px] h-11 bg-black rounded-[10px] flex justify-center items-center text-white font-semibold max-sm:w-full max-sm:h-12"
+>
+  Pay to UAE Account
+</button>
 
                 {/* Upload Receipt */}
                 <div className="w-[539px] max-sm:w-full">
