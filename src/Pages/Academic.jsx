@@ -112,18 +112,18 @@ const Academic = () => {
 
             {/* Grades Section */}
             <div className="max-sm:px-3">
-              <h2 className="ml-[35px] max-sm:ml-0 text-black text-[28px] font-bold font-['Poppins'] uppercase mb-4 tracking-wide">
+              <h2 className="sm:ml-[30px] max-sm:ml-0 text-black text-[28px] font-bold font-['Poppins'] uppercase mb-4 tracking-wide">
                 GRADES
               </h2>
 
-              <div className="bg-[#576238] text-white p-3 sm:ml-[30px] rounded-t-lg sm:w-[920px] w-full flex justify-between items-center">
+              <div className="bg-[#576238] text-white p-3 sm:ml-[30px] rounded-t-lg sm:w-[920px] w-full flex justify-between sm:justify-start sm:gap-[100px] items-center">
                 <span className="text-white text-lg font-semibold sm:ml-[30px] font-['Poppins']">
                   Result
                 </span>
                 <select
                   value={selectedTerm}
                   onChange={handleTermChange}
-                  className="outline-none p-1 bg-transparent text-white text-lg font-semibold max-sm:text-base font-['Poppins'] text-right"
+                  className="outline-none p-1 bg-transparent text-white text-lg font-semibold max-sm:text-base font-['Poppins'] text-right sm:text-left cursor-pointer"
                 >
                   {terms.map((term) => (
                     <option
@@ -137,7 +137,7 @@ const Academic = () => {
                 </select>
               </div>
 
-              <div className="bg-[#BCC79E] p-4 sm:ml-[30px] rounded-b-lg flex justify-between items-center sm:w-[920px] w-full mb-6">
+              <div className="bg-[#BCC79E] p-4 sm:ml-[30px] rounded-b-lg flex justify-between items-center sm:w-[920px] sm:pr-[85px] w-full mb-6">
                 <p className="sm:ml-[30px] text-white text-base font-bold uppercase font-['Poppins'] tracking-wide">
                   {selectedTerm === "Select Term" ? "HALF YEARLY" : selectedTerm} EXAM
                 </p>
@@ -145,7 +145,7 @@ const Academic = () => {
                 {resultAvailable ? (
                   <button
                     onClick={() => handlePreview(academic.result_download)}
-                    className="w-[120px] sm:w-[160px] h-[34px] bg-[#0A5699] rounded inline-flex justify-center items-center gap-2 text-white text-xs font-semibold  font-['Poppins']"
+                    className="w-[120px] sm:w-[160px] h-[34px] bg-[#0A5699] hover:bg-[#08467d] cursor-pointer rounded-md inline-flex justify-center items-center gap-2 text-white text-xs font-semibold font-['Poppins'] transition-colors"
                   >
                     Download
                     <Download size={16} />
@@ -153,17 +153,17 @@ const Academic = () => {
                 ) : (
                   <button
                     disabled
-                    className="w-[120px] sm:w-[160px] h-[34px] bg-gray-300 text-gray-500 rounded inline-flex justify-center items-center gap-2 cursor-not-allowed text-xs font-semibold font-['Poppins']   "
+                    className="w-[120px] sm:w-[160px] h-[34px] bg-gray-300 text-gray-500 rounded-md inline-flex justify-center items-center gap-2 cursor-not-allowed text-xs font-semibold font-['Poppins']"
                   >
                     Not Available
                   </button>
                 )}
               </div>
 
-              <div className="sm:hidden border-b border-[#A3A68A] mt-2 mb-6" />
+              <div className="border-b border-[#A3A68A] sm:border-[#D6D0C0] sm:w-[920px] sm:ml-[30px] mt-2 mb-6" />
 
               {/* Score Display */}
-              <div className="flex items-center gap-6 sm:gap-20 mb-8 max-sm:px-2 sm:ml-[30px]">
+              <div className="flex items-center gap-6 sm:justify-between sm:gap-0 sm:w-[920px] mb-8 max-sm:px-2 sm:ml-[30px]">
                 <div className="flex flex-col items-center">
                   <img
                     src="/Score.png"
@@ -172,6 +172,11 @@ const Academic = () => {
                   />
                   <span className="text-black font-bold text-[22px] mt-1 font-['Poppins']"></span>
                 </div>
+                <div className="hidden sm:flex items-center gap-4">
+                  {[...Array(5)].map((_, idx) => (
+                    <span key={idx} className="w-11 h-3 bg-[#576238]" />
+                  ))}
+                </div>
                 <div>
                   <p className="text-[75px] sm:text-[90px] leading-none font-extrabold text-[#576238] font-['Poppins'] tracking-tighter">
                     {remarks === "N/A" ? "0%" : remarks}
@@ -179,17 +184,17 @@ const Academic = () => {
                 </div>
               </div>
 
-              <div className="sm:hidden border-b border-[#A3A68A] mt-2 mb-6" />
+              <div className="border-b border-[#A3A68A] sm:border-[#D6D0C0] sm:w-[920px] sm:ml-[30px] mt-2 mb-6" />
 
               {/* Admit Card */}
-              <div className="space-y-4 sm:ml-10">
-                <div className="flex items-center justify-between max-w-xl max-sm:w-full max-sm:px-2">
+              <div className="sm:ml-[30px] sm:w-[920px] pb-[30px]">
+                <div className="flex items-center justify-between w-full max-sm:px-2">
                   <span className="text-[17px] font-bold text-black uppercase font-['Poppins'] tracking-wide">Admit Card</span>
                   <div className="flex items-center gap-4">
                     {admitAvailable ? (
                       <button
                         onClick={() => handlePreview(academic.admit_download)}
-                        className="w-[120px] sm:w-[250px] sm:h-[40px] h-[34px] bg-[#0A5699] rounded inline-flex justify-center items-center gap-2 text-white text-xs font-semibold font-['Poppins']"
+                        className="w-[120px] sm:w-[250px] sm:h-[40px] h-[34px] bg-[#0A5699] hover:bg-[#08467d] cursor-pointer rounded inline-flex justify-center items-center gap-2 text-white text-xs font-semibold font-['Poppins'] transition-colors"
                       >
                         Download
                         <Download size={16} />
@@ -197,29 +202,14 @@ const Academic = () => {
                     ) : (
                       <button
                         disabled
-                        className="w-[120px] sm:w-[250px] sm:h-[40px] h-[34px] bg-[#0A5699] rounded inline-flex justify-center items-center gap-2 text-white text-xs font-semibold font-['Poppins']"
-                      >
-                        Download
-                        <Download size={16} />
-                      </button>
-                    )}
-                  </div>
-                </div>
-                
-                {/* Second Admit Card slot as in screenshot */}
-                <div className="flex items-center justify-between max-w-xl max-sm:w-full max-sm:px-2 pb-[30px]">
-                  <span className="text-[17px] font-bold text-black uppercase font-['Poppins'] tracking-wide">Admit Card</span>
-                  <div className="flex items-center gap-4">
-                      <button
-                        disabled
                         className="bg-[#D1D1D1] text-[#919191] w-[120px] sm:w-[250px] sm:h-[40px] h-[34px] rounded inline-flex justify-center items-center gap-2 cursor-not-allowed text-xs font-semibold font-['Poppins']"
                       >
                         Download
                         <Download size={16} strokeWidth={3} />
                       </button>
+                    )}
                   </div>
                 </div>
-
               </div>
 
             </div>
