@@ -170,7 +170,7 @@ const Academic = () => {
                     alt="Result"
                     className="w-[140px] h-[140px] sm:w-[240px] sm:h-[240px] object-contain"
                   />
-                  <span className="text-black font-bold text-[22px] mt-1 font-['Poppins']">Score</span>
+                  <span className="text-black font-bold text-[22px] mt-1 font-['Poppins']"></span>
                 </div>
                 <div>
                   <p className="text-[75px] sm:text-[90px] leading-none font-extrabold text-[#576238] font-['Poppins'] tracking-tighter">
