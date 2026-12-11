@@ -145,7 +145,7 @@ const Academic = () => {
                 {resultAvailable ? (
                   <button
                     onClick={() => handlePreview(academic.result_download)}
-                    className="w-[120px] sm:w-[160px] h-[34px] bg-[#0A5699] rounded inline-flex justify-center items-center gap-2 text-white text-xs font-semibold sm:mr-[95px] font-['Poppins']"
+                    className="w-[120px] sm:w-[160px] h-[34px] bg-[#0A5699] rounded inline-flex justify-center items-center gap-2 text-white text-xs font-semibold  font-['Poppins']"
                   >
                     Download
                     <Download size={16} />
@@ -153,7 +153,7 @@ const Academic = () => {
                 ) : (
                   <button
                     disabled
-                    className="w-[120px] sm:w-[160px] h-[34px] bg-gray-300 text-gray-500 rounded inline-flex justify-center items-center gap-2 cursor-not-allowed text-xs font-semibold font-['Poppins']"
+                    className="w-[120px] sm:w-[160px] h-[34px] bg-gray-300 text-gray-500 rounded inline-flex justify-center items-center gap-2 cursor-not-allowed text-xs font-semibold font-['Poppins']   "
                   >
                     Not Available
                   </button>
@@ -174,7 +174,7 @@ const Academic = () => {
                 </div>
                 <div>
                   <p className="text-[75px] sm:text-[90px] leading-none font-extrabold text-[#576238] font-['Poppins'] tracking-tighter">
-                    {remarks === "N/A" ? "82%" : remarks}
+                    {remarks === "N/A" ? "0%" : remarks}
                   </p>
                 </div>
               </div>
