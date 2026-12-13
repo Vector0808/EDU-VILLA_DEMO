@@ -29,15 +29,14 @@ const Delete = ({ studentID,onClose }) => {
     }
   };
   return (
-    <div className='fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm  bg-black/20 backdrop-blur-sm">
- '>
+    <div className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm bg-[var(--bg-modal-overlay)]">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
-        className='w-[500px] h-48 relative border border-black bg-[#F0EADC] rounded-2xl p-6 text-white flex flex-col items-center'
+        className="w-[500px] h-48 relative border border-[var(--border-dark)] bg-[var(--bg-modal-warm)] rounded-2xl p-6 text-[var(--text-primary)] flex flex-col items-center shadow-[var(--shadow-modal)]"
       >
-        <p className="justify-start text-black text-base mb-5 font-bold font-['Inter']">
+        <p className="justify-start text-[var(--text-primary)] text-base mb-5 font-bold font-['Inter']">
           By selecting delete, all data of this ID will be deleted from all across the app.
 
           <br />

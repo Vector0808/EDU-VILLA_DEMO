@@ -4,6 +4,7 @@ import API from "../API/axiosConfig";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Check, GraduationCap, BookOpen, Users } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import ThemeToggle from "../components/ThemeToggle";
 
 const Login2 = () => {
   const [role, setRole] = useState("student");
@@ -82,31 +83,34 @@ const Login2 = () => {
 
   return (
     <div
-      className="w-screen h-screen flex items-center justify-center bg-cover bg-center 
+      className="w-screen h-screen flex items-center justify-center bg-cover bg-center relative
       max-sm:p-4"
       style={{ backgroundImage: "url('/Login.jpg')" }}
     >
+      <div className="fixed top-4 right-4 z-50">
+        <ThemeToggle />
+      </div>
       {/* Card Wrapper */}
       <div
-        className="bg-[#F0EADC] w-[800px] h-[550px] rounded-[30px] overflow-hidden flex
+        className="bg-[var(--bg-app)] w-[800px] h-[550px] rounded-[30px] overflow-hidden flex shadow-[var(--shadow-modal)]
         max-sm:flex-col max-sm:w-[90%] max-sm:h-auto max-sm:rounded-[20px]"
       >
         {/* Left Section */}
         <div
-          className="w-1/2 bg-[#E0D4B8] p-10 flex flex-col justify-center rounded-[30px]
+          className="w-1/2 bg-[var(--bg-login-panel)] p-10 flex flex-col justify-center rounded-[30px]
           shadow-[3px_0px_4px_0px_rgba(0,0,0,0.1)]
           max-sm:w-full max-sm:items-center max-sm:p-6 max-sm:rounded-b-none"
         >
-          <h1 className="font-bold text-[#576238] text-5xl ml-[30px] mb-2 max-sm:ml-0 max-sm:text-3xl text-center">
+          <h1 className="font-bold text-[var(--text-brand)] text-5xl ml-[30px] mb-2 max-sm:ml-0 max-sm:text-3xl text-center">
             Welcome to
           </h1>
-          <h2 className="text-5xl font-extrabold text-[#576238] ml-[30px] mb-6 max-sm:ml-0 max-sm:text-4xl text-center">
+          <h2 className="text-5xl font-extrabold text-[var(--text-brand)] ml-[30px] mb-6 max-sm:ml-0 max-sm:text-4xl text-center">
             EDU-VILLa
           </h2>
 
           {/* Role Selection */}
           <div
-            className="flex items-center justify-around gap-8 mb-6 text-[#576238] 
+            className="flex items-center justify-around gap-8 mb-6 text-[var(--text-brand)] 
             font-medium max-sm:gap-3"
           >
             {["student", "staff", "admin"].map((item) => (
@@ -132,7 +136,7 @@ const Login2 = () => {
               placeholder="User Name"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="p-3 bg-[#FFD95D] placeholder:text-gray-700 focus:outline-none 
+              className="p-3 bg-[var(--bg-pill-gold)] text-[var(--text-pill-gold)] placeholder:text-gray-700 focus:outline-none 
               w-[70%] h-12 rounded-[10px] shadow-[-3px_4px_6px_rgba(0,0,0,0.25)]
               max-sm:w-[90%]"
               required
@@ -146,14 +150,14 @@ const Login2 = () => {
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="p-3 bg-[#FFD95D] placeholder:text-gray-700 focus:outline-none 
+                className="p-3 bg-[var(--bg-pill-gold)] text-[var(--text-pill-gold)] placeholder:text-gray-700 focus:outline-none 
                 w-full h-12 rounded-[10px] shadow-[-3px_4px_6px_rgba(0,0,0,0.25)]"
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-3 flex items-center text-gray-600"
+                className="absolute inset-y-0 right-3 flex items-center text-gray-700"
               >
                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
@@ -164,10 +168,10 @@ const Login2 = () => {
               type="submit"
               disabled={loading || success}
               whileTap={!loading && !success ? { scale: 0.95 } : {}}
-              className={`mt-2 bg-[#576238] text-white transition 
+              className={`mt-2 bg-[var(--bg-brand-strong)] text-white transition 
               w-[70%] h-10 rounded-[10px] shadow-[-3px_5px_7px_rgba(0,0,0,0.25)]
               flex justify-center items-center gap-2 max-sm:w-[90%]
-              ${loading ? "cursor-not-allowed opacity-80" : "hover:bg-[#48512E]"}`}
+              ${loading ? "cursor-not-allowed opacity-80" : "hover:bg-[var(--bg-brand-hover)]"}`}
             >
               <AnimatePresence mode="wait">
                 {success ? (
@@ -215,27 +219,27 @@ const Login2 = () => {
         </div>
 
         {/* Right Section */}
-        <div className="w-1/2 bg-[#F0EADC] flex items-center justify-center p-8 max-sm:w-full max-sm:order-first max-sm:p-4">
+        <div className="w-1/2 bg-[var(--bg-app)] flex items-center justify-center p-8 max-sm:w-full max-sm:order-first max-sm:p-4">
           <div className="relative w-[340px] h-[340px] flex items-center justify-center max-sm:w-[70%] max-sm:h-auto">
             {/* Rotating Dashed Circle */}
-            <div className="absolute inset-[-20px] border-[3px] border-dashed border-[#576238] rounded-full animate-[spin_12s_linear_infinite] opacity-40 max-sm:hidden"></div>
+            <div className="absolute inset-[-20px] border-[3px] border-dashed border-[var(--border-brand)] rounded-full animate-[spin_12s_linear_infinite] opacity-40 max-sm:hidden"></div>
             
             {/* Floating Icons */}
             <div className="absolute top-4 right-0 -mr-6 animate-bounce max-sm:hidden">
-              <div className="bg-white p-3 rounded-full shadow-md border border-gray-200">
-                <GraduationCap className="w-8 h-8 text-[#576238]" />
+              <div className="bg-[var(--bg-card)] p-3 rounded-full shadow-md border border-[var(--border-card)]">
+                <GraduationCap className="w-8 h-8 text-[var(--text-brand)]" />
               </div>
             </div>
             
             <div className="absolute bottom-12 left-0 -ml-8 animate-bounce max-sm:hidden" style={{ animationDelay: "150ms" }}>
-              <div className="bg-white p-3 rounded-full shadow-md border border-gray-200">
-                <BookOpen className="w-8 h-8 text-[#2E4057]" />
+              <div className="bg-[var(--bg-card)] p-3 rounded-full shadow-md border border-[var(--border-card)]">
+                <BookOpen className="w-8 h-8 text-[var(--text-info)]" />
               </div>
             </div>
 
             <div className="absolute bottom-0 right-10 -mb-6 animate-bounce max-sm:hidden" style={{ animationDelay: "300ms" }}>
-              <div className="bg-white p-3 rounded-full shadow-md border border-gray-200">
-                <Users className="w-8 h-8 text-[#145C29]" />
+              <div className="bg-[var(--bg-card)] p-3 rounded-full shadow-md border border-[var(--border-card)]">
+                <Users className="w-8 h-8 text-[var(--text-success)]" />
               </div>
             </div>
 

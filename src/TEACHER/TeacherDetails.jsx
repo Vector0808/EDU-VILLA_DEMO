@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import API from "../API/axiosConfig";
 import TSidemenu from "./TSidemenu";
+import ThemeToggle from "../components/ThemeToggle";
 
 const TeacherDetails = () => {
   const [teacher, setTeacher] = useState({
@@ -44,49 +45,52 @@ const TeacherDetails = () => {
   // if (loading) return <p className="text-center py-10">Loading...</p>;
 
   return (
-    <div className="flex w-auto h-screen bg-[#F0EADC] text-gray-800">
+    <div className="flex w-auto h-screen bg-[var(--bg-app)] text-[var(--text-primary)]">
       <TSidemenu />
  
       {/* ===== Desktop Layout ===== */}
       <main className="hidden sm:block flex-1  overflow-x-auto">
         <div className="min-h-screen pb-[30px]">
-          <div className="flex flex-row gap-[30px]">
-            <img
-              src={teacher.photo || "/men.png"}
-              alt="Teacher"
-              className="w-[40px] h-[51px] mt-[9px] ml-[30px] object-cover rounded-full"
-            />
-            <div className="flex mt-[20px] gap-[30px]">
-              <p className="text-black text-sm font-[Poppins] font-semibold">
-                Name: {teacher.name} 
-              </p>
-              <p className="text-black text-sm font-[Poppins] font-semibold">
-                Ph No: {teacher.phone}
-              </p>
-              <p className="text-black text-sm font-[Poppins] font-semibold">
-                Email: {teacher.email}
-              </p>
+          <div className="flex flex-row justify-between items-center pr-8">
+            <div className="flex flex-row gap-[30px]">
+              <img
+                src={teacher.photo || "/men.png"}
+                alt="Teacher"
+                className="w-[40px] h-[51px] mt-[9px] ml-[30px] object-cover rounded-full"
+              />
+              <div className="flex mt-[20px] gap-[30px]">
+                <p className="text-[var(--text-primary)] text-sm font-[Poppins] font-semibold">
+                  Name: {teacher.name} 
+                </p>
+                <p className="text-[var(--text-primary)] text-sm font-[Poppins] font-semibold">
+                  Ph No: {teacher.phone}
+                </p>
+                <p className="text-[var(--text-primary)] text-sm font-[Poppins] font-semibold">
+                  Email: {teacher.email}
+                </p>
+              </div>
             </div>
+            <ThemeToggle className="mt-2" />
           </div>
 
-          <div className="border-b mt-[6px] mb-[30px] border-[#A3A68A]" />
+          <div className="border-b mt-[6px] mb-[30px] border-[var(--border-divider)]" />
 
           {/* Personal Info */}
-          <section className="rounded-[10px] border border-[#576238] mx-[30px] mb-6">
-            <h3 className="bg-[#576238] px-4 py-2 rounded-t text-white text-xl font-semibold">
+          <section className="rounded-[10px] border border-[var(--border-brand)] mx-[30px] mb-6">
+            <h3 className="bg-[var(--bg-brand-strong)] px-4 py-2 rounded-t text-white text-xl font-semibold">
               Personal Information
             </h3>
-            <dl className="divide-y divide-[#576238]">
+            <dl className="divide-y divide-[var(--border-brand)]">
               {Object.entries(teacher.personalInfo).map(([k, v]) => (
                 <div
                   key={k}
                   className="grid grid-cols-[15%_85%] px-4 py-2 relative"
                 >
-                  <span className="absolute left-[15%] border-l border-[#576238] h-full" />
-                  <dt className="pr-4 text-black text-base font-semibold capitalize">
+                  <span className="absolute left-[15%] border-l border-[var(--border-brand)] h-full" />
+                  <dt className="pr-4 text-[var(--text-primary)] text-base font-semibold capitalize">
                     {k.replace(/([A-Z])/g, " $1")}:
                   </dt>
-                  <dd className="pl-4 text-[#CF8852] text-xl font-semibold capitalize">
+                  <dd className="pl-4 text-[var(--text-warm-accent)] text-xl font-semibold capitalize">
                     {v}
                   </dd>
                 </div>
@@ -95,21 +99,21 @@ const TeacherDetails = () => {
           </section>
 
           {/* Address */}
-          <section className="rounded-[10px] border border-[#576238] mx-[30px]">
-            <h3 className="bg-[#576238] px-4 py-2 rounded-t text-white text-xl font-semibold">
+          <section className="rounded-[10px] border border-[var(--border-brand)] mx-[30px]">
+            <h3 className="bg-[var(--bg-brand-strong)] px-4 py-2 rounded-t text-white text-xl font-semibold">
               Address
             </h3>
-            <dl className="divide-y divide-[#576238]">
+            <dl className="divide-y divide-[var(--border-brand)]">
               {Object.entries(teacher.address).map(([k, v]) => (
                 <div
                   key={k}
                   className="grid grid-cols-[10%_90%] px-4 py-2 relative"
                 >
-                  <span className="absolute left-[10%] border-l border-[#576238] h-full" />
-                  <dt className="pr-4 text-black text-base font-semibold capitalize">
+                  <span className="absolute left-[10%] border-l border-[var(--border-brand)] h-full" />
+                  <dt className="pr-4 text-[var(--text-primary)] text-base font-semibold capitalize">
                     {k.replace(/([A-Z])/g, " $1")}:
                   </dt>
-                  <dd className="pl-4 text-[#CF8852] text-xl font-semibold capitalize">
+                  <dd className="pl-4 text-[var(--text-warm-accent)] text-xl font-semibold capitalize">
                     {v}
                   </dd>
                 </div>
@@ -120,40 +124,43 @@ const TeacherDetails = () => {
       </main>
 
       {/* ===== Android Layout ===== */}
-      <main className="block sm:hidden flex-1  bg-[#F0EADC] px-2 py-2 overflow-y-auto">
-        <div className="flex items-center mb-4">
-          <img
-            src={teacher.photo || "/men.png"}
-            alt="Teacher"
-            className="w-[64px] h-[84px] rounded-md object-cover"
-          />
-          <div className="ml-4 text-left">
-            <p className="text-[#000] font-semibold font-[poppins] text-xs">
-              Name: {teacher.name}
-            </p>
-            <p className="text-[#000] font-semibold font-[poppins] text-xs">
-              Ph No: {teacher.phone}
-            </p>
-            <p className="text-[#000] font-semibold font-[poppins] break-all text-xs">
-              Email: {teacher.email}
-            </p>
+      <main className="block sm:hidden flex-1  bg-[var(--bg-app)] px-2 py-2 overflow-y-auto">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center">
+            <img
+              src={teacher.photo || "/men.png"}
+              alt="Teacher"
+              className="w-[64px] h-[84px] rounded-md object-cover"
+            />
+            <div className="ml-4 text-left">
+              <p className="text-[var(--text-primary)] font-semibold font-[poppins] text-xs">
+                Name: {teacher.name}
+              </p>
+              <p className="text-[var(--text-primary)] font-semibold font-[poppins] text-xs">
+                Ph No: {teacher.phone}
+              </p>
+              <p className="text-[var(--text-primary)] font-semibold font-[poppins] break-all text-xs">
+                Email: {teacher.email}
+              </p>
+            </div>
           </div>
+          <ThemeToggle />
         </div>
 
-        <div className="border border-[#A3A68A] -mx-3 mb-[15px]"></div>
+        <div className="border border-[var(--border-divider)] -mx-3 mb-[15px]"></div>
 
         {/* Personal Info (compact) */}
-        <section className="rounded-lg border border-[#576238] mb-4">
-          <h3 className="bg-[#576238] text-white text-lg font-semibold px-3 py-2 rounded-t">
+        <section className="rounded-lg border border-[var(--border-brand)] mb-4">
+          <h3 className="bg-[var(--bg-brand-strong)] text-white text-lg font-semibold px-3 py-2 rounded-t">
             Personal Information
           </h3>
-          <dl className="divide-y divide-[#576238]"> 
+          <dl className="divide-y divide-[var(--border-brand)]"> 
             {Object.entries(teacher.personalInfo).map(([k, v]) => (
               <div key={k} className="grid grid-cols-[45%_55%] px-3 py-2">
-                <dt className="text-black text-lg font-[Poppins] font-semibold capitalize">
+                <dt className="text-[var(--text-primary)] text-lg font-[Poppins] font-semibold capitalize">
                   {k.replace(/([A-Z])/g, " $1")}:
                 </dt>
-                <dd className="text-[#CF8852] text-lg font-[Poppins] font-semibold capitalize">
+                <dd className="text-[var(--text-warm-accent)] text-lg font-[Poppins] font-semibold capitalize">
                   {v}
                 </dd>
               </div>
@@ -162,17 +169,17 @@ const TeacherDetails = () => {
         </section>
 
         {/* Address (compact) */}
-        <section className="rounded-lg border border-[#576238]">
-          <h3 className="bg-[#576238] text-white text-lg font-semibold px-3 py-2 rounded-t">
+        <section className="rounded-lg border border-[var(--border-brand)]">
+          <h3 className="bg-[var(--bg-brand-strong)] text-white text-lg font-semibold px-3 py-2 rounded-t">
             Address
           </h3>
-          <dl className="divide-y divide-[#576238]">
+          <dl className="divide-y divide-[var(--border-brand)]">
             {Object.entries(teacher.address).map(([k, v]) => (
               <div key={k} className="grid grid-cols-[45%_55%] px-3 py-2">
-                <dt className="text-black text-lg font-[Poppins] font-semibold capitalize">
+                <dt className="text-[var(--text-primary)] text-lg font-[Poppins] font-semibold capitalize">
                   {k.replace(/([A-Z])/g, " $1")}:
                 </dt>
-                <dd className="text-[#CF8852] text-lg font-[Poppins] font-semibold capitalize">
+                <dd className="text-[var(--text-warm-accent)] text-lg font-[Poppins] font-semibold capitalize">
                   {v}
                 </dd>
               </div>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import API from "../API/axiosConfig";
 import Sidemenu from "./Sidemenu";
+import ThemeToggle from "../components/ThemeToggle";
 import { FaDownload } from "react-icons/fa";
 
 const Assignment = () => {
@@ -50,70 +51,76 @@ const Assignment = () => {
   // }
 
   return (
-    <div className="flex h-screen bg-[#EBE5D9] font-['Poppins',sans-serif] overflow-hidden">
+    <div className="flex h-screen bg-[var(--bg-app-alt)] text-[var(--text-primary)] font-['Poppins',sans-serif] overflow-hidden">
       <Sidemenu />
 
-      <main className="flex-1 overflow-y-auto w-full bg-[#EBE5D9]">
+      <main className="flex-1 overflow-y-auto w-full bg-[var(--bg-app-alt)]">
         {/* Header */}
-        <div className="hidden sm:flex flex-row gap-[30px]">
-          <img
-            src={student.photo || "/men.png"}
-            alt="Student"
-            className="w-[40px] h-[51px] mt-[10px] ml-[30px] pb-[4px] object-cover rounded-full"
-          />
-          <div className="flex mt-[30px] gap-[30px]">
-            <p className="text-black text-sm font-semibold">
-              Name: {student.name}
-            </p>
-            <p className="text-black text-sm font-semibold">
-              Class: {student.class || student.class_id}
-            </p>
-            <p className="text-black text-sm font-semibold">
-              Roll No: {student.rollNo}
-            </p>
-            <p className="text-black text-sm font-semibold">
-              Ph No: {student.phone}
-            </p>
+        <div className="hidden sm:flex flex-row justify-between items-center pr-8">
+          <div className="flex flex-row gap-[30px]">
+            <img
+              src={student.photo || "/men.png"}
+              alt="Student"
+              className="w-[40px] h-[51px] mt-[10px] ml-[30px] pb-[4px] object-cover rounded-full"
+            />
+            <div className="flex mt-[30px] gap-[30px]">
+              <p className="text-[var(--text-primary)] text-sm font-semibold">
+                Name: {student.name}
+              </p>
+              <p className="text-[var(--text-primary)] text-sm font-semibold">
+                Class: {student.class || student.class_id}
+              </p>
+              <p className="text-[var(--text-primary)] text-sm font-semibold">
+                Roll No: {student.rollNo}
+              </p>
+              <p className="text-[var(--text-primary)] text-sm font-semibold">
+                Ph No: {student.phone}
+              </p>
+            </div>
           </div>
+          <ThemeToggle className="mt-3" />
         </div>
 
-        <div className="sm:hidden flex items-start mb-[10px] mt-[22px] px-3">
-          <img
-            src={student.photo || "/men.png"}
-            alt="Student" 
-            className="w-[64px] h-[84px] rounded-full object-cover"
-          />
-          <div className="ml-[20px] space-y-1">
-            <div className="flex items-start w-full">
-              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
-              <span className="flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-black truncate">{student.name}</span>
-            </div>
-            <div className="flex items-start">
-              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black">{student.class || student.class_id}</span>
-            </div>
-            <div className="flex items-start">
-              <span className="w-[52px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo}</span>
-            </div>
-            <div className="flex items-start">
-              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black">{student.phone}</span>
+        <div className="sm:hidden flex items-start justify-between mb-[10px] mt-[22px] px-3">
+          <div className="flex items-start flex-1 min-w-0">
+            <img
+              src={student.photo || "/men.png"}
+              alt="Student" 
+              className="w-[64px] h-[84px] rounded-full object-cover"
+            />
+            <div className="ml-[20px] space-y-1 flex-1 min-w-0">
+              <div className="flex items-start w-full">
+                <span className="w-[50px] font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">Name :</span>
+                <span className="flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-[var(--text-primary)] truncate">{student.name}</span>
+              </div>
+              <div className="flex items-start">
+                <span className="w-[50px] font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">Class :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">{student.class || student.class_id}</span>
+              </div>
+              <div className="flex items-start">
+                <span className="w-[52px] font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">Roll No :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">{student.rollNo}</span>
+              </div>
+              <div className="flex items-start">
+                <span className="w-[50px] font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">Ph No :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">{student.phone}</span>
+              </div>
             </div>
           </div>
+          <ThemeToggle className="ml-2" />
         </div> 
 
-        <div className="border sm:mt-[5.7px] mb-[10px] border-[#A3A68A]" />
+        <div className="border sm:mt-[5.7px] mb-[10px] border-[var(--border-divider)]" />
 
         <div className="w-full lg:w-[1110px] lg:max-w-none mx-auto px-[10px] sm:px-6 lg:px-0">
-          <h1 className="text-[28px] sm:text-[32px] font-[poppins] font-semibold text-black mb-6 uppercase">
+          <h1 className="text-[28px] sm:text-[32px] font-[poppins] font-semibold text-[var(--text-primary)] mb-6 uppercase">
             ASSIGNMENT
           </h1>
 
           {/* Assignment Section */}
-          <div className="bg-white border border-gray-400 rounded overflow-hidden mb-8 sm:w-auto shadow-sm flex flex-col">
-            <div className="bg-[#C8D1B7] px-6 py-3 border-b border-gray-400">
-              <h2 className="text-[18px] font-[poppins] font-semibold text-black uppercase">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-card-strong)] rounded overflow-hidden mb-8 sm:w-auto shadow-sm flex flex-col">
+            <div className="bg-[var(--bg-card-sage-header)] px-6 py-3 border-b border-[var(--border-card-strong)]">
+              <h2 className="text-[18px] font-[poppins] font-semibold text-[var(--text-primary)] uppercase">
                 ASSIGNMENT
               </h2>
             </div>
@@ -122,20 +129,20 @@ const Assignment = () => {
               {assignments.map((a, index) => (
                 <div 
                   key={index}
-                  className="bg-white border border-gray-200 shadow-sm rounded flex flex-col overflow-hidden min-h-[140px]"
+                  className="bg-[var(--bg-card)] border border-[var(--border-card)] shadow-sm rounded flex flex-col overflow-hidden min-h-[140px]"
                 >
-                  <div className="flex justify-between items-center px-4 py-3 border-b border-gray-200">
-                    <span className="font-bold text-black text-[14px]">
+                  <div className="flex justify-between items-center px-4 py-3 border-b border-[var(--border-card)]">
+                    <span className="font-bold text-[var(--text-primary)] text-[14px]">
                       {a.subject}
                     </span>
-                    <span className="font-bold text-black text-[14px]">
+                    <span className="font-bold text-[var(--text-primary)] text-[14px]">
                       {a.title}
                     </span>
                   </div>
 
                   {a.description ? (
                     <div className="px-4 py-4 flex-1">
-                      <p className="text-[13px] text-black font-semibold leading-relaxed">
+                      <p className="text-[13px] text-[var(--text-primary)] font-semibold leading-relaxed">
                         {a.description}
                       </p>
                     </div>
@@ -149,7 +156,7 @@ const Assignment = () => {
                             "_blank",
                           )
                         }
-                        className="bg-[#0A5699] text-white w-full py-3 font-[poppins] font-semibold text-[13px] flex items-center justify-center gap-2 hover:bg-[#08457a] transition-colors mt-4"
+                        className="bg-[var(--bg-btn-blue)] text-white w-full py-3 font-[poppins] font-semibold text-[13px] flex items-center justify-center gap-2 hover:bg-[var(--bg-btn-blue-hover)] transition-colors mt-4"
                       >
                         Download <FaDownload className="text-sm" />
                       </button>

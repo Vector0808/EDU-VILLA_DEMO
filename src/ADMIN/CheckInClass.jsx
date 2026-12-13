@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import { MdDelete } from "react-icons/md";
 import Delete from "./Delete.jsx";
 import UpdateStudent from "./UpdateStudent.jsx";
+import ThemeToggle from "../components/ThemeToggle";
 
 const CheckInClass = () => {
   const [student, setStudent] = useState("");
@@ -222,50 +223,51 @@ const CheckInClass = () => {
 
   return (
     <div className=" mx-  flex h-screen ">
-      <aside className="w-[270px] grid-cols-[270px_1fr]  h-screen bg-[#586734] sticky top-0 left-0">
+      <aside className="w-[270px] grid-cols-[270px_1fr]  h-screen bg-[var(--bg-sidebar)] sticky top-0 left-0">
         <ADSidemenu />
       </aside>
-      <main className="overflow-y-auto h-screen bg-white">
-        <div className="bg-[#F0EADC] w-full min-h-screen ">
+      <main className="overflow-y-auto h-screen bg-[var(--bg-app)]">
+        <div className="bg-[var(--bg-app)] text-[var(--text-primary)] w-full min-h-screen ">
           {/* Header */}
           <div className="flex justify-between items-center mb-[16px]">
-            <h1 className="text-4xl font-semibold ml-[48px] mt-[10px] font-['Poppins'] text-[#576238]">
+            <h1 className="text-4xl font-semibold ml-[48px] mt-[10px] font-['Poppins'] text-[var(--text-brand)]">
               CHECK IN
             </h1>
-            <div className="flex items-center mt-[10px]">
-              <div className="bg-[#576238] text-white w-10 h-10 rounded-full flex items-center justify-center">
+            <div className="flex items-center mt-[10px] gap-3">
+              <ThemeToggle />
+              <div className="bg-[var(--bg-brand-strong)] text-white w-10 h-10 rounded-full flex items-center justify-center">
                 👤
               </div>
-              <div className="text-sm ml-[15px] text-[#576238] mr-[15px]">
+              <div className="text-sm ml-[5px] text-[var(--text-brand)] mr-[15px]">
                 <div className="font-semibold">{admininfo?.name}</div>
-                <div className="text-xs">{admininfo?.email}</div>
+                <div className="text-xs text-[var(--text-muted)]">{admininfo?.email}</div>
               </div>
             </div>
           </div>
 
-          <div className="border-b mb-[30px] border-[#576238]"></div>
+          <div className="border-b mb-[30px] border-[var(--border-brand)]"></div>
 
           {/* Student Header */}
           <div className="flex items-center gap-3 ml-[10px] mb-[30px]">
             {/* Back Arrow */}
             <button
               onClick={() => navigate(-1)}
-              className="bg-[#576238] hover:bg-[#4b582e] text-white rounded-full w-10 h-10 flex items-center justify-center shadow-md transition-all"
+              className="bg-[var(--bg-brand-strong)] hover:bg-[var(--bg-brand-hover-alt)] text-white rounded-full w-10 h-10 flex items-center justify-center shadow-md transition-all"
             >
               <ArrowLeft size={22} />
             </button>
 
             {/* Student Button */}
-            <button className="text-black text-2xl font-semibold font-['Poppins'] capitalize flex justify-center items-center gap-2 h-[52px] w-auto px-3.5 py-2 bg-[#FFD95D] rounded-[5px]">
+            <button className="text-[var(--text-pill-gold)] text-2xl font-semibold font-['Poppins'] capitalize flex justify-center items-center gap-2 h-[52px] w-auto px-3.5 py-2 bg-[var(--bg-pill-gold)] rounded-[5px]">
               {student.name}
             </button>
           </div>
 
           {/* Personal Info */}
-          <div className="h-[300px] w-auto  mr-[10px] ml-[10px] mb-6 bg-transparent rounded-4xl border border-[#CAC8B3] ">
+          <div className="h-[300px] w-auto  mr-[10px] ml-[10px] mb-6 bg-transparent rounded-4xl border border-[var(--border-primary)] ">
             <table className="w-full  border-collapse">
               <thead className="">
-                <tr className="bg-[#576238] text-[#FFFFFF]">
+                <tr className="bg-[var(--bg-table-header)] text-[var(--text-table-header)]">
                   <th className="px-4 py-2 text-left text-xl font-semibold font-['Poppins'] capitalize">
                     Personal Information
                   </th>
@@ -291,26 +293,26 @@ const CheckInClass = () => {
                   </th>
                 </tr>
               </thead>
-              <tbody className="text-black text-base font-semibold font-['Poppins'] capitalize">
-                <tr className="border-b border-[#DDD9C8]">
+              <tbody className="text-[var(--text-primary)] text-base font-semibold font-['Poppins'] capitalize">
+                <tr className="border-b border-[var(--border-divider-subtle)]">
                   <td className="px-4 py-2">Date of Birth: {student.dob}</td>
                   <td className="px-4 py-2">Village: {student.village}</td>
                 </tr>
-                <tr className="border-b border-[#DDD9C8]">
+                <tr className="border-b border-[var(--border-divider-subtle)]">
                   <td className="px-4 py-2">
                     Admission No: {student.admissionNo}
                   </td>
                   <td className="px-4 py-2">P.O: {student.po}</td>
                 </tr>
-                <tr className="border-b border-[#DDD9C8]">
+                <tr className="border-b border-[var(--border-divider-subtle)]">
                   <td className="px-4 py-2">Class: {student.classname}</td>
                   <td className="px-4 py-2">P.S: {student.ps}</td>
                 </tr>
-                <tr className="border-b border-[#DDD9C8]">
+                <tr className="border-b border-[var(--border-divider-subtle)]">
                   <td className="px-4 py-2">Gender: {student.gender}</td>
                   <td className="px-4 py-2">Pin Code: {student.pinCode}</td>
                 </tr>
-                <tr className="border-b border-[#DDD9C8]">
+                <tr className="border-b border-[var(--border-divider-subtle)]">
                   <td className="px-4 py-2">ID Mark: {student.idMark}</td>
                   <td className="px-4 py-2">District: {student.district}</td>
                 </tr>
@@ -325,8 +327,8 @@ const CheckInClass = () => {
           </div>
 
           {/* Attendance */}
-          <div className="  border-t border-b border-[#B6B79E] justify-between items-center flex flex-row   ">
-            <h3 className="text-[#576238] pt-[15px] text-6xl  ml-[30px] font-semibold font-['Poppins'] capitalize mb-2">
+          <div className="  border-t border-b border-[var(--border-sage)] justify-between items-center flex flex-row   ">
+            <h3 className="text-[var(--text-brand)] pt-[15px] text-6xl  ml-[30px] font-semibold font-['Poppins'] capitalize mb-2">
               ATTENDANCE
             </h3>
             <div className="flex gap-[80px]">
@@ -335,7 +337,7 @@ const CheckInClass = () => {
                 alt="attendance"
                 className="w-[150px]  "
               />
-              <span className="text-8xl mt-7 mr-[30px] font-extrabold font-['Poppins'] capitalize   text-[#576238]">
+              <span className="text-8xl mt-7 mr-[30px] font-extrabold font-['Poppins'] capitalize   text-[var(--text-brand)]">
                 {attendance}
               </span>
             </div>
@@ -348,7 +350,7 @@ const CheckInClass = () => {
                 <tr>
                   <span className="">
                     {" "}
-                    <th className=" justify-start  text-black text-left text-2xl font-semibold font-['Poppins']">
+                    <th className=" justify-start  text-[var(--text-primary)] text-left text-2xl font-semibold font-['Poppins']">
                       Academic
                     </th>{" "}
                   </span>
@@ -356,7 +358,7 @@ const CheckInClass = () => {
                     <select
                       value={examName}
                       onChange={(e) => setExamName(e.target.value)}
-                      className="mr-[680px] ml-[3px]"
+                      className="mr-[680px] ml-[3px] bg-transparent text-[var(--text-primary)]"
                     >
                       <option value="Select term">Select Term</option>
                       <option value="Term 1">Term 1</option>
@@ -368,8 +370,8 @@ const CheckInClass = () => {
               </thead>
 
               <tbody className="text-sm  font-['Poppins']">
-                <tr className="border-t   border-[#C8C3B8]">
-                  <td className=" justify-start  text-black text-3xl font-semibold font-['Poppins']">
+                <tr className="border-t   border-[var(--border-primary)]">
+                  <td className=" justify-start  text-[var(--text-primary)] text-3xl font-semibold font-['Poppins']">
                     {examName}
                   </td>
                   <td className="py-3 flex gap-2 justify-end">
@@ -378,12 +380,12 @@ const CheckInClass = () => {
                       placeholder="Remarks"
                       value={remarks}
                       onChange={(e) => setRemarks(e.target.value)}
-                      className=" opacity-70 text-center mr-[7px] text-Moss text-xl font-bold font-['Poppins'] w-36 h-10 px-2.5 py-2 bg-neutral-200 rounded-[10px] outline-[1px] outline-[#576238]  outline-offset-[-1.50px] outline-Moss inline-flex justify-center items-center gap-2"
+                      className=" opacity-90 text-center mr-[7px] text-[var(--text-primary)] placeholder:text-[var(--placeholder-input)] text-xl font-bold font-['Poppins'] w-36 h-10 px-2.5 py-2 bg-[var(--bg-input)] rounded-[10px] outline-[1px] outline-[var(--border-brand)]  outline-offset-[-1.50px] inline-flex justify-center items-center gap-2"
                     />
                     <button
                       onClick={handleRemarksSubmit}
                       disabled={remarksLoading}
-                      className="bg-[#005596] cursor-pointer w-10 h-10 text-white p-2 bg-Download-button rounded-[10px] inline-flex justify-center items-center gap-3.5 disabled:opacity-70 disabled:cursor-not-allowed"
+                      className="bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] cursor-pointer w-10 h-10 text-white p-2 rounded-[10px] inline-flex justify-center items-center gap-3.5 disabled:opacity-70 disabled:cursor-not-allowed"
                     >
                       {remarksLoading ? (
                         <Loader2 className="w-5 h-5 animate-spin text-white" />
@@ -394,8 +396,8 @@ const CheckInClass = () => {
                   </td>
                 </tr>
 
-                <tr className="border-t border-[#C8C3B8]">
-                  <td className="justify-start text-black text-2xl font-semibold font-['Poppins']">
+                <tr className="border-t border-[var(--border-primary)]">
+                  <td className="justify-start text-[var(--text-primary)] text-2xl font-semibold font-['Poppins']">
                     Upload Result
                   </td>
                   <td className="py-3 text-right">
@@ -407,7 +409,7 @@ const CheckInClass = () => {
                     />
                     <label
                       htmlFor={!resultUploading ? "resultUpload" : undefined}
-                      className={`w-48 p-2 font-semibold font-['Poppins'] text-[#ffffff] bg-[#005596] rounded-[10px] inline-flex justify-center items-center gap-3.5 ${!resultUploading ? 'cursor-pointer' : 'cursor-not-allowed opacity-80'}`}
+                      className={`w-48 p-2 font-semibold font-['Poppins'] text-[#ffffff] bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] rounded-[10px] inline-flex justify-center items-center gap-3.5 ${!resultUploading ? 'cursor-pointer' : 'cursor-not-allowed opacity-80'}`}
                       style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}
                     >
                       {resultUploading ? (
@@ -424,8 +426,8 @@ const CheckInClass = () => {
                   </td>
                 </tr>
 
-                <tr className="border-t  border-[#C8C3B8]">
-                  <td className=" justify-start text-black text-2xl font-semibold font-['Poppins']">
+                <tr className="border-t  border-[var(--border-primary)]">
+                  <td className=" justify-start text-[var(--text-primary)] text-2xl font-semibold font-['Poppins']">
                     Admit Card
                   </td>
                   <td className="py-3   text-right">
@@ -437,7 +439,7 @@ const CheckInClass = () => {
                     />
                     <label
                       htmlFor={!admitUploading ? "admitUpload" : undefined}
-                      className={`w-48 pb-2 py-3 font-semibold font-['Poppins'] text-[#ffffff] bg-[#005596] rounded-[10px] inline-flex justify-center items-center gap-3.5 ${!admitUploading ? 'cursor-pointer' : 'cursor-not-allowed opacity-80'}`}
+                      className={`w-48 pb-2 py-3 font-semibold font-['Poppins'] text-[#ffffff] bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] rounded-[10px] inline-flex justify-center items-center gap-3.5 ${!admitUploading ? 'cursor-pointer' : 'cursor-not-allowed opacity-80'}`}
                       style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}
                     >
                       {admitUploading ? (
@@ -456,19 +458,19 @@ const CheckInClass = () => {
               </tbody>
             </table>
           </div>
-          <div className="border-b border-[#C8C3B8]"></div>
+          <div className="border-b border-[var(--border-primary)]"></div>
 
           {/* Collect Fee */}
           <div className="bg-transparent   ml-[30px]  ">
             {/* Header */}
             <div className="flex mt-[30px] gap-[117px] items-center mb-6">
-              <h4 className="text-[#3f5327]  text-4xl font-semibold font-['Poppins'] capitalize ">
+              <h4 className="text-[var(--text-brand)]  text-4xl font-semibold font-['Poppins'] capitalize ">
                 COLLECT FEE
               </h4>
               <select
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
-                className="border px-3 py-1 p-2 outline outline-[#C8C3B8] outline-offset-[-1px] outline-Moss inline-flex justify-center items-center gap-2 text-sm"
+                className="border px-3 py-1 p-2 bg-[var(--bg-input-card)] text-[var(--text-primary)] outline outline-[var(--border-primary)] outline-offset-[-1px] inline-flex justify-center items-center gap-2 text-sm"
               >
                 <option>Month</option>
                 <option>January</option>
@@ -490,20 +492,20 @@ const CheckInClass = () => {
             <div className="grid grid-cols-2 ">
               {/* Left Side - Fee Breakdown */}
               <div>
-                <h5 className=" justify-star ml-[52px] text-black text-lg font-semibold font-['Poppins'] mb-2">
+                <h5 className=" justify-star ml-[52px] text-[var(--text-primary)] text-lg font-semibold font-['Poppins'] mb-2">
                   FEE BREAKDOWN
                 </h5>
-                <table className="w-full ml-[67px] justify-start text-black text-lg font-semibold   font-['Poppins']">
+                <table className="w-full ml-[67px] justify-start text-[var(--text-primary)] text-lg font-semibold   font-['Poppins']">
                   <tbody>
-                    <tr className="border-b  border-[#C8C3B8]">
+                    <tr className="border-b  border-[var(--border-primary)]">
                       <td className="py-2">School monthly fee</td>
                       <td className="py-2 text-right">{fee.monthly}</td>
                     </tr>
-                    <tr className="border-b border-[#C8C3B8]">
+                    <tr className="border-b border-[var(--border-primary)]">
                       <td className="py-2">Sports fee</td>
                       <td className="py-2 text-right">{fee.sports}</td>
                     </tr>
-                    <tr className="border-b border-[#C8C3B8]">
+                    <tr className="border-b border-[var(--border-primary)]">
                       <td className="py-2">Others</td>
                       <td className="py-2 text-right">{fee.others}</td>
                     </tr>
@@ -516,7 +518,7 @@ const CheckInClass = () => {
 
                 <button
                   onClick={handleFeePayment}
-                  className="w-[539px] ml-[80px] mt-[10px] text-white font-semibold font-['Poppins']  h-11  bg-black rounded-[10px] flex  justify-center items-center "
+                  className="w-[539px] ml-[80px] mt-[10px] text-white font-semibold font-['Poppins']  h-11  bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] rounded-[10px] flex  justify-center items-center "
                 >
                   <span className="m-[137px]">
                     Proceed to Pay - {fee.total}$
@@ -525,11 +527,11 @@ const CheckInClass = () => {
               </div>
 
               {/* Right Side - Caution */}
-              <div className="text-sm ml-[103px] mb-[63px] mr-[30px] mt-[95px] text-[#2c2c2c] ">
-                <p className="w-24 text-center justify-start text-black text-xl font-bold font-['Poppins'] underline">
+              <div className="text-sm ml-[103px] mb-[63px] mr-[30px] mt-[95px] text-[var(--text-secondary)] ">
+                <p className="w-24 text-center justify-start text-[var(--text-primary)] text-xl font-bold font-['Poppins'] underline">
                   CAUTION
                 </p>
-                <p className="mb-4 w-96 justify-start text-black text-lg font-semibold font-['Poppins']">
+                <p className="mb-4 w-96 justify-start text-[var(--text-primary)] text-lg font-semibold font-['Poppins']">
                   If fees has been paid by cash then just click on the paid
                   button and the data will be saved.
                 </p>

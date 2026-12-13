@@ -3,6 +3,7 @@ import API from "../API/axiosConfig";
 import { FaRegCheckCircle } from "react-icons/fa";
 import { X } from "lucide-react";
 import Sidemenu from "./Sidemenu";
+import ThemeToggle from "../components/ThemeToggle";
 
 const Attendance = () => {
   const [student, setstudent] = useState({
@@ -91,36 +92,39 @@ const Attendance = () => {
       <Sidemenu />
 
       {/* ===== Desktop Layout ===== */}
-      <main className="overflow-x-auto flex-1 hidden sm:block h-screen bg-white">
-        <div className="bg-[#F0EADC] min-h-screen pb-[30px]">
+      <main className="overflow-x-auto flex-1 hidden sm:block h-screen bg-[var(--bg-app)]">
+        <div className="bg-[var(--bg-app)] text-[var(--text-primary)] min-h-screen pb-[30px]">
           {/* Header */}
-          <div className="flex flex-row gap-[30px]">
-            <img
-              src={student.photo || "/men.png"}
-              alt="Student"
-              className="w-[40px] h-[51px] mt-[10px] ml-[30px] pb-[4px] object-cover rounded-full"
-            />
-            <div className="flex mt-[30px] gap-[30px]">
-              <p className="text-black text-sm font-semibold  font-[Poppins] ">
-                Name: {student.name}
-              </p>
-              <p className="text-black text-sm font-semibold font-[Poppins] ">
-                Class: {student.class || student.class_id}
-              </p>
-              <p className="text-black text-sm font-semibold font-[Poppins] ">
-                Roll No: {student.rollNo}
-              </p>
-              <p className="text-black text-sm font-semibold font-[Poppins] ">
-                Ph No: {student.phone}
-              </p>
-            </div> 
+          <div className="flex flex-row justify-between items-center pr-8">
+            <div className="flex flex-row gap-[30px]">
+              <img
+                src={student.photo || "/men.png"}
+                alt="Student"
+                className="w-[40px] h-[51px] mt-[10px] ml-[30px] pb-[4px] object-cover rounded-full"
+              />
+              <div className="flex mt-[30px] gap-[30px]">
+                <p className="text-[var(--text-primary)] text-sm font-semibold  font-[Poppins] ">
+                  Name: {student.name}
+                </p>
+                <p className="text-[var(--text-primary)] text-sm font-semibold font-[Poppins] ">
+                  Class: {student.class || student.class_id}
+                </p>
+                <p className="text-[var(--text-primary)] text-sm font-semibold font-[Poppins] ">
+                  Roll No: {student.rollNo}
+                </p>
+                <p className="text-[var(--text-primary)] text-sm font-semibold font-[Poppins] ">
+                  Ph No: {student.phone}
+                </p>
+              </div> 
+            </div>
+            <ThemeToggle className="mt-3" />
           </div>
 
-          <div className="border-b sm:mt-[5.7px] mb-[30px] border-[#A3A68A]" />
+          <div className="border-b sm:mt-[5.7px] mb-[30px] border-[var(--border-divider)]" />
 
           {/* Title */}
           <div className="justify-between items-center flex flex-row">
-            <h1 className="text-[#576238] pt-[15px] text-6xl ml-[30px] font-semibold font-['Poppins'] capitalize mb-2">
+            <h1 className="text-[var(--text-brand)] pt-[15px] text-6xl ml-[30px] font-semibold font-['Poppins'] capitalize mb-2">
               ATTENDANCE
             </h1>
             <div className="flex gap-[80px]">
@@ -129,7 +133,7 @@ const Attendance = () => {
                 alt="attendance"
                 className="w-[150px]"
               />
-              <span className="text-8xl mt-7 mr-[30px] font-extrabold font-['Poppins'] text-[#576238]">
+              <span className="text-8xl mt-7 mr-[30px] font-extrabold font-['Poppins'] text-[var(--text-brand)]">
                 {attendancePercentage}%
               </span>
             </div>
@@ -140,7 +144,7 @@ const Attendance = () => {
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
-              className="border-2 border-[#B6B79E] ml-[28px] mb-[19.5px] px-1 py-1 font-semibold font-['Poppins']"
+              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] ml-[28px] mb-[19.5px] px-1 py-1 font-semibold font-['Poppins']"
             >
               {[
                 "Select Month",
@@ -166,7 +170,7 @@ const Attendance = () => {
           <div className="ml-[30px] pb-[30px] mr-[30px]">
             <table className="w-full text-center">
               <thead>
-                <tr className="bg-[#576238] text-base font-semibold font-['Poppins'] text-white">
+                <tr className="bg-[var(--bg-table-header)] text-base font-semibold font-['Poppins'] text-[var(--text-table-header)]">
                   <th className="p-2">Date</th>
                   <th className="p-3">Present</th>
                   <th className="p-3">Absent</th>
@@ -175,18 +179,18 @@ const Attendance = () => {
               <tbody>
                 {attendanceData.map((entry, idx) => (
                   <tr key={idx}>
-                    <td className="border border-[#CAC8B3] text-black text-2xl font-semibold font-['Poppins']">
+                    <td className="border border-[var(--border-table)] text-[var(--text-primary)] text-2xl font-semibold font-['Poppins']">
                       {entry.date}
                     </td>
 
-                    <td className="p-2 border border-[#CAC8B3]">
+                    <td className="p-2 border border-[var(--border-table)]">
                       <div className="flex justify-center">
                         <button
                           onClick={() => handleStatusChange(idx, "present")}
                           className={`w-24 h-8 p-2 rounded-[5px] inline-flex justify-center items-center gap-2 text-xs font-semibold font-['Poppins'] transition ${
                             entry.status === "present"
-                              ? "bg-[#ACE184] text-[#49B029]"
-                              : "bg-[#CCCCCC] text-[#666666]"
+                              ? "bg-[var(--bg-present)] text-[var(--text-present)]"
+                              : "bg-[var(--bg-neutral-badge)] text-[var(--text-neutral-badge)]"
                           }`}
                         >
                           <FaRegCheckCircle className="w-4 h-4" /> Present
@@ -194,14 +198,14 @@ const Attendance = () => {
                       </div>
                     </td>
 
-                    <td className="p-2 border border-[#CAC8B3]">
+                    <td className="p-2 border border-[var(--border-table)]">
                       <div className="flex justify-center">
                         <button
                           onClick={() => handleStatusChange(idx, "absent")}
                           className={`w-24 h-8 p-2 rounded-[5px] inline-flex justify-center items-center gap-2 text-xs font-semibold font-['Poppins'] transition ${
                             entry.status === "absent"
-                              ? "bg-[#FF6669] text-[#990003]"
-                              : "bg-[#CCCCCC] text-[#666666]"
+                              ? "bg-[var(--bg-absent)] text-[var(--text-absent)]"
+                              : "bg-[var(--bg-neutral-badge)] text-[var(--text-neutral-badge)]"
                           }`}
                         >
                           <X className="w-4 h-4" /> Absent
@@ -217,38 +221,41 @@ const Attendance = () => {
       </main>
 
       {/* ===== Mobile Layout ===== */}
-      <main className="block sm:hidden flex-1 bg-[#F0EADC]  overflow-y-auto min-h-screen">
+      <main className="block sm:hidden flex-1 bg-[var(--bg-app)] text-[var(--text-primary)]  overflow-y-auto min-h-screen">
         {/* Header */}
-        <div className="flex items-start mb-[10px] mt-[22px] px-3">
-          <img
-            src={student.photo || "/men.png"}
-            alt="Student"
-            className="w-[64px] h-[84px] rounded-full object-cover"
-          />
-          <div className="ml-[20px] space-y-1">
-            <div className="flex items-start w-full">
-              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
-              <span className="flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-black truncate">{student.name}</span>
-            </div>
-            <div className="flex items-start">
-              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black">{student.class || student.class_id}</span>
-            </div>
-            <div className="flex items-start">
-              <span className="w-[52px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo}</span>
-            </div>
-            <div className="flex items-start">
-              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black">{student.phone}</span>
+        <div className="flex items-start justify-between mb-[10px] mt-[22px] px-3">
+          <div className="flex items-start flex-1 min-w-0">
+            <img
+              src={student.photo || "/men.png"}
+              alt="Student"
+              className="w-[64px] h-[84px] rounded-full object-cover"
+            />
+            <div className="ml-[20px] space-y-1 flex-1 min-w-0">
+              <div className="flex items-start w-full">
+                <span className="w-[50px] font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">Name :</span>
+                <span className="flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-[var(--text-primary)] truncate">{student.name}</span>
+              </div>
+              <div className="flex items-start">
+                <span className="w-[50px] font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">Class :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">{student.class || student.class_id}</span>
+              </div>
+              <div className="flex items-start">
+                <span className="w-[52px] font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">Roll No :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">{student.rollNo}</span>
+              </div>
+              <div className="flex items-start">
+                <span className="w-[50px] font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">Ph No :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">{student.phone}</span>
+              </div>
             </div>
           </div>
+          <ThemeToggle className="ml-2" />
         </div>
 
-        <div className="border border-[#A3A68A] -mx-3 mb-[15px]"></div>
+        <div className="border border-[var(--border-divider)] -mx-3 mb-[15px]"></div>
 
        <div className="px-3">
-         <h1 className="text-[#576238] text-left text-3xl font-semibold font-['Poppins']">
+         <h1 className="text-[var(--text-brand)] text-left text-3xl font-semibold font-['Poppins']">
           ATTENDANCE
         </h1>
 
@@ -258,7 +265,7 @@ const Attendance = () => {
             alt="attendance"
             className="w-[120px] h-[120px]"
           />
-          <h1 className="text-5xl font-extrabold font-['Poppins'] text-[#576238]">
+          <h1 className="text-5xl font-extrabold font-['Poppins'] text-[var(--text-brand)]">
             {attendancePercentage}%
           </h1>
         </div>
@@ -268,7 +275,7 @@ const Attendance = () => {
           <select
             value={selectedMonth}
             onChange={(e) => setSelectedMonth(e.target.value)}
-            className="border-1 border-[#576238] rounded-sm px-1 py-1 font-semibold font-['Poppins]"
+            className="border-1 border-[var(--border-brand)] bg-[var(--bg-input-card)] text-[var(--text-primary)] rounded-sm px-1 py-1 font-semibold font-['Poppins]"
           >
             {[
               "Select Month",
@@ -292,11 +299,11 @@ const Attendance = () => {
 
         {/* Attendance Table */}
         <div className="overflow-x-auto">
-          <table className="w-full border border-[#CAC8B3] text-center rounded-lg shadow-md">
+          <table className="w-full border border-[var(--border-table)] text-center rounded-lg shadow-md">
             <thead>
-              <tr className="bg-[#576238] text-sm font-semibold text-white font-['Poppins']">
-                <th className="p-2 border border-[#CAC8B3]">Date</th>
-                <th className="p-2 border border-[#CAC8B3]">Status</th>
+              <tr className="bg-[var(--bg-table-header)] text-sm font-semibold text-[var(--text-table-header)] font-['Poppins']">
+                <th className="p-2 border border-[var(--border-table)]">Date</th>
+                <th className="p-2 border border-[var(--border-table)]">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -306,18 +313,18 @@ const Attendance = () => {
                   .toString()
                   .padStart(2, "0");
                 return (
-                  <tr key={idx} className="even:bg-[#F9F7ED]">
-                    <td className="border border-[#CAC8B3] text-black text-lg font-semibold font-['Poppins']">
+                  <tr key={idx} className="even:bg-[var(--bg-table-row-alt)]">
+                    <td className="border border-[var(--border-table)] text-[var(--text-primary)] text-lg font-semibold font-['Poppins']">
                       {day}
                     </td>
-                    <td className="border border-[#CAC8B3] p-2">
+                    <td className="border border-[var(--border-table)] p-2">
                       <div className="flex justify-center gap-2">
                         <button
                           onClick={() => handleStatusChange(idx, "present")}
                           className={`w-24 h-8 p-2 rounded-[5px] inline-flex justify-center items-center gap-2 text-xs font-semibold font-['Poppins'] transition ${
                             entry.status === "present"
-                              ? "bg-[#ACE184] text-[#49B029]"
-                              : "bg-[#CCCCCC] text-[#666666]"
+                              ? "bg-[var(--bg-present)] text-[var(--text-present)]"
+                              : "bg-[var(--bg-neutral-badge)] text-[var(--text-neutral-badge)]"
                           }`}
                         >
                           <FaRegCheckCircle className="w-4 h-4" /> Present
@@ -326,8 +333,8 @@ const Attendance = () => {
                           onClick={() => handleStatusChange(idx, "absent")}
                           className={`w-24 h-8 p-2 rounded-[5px] inline-flex justify-center items-center gap-2 text-xs font-semibold font-['Poppins'] transition ${
                             entry.status === "absent"
-                              ? "bg-[#FF6669] text-[#990003]"
-                              : "bg-[#CCCCCC] text-[#666666]"
+                              ? "bg-[var(--bg-absent)] text-[var(--text-absent)]"
+                              : "bg-[var(--bg-neutral-badge)] text-[var(--text-neutral-badge)]"
                           }`}
                         >
                           <X className="w-4 h-4" /> Absent

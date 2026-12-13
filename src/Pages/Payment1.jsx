@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Sidemenu from "./Sidemenu";
+import ThemeToggle from "../components/ThemeToggle";
 import API from "../API/axiosConfig";
 import { Download, CreditCard, Landmark, ReceiptText, ImagePlus } from "lucide-react";
 
@@ -197,62 +198,68 @@ const Payment1 = () => {
     <div className="flex h-screen overflow-hidden">
       <Sidemenu />
 
-      <main className="flex-1 overflow-y-auto w-full bg-[#F0EADC]">
-        <div className="w-full min-h-screen pb-[30px] text-gray-800 bg-[#F0EADC]">
+      <main className="flex-1 overflow-y-auto w-full bg-[var(--bg-app)]">
+        <div className="w-full min-h-screen pb-[30px] text-[var(--text-primary)] bg-[var(--bg-app)]">
 
           {/*  STUDENT HEADER (Responsive) */}
-          <div className="hidden sm:flex flex-row gap-[30px]">
-            <img
-              src={student.photo || "/men.png"}
-              alt="Student"
-              className="w-[40px] h-[51px] mt-[10px] ml-[30px] pb-[4px] object-cover rounded-full"
-            />
-            <div className="flex mt-[30px] gap-[30px]">
-              <p className="text-black text-sm font-[Poppins] font-semibold">
-                Name: {student.FullName}
-              </p>
-              <p className="text-black text-sm font-[Poppins] font-semibold">
-                Class: {student.classname || student.class_id}
-              </p>
-              <p className="text-black text-sm font-[Poppins] font-semibold">
-                Roll No: {student.rollNo}
-              </p>
-              <p className="text-black text-sm font-[Poppins] font-semibold">
-                Ph No: {student.phone}
-              </p>
+          <div className="hidden sm:flex flex-row justify-between items-center pr-8">
+            <div className="flex flex-row gap-[30px]">
+              <img
+                src={student.photo || "/men.png"}
+                alt="Student"
+                className="w-[40px] h-[51px] mt-[10px] ml-[30px] pb-[4px] object-cover rounded-full"
+              />
+              <div className="flex mt-[30px] gap-[30px]">
+                <p className="text-[var(--text-primary)] text-sm font-[Poppins] font-semibold">
+                  Name: {student.FullName}
+                </p>
+                <p className="text-[var(--text-primary)] text-sm font-[Poppins] font-semibold">
+                  Class: {student.classname || student.class_id}
+                </p>
+                <p className="text-[var(--text-primary)] text-sm font-[Poppins] font-semibold">
+                  Roll No: {student.rollNo}
+                </p>
+                <p className="text-[var(--text-primary)] text-sm font-[Poppins] font-semibold">
+                  Ph No: {student.phone}
+                </p>
+              </div>
             </div>
+            <ThemeToggle className="mt-3" />
           </div> 
 
-          <div className="sm:hidden flex items-start mb-[10px] mt-[22px] px-3">
-            <img
-              src={student.photo || "/men.png"}
-              alt="Student"
-              className="w-[64px] h-[84px] rounded-full object-cover"
-            />
-            <div className="ml-[20px] space-y-1">
-              <div className="flex items-start w-full">
-                <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
-                <span className=" flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-black truncate ">{student.FullName}</span>
-              </div>
-              <div className="flex items-start w-full">
-                <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
-                <span className=" flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-black truncate ">{student.classname || student.class_id}</span>
-              </div>
-              <div className="flex items-start w-full">
-                <span className="w-[52px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
-                <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo}</span>
-              </div>
-              <div className="flex items-start">
-                <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
-                <span className="font-semibold text-xs font-[Poppins] text-black">{student.phone}</span>
+          <div className="sm:hidden flex items-start justify-between mb-[10px] mt-[22px] px-3">
+            <div className="flex items-start flex-1 min-w-0">
+              <img
+                src={student.photo || "/men.png"}
+                alt="Student"
+                className="w-[64px] h-[84px] rounded-full object-cover"
+              />
+              <div className="ml-[20px] space-y-1 flex-1 min-w-0">
+                <div className="flex items-start w-full">
+                  <span className="w-[50px] font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">Name :</span>
+                  <span className=" flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-[var(--text-primary)] truncate ">{student.FullName}</span>
+                </div>
+                <div className="flex items-start w-full">
+                  <span className="w-[50px] font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">Class :</span>
+                  <span className=" flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-[var(--text-primary)] truncate ">{student.classname || student.class_id}</span>
+                </div>
+                <div className="flex items-start w-full">
+                  <span className="w-[52px] font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">Roll No :</span>
+                  <span className="font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">{student.rollNo}</span>
+                </div>
+                <div className="flex items-start">
+                  <span className="w-[50px] font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">Ph No :</span>
+                  <span className="font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">{student.phone}</span>
+                </div>
               </div>
             </div>
+            <ThemeToggle className="ml-2" />
           </div>
 
-          <div className="border-b sm:mt-[5.7px] mb-[30px] border-[#A3A68A]" />
+          <div className="border-b sm:mt-[5.7px] mb-[30px] border-[var(--border-divider)]" />
 
           {/* PAGE TITLE */}
-          <h2 className="text-black text-5xl font-semibold capitalize mb-[30px] ml-[35px] max-sm:text-2xl max-sm:ml-2 max-sm:text-center">
+          <h2 className="text-[var(--text-primary)] text-5xl font-semibold capitalize mb-[30px] ml-[35px] max-sm:text-2xl max-sm:ml-2 max-sm:text-center">
             FEE COLLECTION
           </h2>
 
@@ -261,7 +268,7 @@ const Payment1 = () => {
             <select
               value={month}
               onChange={(e) => setMonth(e.target.value)}
-              className="p-2 ml-[35px] text-center text-black text-lg font-semibold capitalize outline-1 rounded-[5px] outline-[#576238]
+              className="p-2 ml-[35px] text-center bg-[var(--bg-input-card)] text-[var(--text-primary)] text-lg font-semibold capitalize outline-1 rounded-[5px] outline-[var(--border-brand)]
               max-sm:ml-0 max-sm:w-[90%]"
             >
               <option value="">Select Month</option>
@@ -283,8 +290,8 @@ const Payment1 = () => {
                 <thead>
                   <tr>
                     <th colSpan={2}>
-                      <div className="ml-[30px] mr-[40px] w-[85%] border-b border-[#A09C92] max-sm:ml-0 max-sm:mr-0 max-sm:w-full">
-                        <div className="pb-[10px] text-lg text-black font-semibold max-sm:text-center">
+                      <div className="ml-[30px] mr-[40px] w-[85%] border-b border-[var(--border-divider-warm)] max-sm:ml-0 max-sm:mr-0 max-sm:w-full">
+                        <div className="pb-[10px] text-lg text-[var(--text-primary)] font-semibold max-sm:text-center">
                           FEE BREAKDOWN
                         </div>
                       </div>
@@ -296,9 +303,9 @@ const Payment1 = () => {
                   {Object.entries(fees).map(([item, amount]) => (
                     <tr key={item}>
                       <td colSpan={2}>
-                        <div className="ml-[50px] mr-[40px] w-[80%] border-b border-[#A09C92]
+                        <div className="ml-[50px] mr-[40px] w-[80%] border-b border-[var(--border-divider-warm)]
                         max-sm:ml-0 max-sm:mr-0 max-sm:w-full">
-                          <div className="flex justify-between py-3 text-lg text-black font-semibold max-sm:text-base">
+                          <div className="flex justify-between py-3 text-lg text-[var(--text-primary)] font-semibold max-sm:text-base">
                             <span>{item}</span>
                             <span>{amount}</span>
                           </div>
@@ -309,8 +316,8 @@ const Payment1 = () => {
 
                   <tr>
                     <td colSpan={2}>
-                      <div className="ml-[50px] mr-[40px] w-[80%] border-[#A09C92] max-sm:ml-0 max-sm:mr-0 max-sm:w-full">
-                        <div className="flex justify-between py-3 text-lg text-black font-bold max-sm:text-base">
+                      <div className="ml-[50px] mr-[40px] w-[80%] border-[var(--border-divider-warm)] max-sm:ml-0 max-sm:mr-0 max-sm:w-full">
+                        <div className="flex justify-between py-3 text-lg text-[var(--text-primary)] font-bold max-sm:text-base">
                           <span>TOTAL AMOUNT</span>
                           <span>{totalAmount}</span>
                         </div>
@@ -327,33 +334,33 @@ const Payment1 = () => {
 
 <button
   onClick={() => handlePayment("india")}
-  className="w-[539px] h-11 bg-black rounded-[10px] flex justify-center items-center text-white font-semibold max-sm:w-full max-sm:h-12"
+  className="w-[539px] h-11 bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] rounded-[10px] flex justify-center items-center text-white font-semibold max-sm:w-full max-sm:h-12 transition-colors"
 >
   Pay to Indian Account
 </button>
 
 <button
   onClick={() => handlePayment("uae")}
-  className="w-[539px] h-11 bg-black rounded-[10px] flex justify-center items-center text-white font-semibold max-sm:w-full max-sm:h-12"
+  className="w-[539px] h-11 bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] rounded-[10px] flex justify-center items-center text-white font-semibold max-sm:w-full max-sm:h-12 transition-colors"
 >
   Pay to UAE Account
 </button>
 
                 {/* Upload Receipt */}
                 <div className="w-[539px] max-sm:w-full">
-                  <label className="w-full h-11 border-2 border-dashed border-[#5A7E8F] bg-[#F0EADC] text-[#415136] font-semibold text-lg flex justify-center items-center rounded-[10px] cursor-pointer hover:bg-black/5 transition-colors">
+                  <label className="w-full h-11 border-2 border-dashed border-[#5A7E8F] bg-[var(--bg-app)] text-[var(--text-brand)] font-semibold text-lg flex justify-center items-center rounded-[10px] cursor-pointer hover:bg-black/5 transition-colors">
                     <input type="file" className="hidden" accept="image/*,.pdf" onChange={handleFileChange} />
                     Update Receipt <ImagePlus className="ml-2 w-5 h-5 text-[#5A7E8F]" />
                   </label>
                   
-                  <p className="text-[10px] text-center text-black font-semibold mt-1 w-full">
+                  <p className="text-[10px] text-center text-[var(--text-muted)] font-semibold mt-1 w-full">
                     Upload the screenshot or receipt of the payment paid directly through any payment app not by our software
                   </p>
 
                   {preview && (
-                    <div className="mt-4 flex flex-col items-center border border-gray-300 p-4 rounded-xl bg-white shadow-sm">
-                      <p className="text-sm font-semibold mb-2">Receipt Preview</p>
-                      <img src={preview} alt="Receipt Preview" className="max-h-48 object-contain mb-3 rounded-md border" />
+                    <div className="mt-4 flex flex-col items-center border border-[var(--border-input)] p-4 rounded-xl bg-[var(--bg-card)] shadow-sm">
+                      <p className="text-sm font-semibold mb-2 text-[var(--text-primary)]">Receipt Preview</p>
+                      <img src={preview} alt="Receipt Preview" className="max-h-48 object-contain mb-3 rounded-md border border-[var(--border-card)]" />
                       <div className="flex gap-4">
                         <button 
                           onClick={() => { setPreview(null); setReceiptFile(null); }} 
@@ -381,29 +388,29 @@ const Payment1 = () => {
             <div className="flex-1 flex justify-center items-center max-sm:hidden mr-10 pb-20">
               <div className="relative w-72 h-72 flex items-center justify-center">
                 {/* Rotating Dashed Circle */}
-                <div className="absolute inset-0 border-[3px] border-dashed border-[#576238] rounded-full animate-[spin_12s_linear_infinite] opacity-40"></div>
+                <div className="absolute inset-0 border-[3px] border-dashed border-[var(--border-brand)] rounded-full animate-[spin_12s_linear_infinite] opacity-40"></div>
                 
                 {/* Floating Icons */}
                 <div className="absolute top-0 -mt-6 animate-bounce">
-                  <div className="bg-white p-3 rounded-full shadow-md border border-gray-200">
-                    <CreditCard className="w-8 h-8 text-[#576238]" />
+                  <div className="bg-[var(--bg-card)] p-3 rounded-full shadow-md border border-[var(--border-card)]">
+                    <CreditCard className="w-8 h-8 text-[var(--text-brand)]" />
                   </div>
                 </div>
                 
                 <div className="absolute bottom-0 -mb-6 animate-bounce delay-150">
-                  <div className="bg-white p-3 rounded-full shadow-md border border-gray-200">
-                    <Landmark className="w-8 h-8 text-[#2E4057]" />
+                  <div className="bg-[var(--bg-card)] p-3 rounded-full shadow-md border border-[var(--border-card)]">
+                    <Landmark className="w-8 h-8 text-[var(--text-info)]" />
                   </div>
                 </div>
 
                 <div className="absolute left-0 -ml-6 animate-bounce delay-300">
-                  <div className="bg-white p-3 rounded-full shadow-md border border-gray-200">
-                    <ReceiptText className="w-8 h-8 text-[#145C29]" />
+                  <div className="bg-[var(--bg-card)] p-3 rounded-full shadow-md border border-[var(--border-card)]">
+                    <ReceiptText className="w-8 h-8 text-[var(--text-success)]" />
                   </div>
                 </div>
 
                 {/* Center Content */}
-                <div className="bg-black text-[#F0EADC] w-36 h-36 rounded-full flex flex-col justify-center items-center shadow-2xl animate-pulse">
+                <div className="bg-[var(--bg-brand-strong)] text-white w-36 h-36 rounded-full flex flex-col justify-center items-center shadow-2xl animate-pulse">
                   <span className="font-bold text-lg">PAY FEES</span>
                   <span className="text-xs mt-1 opacity-80">Online & Offline</span>
                 </div>

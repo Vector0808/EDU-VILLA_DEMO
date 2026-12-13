@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
+import ThemeToggle from "../components/ThemeToggle";
 
 //------------------------------------date picker
 
@@ -220,29 +221,32 @@ const RegisterStudent = () => {
   // Format for responsive design
   return (
     <div className="mx-auto flex h-screen">
-      <aside className="w-[270px] grid-cols-[270px_1fr]  h-screen bg-[#586734] sticky top-0 left-0">
+      <aside className="w-[270px] grid-cols-[270px_1fr]  h-screen bg-[var(--bg-sidebar)] sticky top-0 left-0">
         <ADSidemenu />
       </aside>
 
-      <main className="overflow-x-auto w-[100vw]  h-screen bg-white">
-        <div className="min-h-screen bg-[#F0EADC] pr-8 pl-4     font-sans">
+      <main className="overflow-x-auto w-[100vw]  h-screen bg-[var(--bg-app)]">
+        <div className="min-h-screen bg-[var(--bg-app)] text-[var(--text-primary)] pr-8 pl-4     font-sans">
           {/* Header */}
           <div className="flex pt-[10px]    flex-row justify-between items-center mb-[10px]  ">
-            <h1 className="justify-start font-['Poppins'] text-[#576238]  text-4xl font-semibold ">
+            <h1 className="justify-start font-['Poppins'] text-[var(--text-brand)]  text-4xl font-semibold ">
               REGISTER STUDENT
             </h1>
 
-            <div className="flex items-center  space-x-[15px]">
-              <div className="bg-green-900 text-white w-[40px] h-[40px] rounded-full flex items-center justify-center">
-                👤 
-              </div>
-              <div className="text-sm text-">
-                <div className="font-semibold">{admininfo?.name}</div>
-                <div className="text-xs">{admininfo?.email}</div>
+            <div className="flex items-center gap-4">
+              <ThemeToggle />
+              <div className="flex items-center  space-x-[15px]">
+                <div className="bg-[var(--bg-brand)] text-white w-[40px] h-[40px] rounded-full flex items-center justify-center">
+                  👤 
+                </div>
+                <div className="text-sm text-[var(--text-primary)]">
+                  <div className="font-semibold">{admininfo?.name}</div>
+                  <div className="text-xs text-[var(--text-muted)]">{admininfo?.email}</div>
+                </div>
               </div>
             </div> 
           </div>
-          <div className="border-b border-[#576238] mt-[16px] -mx-8 mb-[30px]  "></div>
+          <div className="border-b border-[var(--border-brand)] mt-[16px] -mx-8 mb-[30px]  "></div>
 
           {/* Error Message */}
           {error && (
@@ -255,7 +259,7 @@ const RegisterStudent = () => {
 
           <div className="mb-6 flex  items-center  gap-4">
             <select
-              className="border px-4 py-2 rounded outline-none w-full md:w-auto"
+              className="border border-[var(--border-input)] bg-[var(--bg-input-card)] text-[var(--text-primary)] px-4 py-2 rounded outline-none w-full md:w-auto"
               value={selectedClass}
               onChange={(e) => setSelectedClass(e.target.value)}
               required
@@ -286,11 +290,11 @@ const RegisterStudent = () => {
                 className="hidden "
               />
               {studentImage ? (
-                <span className="text-sm text-gray-700 p-2 font-medium truncate max-w-[160px]">
+                <span className="text-sm text-[var(--text-body)] p-2 font-medium truncate max-w-[160px]">
                   {studentImage.name}
                 </span>
               ) : (
-                <span className="flex items-center gap-2 text-gray-500 text-sm">
+                <span className="flex items-center gap-2 text-[var(--text-subtle)] text-sm">
                   <img
                     src="/image-plus_svgrepo.com.svg"
                     alt="Upload"
@@ -571,7 +575,7 @@ const Input = ({
         onChange={onChange}
         required={required}
         placeholder={placeholder}
-        className="w-96 h-12 px-3 py-2 border rounded-[10px] bg-neutral-200 focus:ring-2 focus:ring-[#4B5563] outline-none"
+        className="w-96 h-12 px-3 py-2 border border-[var(--border-input)] rounded-[10px] bg-[var(--bg-input)] text-[var(--text-input)] placeholder:text-[var(--placeholder-input)] focus:ring-2 focus:ring-[var(--border-brand)] outline-none"
         {...props}
       />
     </div>
@@ -598,7 +602,7 @@ const Select = ({
       value={value}
       onChange={onChange}
       required={required}
-      className="w-96 h-12 px-3 py-2 border rounded-[10px] bg-neutral-200"
+      className="w-96 h-12 px-3 py-2 border border-[var(--border-input)] rounded-[10px] bg-[var(--bg-input)] text-[var(--text-input)]"
     >
       <option value="">Select {label.toLowerCase()}</option>
 

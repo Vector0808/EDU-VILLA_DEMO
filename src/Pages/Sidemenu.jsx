@@ -36,7 +36,7 @@ const Sidemenu = () => {
 
   return (
     <>
-      <div className=" hidden sm:flex w-[270px] text-white sticky bg-[#586734] top-0 h-screen  flex-col">
+      <div className=" hidden sm:flex w-[270px] text-[var(--text-sidebar)] sticky bg-[var(--bg-sidebar)] top-0 h-screen  flex-col">
         {/* Header */}
       
 
@@ -124,20 +124,20 @@ const Sidemenu = () => {
             href="https://wa.me/919564259749?text=Hello%20I%20need%20support"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-[15px] w-full bg-[#F2F2DF] text-[#586734] py-2 px-3 rounded-[5px] cursor-pointer text-center justify-start text-Moss font-semibold font-['Poppins'] capitalize"
+            className="flex items-center gap-[15px] w-full bg-[var(--bg-sidebar-btn)] text-[var(--text-sidebar-btn)] py-2 px-3 rounded-[5px] cursor-pointer text-center justify-start font-semibold font-['Poppins'] capitalize"
           >
             <img src="/Customer.png" alt="" className="w-6 h-6" />
             Customer Support
           </a>
           <button
             onClick={HandleLogout}
-            className="flex items-center gap-[15px] w-full bg-[#F2F2DF] text-[#586734] py-2 px-3 rounded-[5px] cursor-pointer text-center justify-start font-semibold font-['Poppins'] capitalize"
+            className="flex items-center gap-[15px] w-full bg-[var(--bg-sidebar-btn)] text-[var(--text-sidebar-btn)] py-2 px-3 rounded-[5px] cursor-pointer text-center justify-start font-semibold font-['Poppins'] capitalize"
           >
             <FaSignOutAlt className="h-6 w-6" /> Log Out
           </button>
         </div>
       </div>
-      <div className="sm:hidden sticky top-0 left-0 w-[65px] bg-[#586734] h-screen flex flex-col items-center justify-between py-4">
+      <div className="sm:hidden sticky top-0 left-0 w-[65px] bg-[var(--bg-sidebar)] h-screen flex flex-col items-center justify-between py-4">
         <div className="flex flex-col font-[Poppins] w-full">
          
           <MobileIcon to="/student" img=  { <img src = "/dashboard.svg" alt="" className="h-[50px] w-[50px] " />} label="Dashboard" />
@@ -177,13 +177,12 @@ const NavItem = ({ img, label, to }) => {
   return (
     <Link
       to={to}
-      className={`flex items-center gap-[15px] pl-[23px] cursor-pointer border-b border-[#F0EADC]
-        ${isActive ? "bg-[#7c8b4f]" : "hover:bg-[#7c8b4f]"}`}
+      className={`flex items-center gap-[15px] pl-[23px] cursor-pointer border-b border-[var(--border-sidebar)]
+        ${isActive ? "bg-[var(--bg-sidebar-active)]" : "hover:bg-[var(--bg-sidebar-hover)]"}`}
     >
       {img}
       <span
-        className={`text-base font-semibold font-['Poppins'] py-[21px] capitalize
-          ${isActive ? "" : "text-white"}`}
+        className={`text-base font-semibold font-['Poppins'] py-[21px] capitalize text-[var(--text-sidebar)]`}
       >
         {label}
       </span>
@@ -193,9 +192,9 @@ const NavItem = ({ img, label, to }) => {
 
 
 const CheckInItem = ({ img, label }) => (
-  <div className="flex items-center  hover:bg-[#7c8b4f]  pl-[23px] cursor-pointer ">
+  <div className="flex items-center  hover:bg-[var(--bg-sidebar-hover)]  pl-[23px] cursor-pointer ">
     {img}{" "}
-    <span className="  text-white text-base font-semibold font-['Poppins']  pb-[21px] capitalize">
+    <span className="  text-[var(--text-sidebar)] text-base font-semibold font-['Poppins']  pb-[21px] capitalize">
       {label}
     </span>
   </div>
@@ -206,11 +205,11 @@ const MobileIcon = ({ img, to, label }) => {
   const isActive = location.pathname === to;
 
   return (
-    <div className="w-full flex justify-center border-b border-[#F0EADC] py-2 border-opacity-50">
+    <div className="w-full flex justify-center border-b border-[var(--border-sidebar)] py-2 border-opacity-50">
       <Link
         to={to}
         className={`flex flex-col items-center justify-center w-[60px] h-[70px] transition-all p-1
-          ${isActive ? "bg-[#7c8b4f] rounded-lg" : ""}`}
+          ${isActive ? "bg-[var(--bg-sidebar-active)] rounded-lg" : ""}`}
       >
         {typeof img === "string" ? (
           <img

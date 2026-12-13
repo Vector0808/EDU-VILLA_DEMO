@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import API from "../API/axiosConfig";
 import Sidemenu from "./Sidemenu";
+import ThemeToggle from "../components/ThemeToggle";
 import {
   FaMicrophone,
   FaVideo,
@@ -252,76 +253,82 @@ const StudentSubmit = () => {
   };
 
   return (
-    <div className="flex h-screen bg-[#EBE5D9] font-['Poppins',sans-serif] overflow-hidden">
+    <div className="flex h-screen bg-[var(--bg-app-alt)] text-[var(--text-primary)] font-['Poppins',sans-serif] overflow-hidden">
       <Sidemenu />
 
-      <main className="flex-1 overflow-y-auto w-full bg-[#EBE5D9]">
+      <main className="flex-1 overflow-y-auto w-full bg-[var(--bg-app-alt)]">
         {/* Header */}
-        <div className="hidden sm:flex flex-row gap-[30px]">
-          <img
-            src={student.photo || "/men.png"}
-            alt="Student"
-            className="w-[40px] h-[51px] mt-[10px] ml-[30px] pb-[4px] object-cover rounded-full"
-          />
-          <div className="flex mt-[30px] gap-[30px]">
-            <p className="text-black text-sm font-semibold font-[Poppins]">
-              Name: {student.name}
-            </p>
-            <p className="text-black text-sm font-semibold font-[Poppins]">
-              Class: {student.class || student.class_id}
-            </p>
-            <p className="text-black text-sm font-semibold font-[Poppins]">
-              Roll No: {student.rollNo}
-            </p>
-            <p className="text-black text-sm font-semibold font-[Poppins]">
-              Ph No: {student.phone}
-            </p>
+        <div className="hidden sm:flex flex-row justify-between items-center pr-8">
+          <div className="flex flex-row gap-[30px]">
+            <img
+              src={student.photo || "/men.png"}
+              alt="Student"
+              className="w-[40px] h-[51px] mt-[10px] ml-[30px] pb-[4px] object-cover rounded-full"
+            />
+            <div className="flex mt-[30px] gap-[30px]">
+              <p className="text-[var(--text-primary)] text-sm font-semibold font-[Poppins]">
+                Name: {student.name}
+              </p>
+              <p className="text-[var(--text-primary)] text-sm font-semibold font-[Poppins]">
+                Class: {student.class || student.class_id}
+              </p>
+              <p className="text-[var(--text-primary)] text-sm font-semibold font-[Poppins]">
+                Roll No: {student.rollNo}
+              </p>
+              <p className="text-[var(--text-primary)] text-sm font-semibold font-[Poppins]">
+                Ph No: {student.phone}
+              </p>
+            </div>
           </div>
+          <ThemeToggle className="mt-3" />
         </div>
 
-        <div className="sm:hidden flex items-start mb-[10px] mt-[22px] px-3">
-          <img
-            src={student.photo || "/men.png"}
-            alt="Student"
-            className="w-[64px] h-[84px] rounded-full object-cover"
-          />
-          <div className="ml-[20px] space-y-1">
-            <div className="flex items-start w-full">
-              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Name :</span>
-              <span className="flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-black truncate">{student.name}</span>
-            </div>
-            <div className="flex items-start">
-              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Class :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black">{student.class || student.class_id}</span>
-            </div>
-            <div className="flex items-start">
-              <span className="w-[52px] font-semibold text-xs font-[Poppins] text-black">Roll No :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black">{student.rollNo}</span>
-            </div>
-            <div className="flex items-start">
-              <span className="w-[50px] font-semibold text-xs font-[Poppins] text-black">Ph No :</span>
-              <span className="font-semibold text-xs font-[Poppins] text-black">{student.phone}</span>
+        <div className="sm:hidden flex items-start justify-between mb-[10px] mt-[22px] px-3">
+          <div className="flex items-start flex-1 min-w-0">
+            <img
+              src={student.photo || "/men.png"}
+              alt="Student"
+              className="w-[64px] h-[84px] rounded-full object-cover"
+            />
+            <div className="ml-[20px] space-y-1 flex-1 min-w-0">
+              <div className="flex items-start w-full">
+                <span className="w-[50px] font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">Name :</span>
+                <span className="flex-1 min-w-0 font-semibold text-xs font-[Poppins] text-[var(--text-primary)] truncate">{student.name}</span>
+              </div>
+              <div className="flex items-start">
+                <span className="w-[50px] font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">Class :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">{student.class || student.class_id}</span>
+              </div>
+              <div className="flex items-start">
+                <span className="w-[52px] font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">Roll No :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">{student.rollNo}</span>
+              </div>
+              <div className="flex items-start">
+                <span className="w-[50px] font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">Ph No :</span>
+                <span className="font-semibold text-xs font-[Poppins] text-[var(--text-primary)]">{student.phone}</span>
+              </div>
             </div>
           </div>
+          <ThemeToggle className="ml-2" />
         </div> 
 
-        <div className="border sm:mt-[5.7px] mb-[10px] border-[#A3A68A]" />
+        <div className="border sm:mt-[5.7px] mb-[10px] border-[var(--border-divider)]" />
 
         <div className="w-full lg:w-[1110px] lg:max-w-none mx-auto px-[10px] sm:px-6 lg:px-0">
-          <h1 className="text-[28px] sm:text-[32px] font-[poppins] font-semibold text-black mb-6 uppercase">
+          <h1 className="text-[28px] sm:text-[32px] font-[poppins] font-semibold text-[var(--text-primary)] mb-6 uppercase">
             SUBMIT ASSIGNMENT
           </h1> 
 
           {/* Submission Section */}
-          <div className="bg-[#F0F0F0] border border-gray-400 rounded overflow-hidden shadow-sm lg:h-[450px] flex flex-col">
-            <div className="bg-[#C8D1B7] px-6 py-3 border-b border-gray-400">
-              <h2 className="text-[18px] font-[poppins] font-semibold text-black uppercase">
+          <div className="bg-[var(--bg-card-neutral)] border border-[var(--border-card-strong)] rounded overflow-hidden shadow-sm lg:h-[450px] flex flex-col">
+            <div className="bg-[var(--bg-card-sage-header)] px-6 py-3 border-b border-[var(--border-card-strong)]">
+              <h2 className="text-[18px] font-[poppins] font-semibold text-[var(--text-primary)] uppercase">
                 SUBMISSION
               </h2>
             </div>
 
             <div className="p-6 sm:p-8 flex flex-col items-center flex-1 overflow-y-auto">
-              <div className="w-full max-w-2xl bg-white rounded border border-gray-200 h-[220px] p-2 flex items-center justify-center mb-4 relative overflow-hidden">
+              <div className="w-full max-w-2xl bg-[var(--bg-card)] rounded border border-[var(--border-card)] h-[220px] p-2 flex items-center justify-center mb-4 relative overflow-hidden">
                 {recordingType === "video" ? (
                   <LiveVideo stream={streamRef.current} />
                 ) : previewUrl ? (
@@ -340,8 +347,8 @@ const StudentSubmit = () => {
                     />
                   ) : (
                     <div className="flex flex-col items-center">
-                      <FaFilePdf className="text-6xl text-gray-400 mb-4" />
-                      <span className="text-gray-600 font-medium text-center break-all">
+                      <FaFilePdf className="text-6xl text-[var(--text-faint)] mb-4" />
+                      <span className="text-[var(--text-muted)] font-medium text-center break-all">
                         {file?.name}
                       </span>
                     </div>
@@ -352,7 +359,7 @@ const StudentSubmit = () => {
                     <span className="font-bold">Recording Audio...</span>
                   </div>
                 ) : (
-                  <span className="text-gray-300 font-bold text-[18px]">
+                  <span className="text-[var(--text-faint)] font-bold text-[18px]">
                     Preview
                   </span>
                 )}
@@ -363,17 +370,17 @@ const StudentSubmit = () => {
                   <>
                     <button
                       onClick={() => startRecording("audio")}
-                      className="bg-[#5F6B45] hover:bg-[#4d5738] text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 transition-colors shadow-sm"
+                      className="bg-[var(--bg-brand-muted)] hover:bg-[var(--bg-brand-muted-hover)] text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 transition-colors shadow-sm"
                     >
                       Voice <FaMicrophone />
                     </button>
                     <button
                       onClick={() => startRecording("video")}
-                      className="bg-[#5F6B45] hover:bg-[#4d5738] text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 transition-colors shadow-sm"
+                      className="bg-[var(--bg-brand-muted)] hover:bg-[var(--bg-brand-muted-hover)] text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 transition-colors shadow-sm"
                     >
                       Video <FaVideo />
                     </button>
-                    <label className="bg-[#5F6B45] hover:bg-[#4d5738] cursor-pointer text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 transition-colors shadow-sm">
+                    <label className="bg-[var(--bg-brand-muted)] hover:bg-[var(--bg-brand-muted-hover)] cursor-pointer text-white px-5 py-2 rounded text-[13px] font-semibold flex items-center gap-2 transition-colors shadow-sm">
                       File <FaFilePdf />
                       <input
                         type="file"
@@ -413,7 +420,7 @@ const StudentSubmit = () => {
 
               <div className="w-full sm:w-auto mb-4 flex justify-center">
                 <select
-                  className="w-full sm:min-w-[250px] border border-emerald-900 p-2.5 rounded text-[14px] font-[poppins] outline-none "
+                  className="w-full sm:min-w-[250px] border border-[var(--border-brand)] bg-[var(--bg-input-card)] text-[var(--text-primary)] p-2.5 rounded text-[14px] font-[poppins] outline-none "
                   value={selectedTeacher}
                   onChange={(e) => setSelectedTeacher(e.target.value)}
                 >
@@ -430,7 +437,7 @@ const StudentSubmit = () => {
               <button
                 onClick={handleSubmit}
                 disabled={submitting || isRecording || !file}
-                className="bg-[#0A5699] text-white px-10 py-2.5 rounded text-[14px] font-semibold flex items-center gap-2 hover:bg-[#08457a] disabled:opacity-50 transition-colors shadow-sm w-full sm:w-auto justify-center sm:min-w-[250px]"
+                className="bg-[var(--bg-btn-blue)] text-white px-10 py-2.5 rounded text-[14px] font-semibold flex items-center gap-2 hover:bg-[var(--bg-btn-blue-hover)] disabled:opacity-50 transition-colors shadow-sm w-full sm:w-auto justify-center sm:min-w-[250px]"
               >
                 {submitting ? "Submitting..." : "Send To Homework"}{" "}
                 <FaPaperPlane />

@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 import ADSidemenu from "./ADSidemenu";
+import ThemeToggle from "../components/ThemeToggle";
+import { useTheme } from "../Context/ThemeContext";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -36,6 +38,7 @@ ChartJS.register(
 );
 
 const Addashboard = () => {
+  const { theme } = useTheme();
   const [selectedMonth, setSelectedMonth] = useState("Month");
   const [selectedType, setSelectedType] = useState("Students");
 
@@ -286,6 +289,18 @@ const Addashboard = () => {
   const displayEnrolled =
     selectedMonth === "Month" ? allEnrolled : [allEnrolled[monthIndex]];
 
+  const getCssVar = (name, fallback) => {
+    if (typeof window === "undefined") return fallback;
+    const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return val || fallback;
+  };
+
+  const chartBarColor = getCssVar("--chart-bar", "#586734");
+  const chartLineColor = getCssVar("--chart-line", "#FBBF24");
+  const chartPointBorder = getCssVar("--chart-point-border", "#000000");
+  const chartTickColor = getCssVar("--chart-tick", "#9CA3AF");
+  const chartGridColor = getCssVar("--chart-grid", "#f3f4f6");
+
   const enrollmentData = {
     labels: displayLabels,
     datasets: [
@@ -293,17 +308,17 @@ const Addashboard = () => {
         type: "line",
         label: "Projected",
         data: displayProjected,
-        borderColor: "#FBBF24",
+        borderColor: chartLineColor,
         borderWidth: 1.5,
         pointRadius: 3,
-        pointBorderColor: "#000000",
+        pointBorderColor: chartPointBorder,
         tension: 0,
       },
       {
         type: "bar",
         label: "Enrolled",
         data: displayEnrolled,
-        backgroundColor: "#586734",
+        backgroundColor: chartBarColor,
         barThickness: 6,
         borderRadius: 2,
       },
@@ -318,12 +333,12 @@ const Addashboard = () => {
       y: {
         min: 0,
         max: 30,
-        ticks: { stepSize: 5, font: { size: 8 }, color: "#9CA3AF" },
-        grid: { color: "#f3f4f6" },
+        ticks: { stepSize: 5, font: { size: 8 }, color: chartTickColor },
+        grid: { color: chartGridColor },
       },
       x: {
         grid: { display: false },
-        ticks: { font: { size: 8 }, color: "#9CA3AF" },
+        ticks: { font: { size: 8 }, color: chartTickColor },
       },
     },
   };
@@ -347,77 +362,78 @@ const Addashboard = () => {
   const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
 
   return (
-    <div className="flex h-screen bg-[#F0EADC] font-['Poppins']">
+    <div className="flex h-screen bg-[var(--bg-app)] text-[var(--text-primary)] font-['Poppins']">
       <ADSidemenu />
 
       <div className="flex-1 flex flex-col min-w-0">
         {/* HEADER */}
         <div className="h-[50px] flex items-center justify-between ml-[30px] pt-[20px] pr-8    shrink-0">
-          <h1 className="text-4xl font-[Poppins] font-semibold text-[#586734]">DASHBOARD</h1>
+          <h1 className="text-4xl font-[Poppins] font-semibold text-[var(--text-brand-alt)]">DASHBOARD</h1>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
+            <ThemeToggle />
             <div className="flex items-center  space-x-[15px]">
-              <div className="bg-green-900 text-white w-[40px] h-[40px] rounded-full flex items-center justify-center">
+              <div className="bg-[var(--bg-brand)] text-white w-[40px] h-[40px] rounded-full flex items-center justify-center">
                 👤
               </div>
-              <div className="text-sm text-">
+              <div className="text-sm text-[var(--text-primary)]">
                 <div className="font-semibold">{admininfo?.name}</div>
-                <div className="text-xs">{admininfo?.email}</div>
+                <div className="text-xs text-[var(--text-muted)]">{admininfo?.email}</div>
               </div>
             </div>
           </div>
         </div>
-        <div className="border-b border-[#576238] mt-[16px] -mx-8 mb-[30px]  "></div>
+        <div className="border-b border-[var(--border-brand)] mt-[16px] -mx-8 mb-[30px]  "></div>
 
         {/* MAIN GRID */}
         <div className="flex-1 flex flex-col p-6 overflow-y-auto gap-5">
           {/* ROW 1 */}
           <div className="flex gap-5">
             {/* TOTAL ENROLLED */}
-            <div className="w-[58%] bg-white rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-gray-100 flex flex-col h-[340px]">
-              <div className="bg-[#F8F6FC] p-4 flex flex-col gap-3 rounded-t-xl">
-                <h2 className="text-sm font-bold text-gray-600">
+            <div className="w-[58%] bg-[var(--bg-card)] rounded-xl shadow-[var(--shadow-card)] border border-[var(--border-card-subtle)] flex flex-col h-[340px]">
+              <div className="bg-[var(--bg-card-muted)] p-4 flex flex-col gap-3 rounded-t-xl">
+                <h2 className="text-sm font-bold text-[var(--text-muted)]">
                   Total Enrolled
                 </h2>
 
                 <div className="flex gap-4">
                   {/* TEACHERS */}
-                  <div className="flex-1 bg-white rounded-lg p-3 shadow-sm border border-gray-50 flex flex-col justify-between h-[90px]">
+                  <div className="flex-1 bg-[var(--bg-card)] rounded-lg p-3 shadow-sm border border-[var(--border-card-subtle)] flex flex-col justify-between h-[90px]">
                     <div className="flex items-center gap-2 mb-1">
-                      <div className="w-7 h-7 rounded-full bg-[#F4F6F0] text-[#586734] flex items-center justify-center shrink-0">
+                      <div className="w-7 h-7 rounded-full bg-[var(--bg-brand-soft)] text-[var(--text-brand-alt)] flex items-center justify-center shrink-0">
                         <FaUserTie size={12} />
                       </div>
-                      <p className="text-[9px] font-bold text-gray-400 leading-tight tracking-wider">
+                      <p className="text-[9px] font-bold text-[var(--text-faint)] leading-tight tracking-wider">
                         TEACHERS
                         <br />
                         ENROLLED
                       </p>
                     </div>
                     <div className="flex items-baseline gap-2">
-                      <p className="text-2xl font-bold text-black leading-none">
+                      <p className="text-2xl font-bold text-[var(--text-primary)] leading-none">
                         {teacherCount}
                       </p>
-                      <p className="text-[9px] text-gray-400">ENROLLED</p>
+                      <p className="text-[9px] text-[var(--text-faint)]">ENROLLED</p>
                     </div>
                   </div>
 
                   {/* STUDENTS */}
-                  <div className="flex-1 bg-white rounded-lg p-3 shadow-sm border border-gray-50 flex flex-col justify-between h-[90px]">
+                  <div className="flex-1 bg-[var(--bg-card)] rounded-lg p-3 shadow-sm border border-[var(--border-card-subtle)] flex flex-col justify-between h-[90px]">
                     <div className="flex items-center gap-2 mb-1">
-                      <div className="w-7 h-7 rounded-full bg-[#F4F6F0] text-[#586734] flex items-center justify-center shrink-0">
+                      <div className="w-7 h-7 rounded-full bg-[var(--bg-brand-soft)] text-[var(--text-brand-alt)] flex items-center justify-center shrink-0">
                         <FaUserPlus size={12} />
                       </div>
-                      <p className="text-[9px] font-bold text-gray-400 leading-tight tracking-wider">
+                      <p className="text-[9px] font-bold text-[var(--text-faint)] leading-tight tracking-wider">
                         STUDENTS
                         <br />
                         ENROLLED
                       </p>
                     </div>
                     <div className="flex items-baseline gap-2">
-                      <p className="text-2xl font-bold text-black leading-none">
+                      <p className="text-2xl font-bold text-[var(--text-primary)] leading-none">
                         {studentCount}
                       </p>
-                      <p className="text-[9px] text-gray-400">ENROLLED</p>
+                      <p className="text-[9px] text-[var(--text-faint)]">ENROLLED</p>
                     </div>
                   </div>
                 </div>
@@ -426,11 +442,11 @@ const Addashboard = () => {
               {/* GRAPH */}
               <div className="flex-1 p-4 h-[150px] flex flex-col">
                 <div className="flex justify-between items-center mb-2">
-                  <h3 className="text-xs font-bold text-black">Analytics</h3>
+                  <h3 className="text-xs font-bold text-[var(--text-primary)]">Analytics</h3>
 
-                  <div className="flex items-center gap-3 text-[10px] font-medium text-gray-500">
+                  <div className="flex items-center gap-3 text-[10px] font-medium text-[var(--text-subtle)]">
                     <span className="flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full bg-[#586734]"></span>{" "}
+                      <span className="w-2 h-2 rounded-full bg-[var(--chart-bar)]"></span>{" "}
                       Enrolled
                     </span>
 
@@ -438,7 +454,7 @@ const Addashboard = () => {
                     <select
                       value={selectedType}
                       onChange={(e) => setSelectedType(e.target.value)}
-                      className="border border-gray-200 rounded px-2 py-0.5 outline-none shadow-sm cursor-pointer"
+                      className="border border-[var(--border-card)] bg-[var(--bg-input-card)] text-[var(--text-primary)] rounded px-2 py-0.5 outline-none shadow-sm cursor-pointer"
                     >
                       <option>Students</option>
                       <option>Teachers</option>
@@ -446,7 +462,7 @@ const Addashboard = () => {
 
                     {/* MONTH SELECT */}
                     <select
-                      className="border border-gray-200 rounded px-2 py-0.5 outline-none shadow-sm cursor-pointer"
+                      className="border border-[var(--border-card)] bg-[var(--bg-input-card)] text-[var(--text-primary)] rounded px-2 py-0.5 outline-none shadow-sm cursor-pointer"
                       value={selectedMonth}
                       onChange={(e) => setSelectedMonth(e.target.value)}
                     >
@@ -462,34 +478,34 @@ const Addashboard = () => {
 
                 <div className="flex-1 relative min-h-0">
                   <Chart
-                    key={selectedType + selectedMonth}
+                    key={selectedType + selectedMonth + theme}
                     type="bar"
                     data={enrollmentData}
                     options={lineOptions}
                   />
                 </div>
 
-                <div className="text-center text-[9px] font-bold text-gray-400 mt-1">
+                <div className="text-center text-[9px] font-bold text-[var(--text-faint)] mt-1">
                   Months
                 </div>
               </div>
             </div>
 
             {/* ATTENDANCE */}
-            <div className="w-[42%] bg-white rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-gray-100 flex flex-col h-[340px]">
-              <div className="bg-[#F8F6FC] px-5 py-3 rounded-t-xl border-b border-gray-50">
-                <h2 className="text-sm font-bold text-gray-600">Attendance</h2>
+            <div className="w-[42%] bg-[var(--bg-card)] rounded-xl shadow-[var(--shadow-card)] border border-[var(--border-card-subtle)] flex flex-col h-[340px]">
+              <div className="bg-[var(--bg-card-muted)] px-5 py-3 rounded-t-xl border-b border-[var(--border-card-subtle)]">
+                <h2 className="text-sm font-bold text-[var(--text-muted)]">Attendance</h2>
               </div>
               <div className="p-4 flex flex-col gap-4 flex-1">
                 {/* STUDENTS */}
-                <div className="flex-1 border border-gray-100 rounded-lg p-3 px-5 flex items-center shadow-sm">
-                  <div className="w-[40%] flex flex-col justify-center gap-3 border-r border-gray-100 pr-4">
-                    <p className="text-[9px] text-gray-400 font-bold tracking-[0.2em]">
+                <div className="flex-1 border border-[var(--border-card-subtle)] rounded-lg p-3 px-5 flex items-center shadow-sm">
+                  <div className="w-[40%] flex flex-col justify-center gap-3 border-r border-[var(--border-card-subtle)] pr-4">
+                    <p className="text-[9px] text-[var(--text-faint)] font-bold tracking-[0.2em]">
                       STUDENTS
                     </p>
                     <div className="space-y-2">
                       <div className="flex justify-between items-center">
-                        <span className="text-[11px] font-bold text-gray-800">
+                        <span className="text-[11px] font-bold text-[var(--text-secondary)]">
                           PRESENT
                         </span>
                         <span className="text-sm font-bold text-[#22C55E] flex items-center gap-1">
@@ -498,7 +514,7 @@ const Addashboard = () => {
                         </span>
                       </div>
                       <div className="flex justify-between items-center">
-                        <span className="text-[11px] font-bold text-gray-800">
+                        <span className="text-[11px] font-bold text-[var(--text-secondary)]">
                           ABSENT
                         </span>
                         <span className="text-sm font-bold text-[#EF4444] flex items-center gap-1">
@@ -509,7 +525,7 @@ const Addashboard = () => {
                     </div>
                   </div>
                   <div className="w-[60%] pl-5 flex h-full justify-between items-end pb-2">
-                    <div className="flex flex-col justify-between h-[60px] text-[8px] font-bold text-gray-400 mb-[14px]">
+                    <div className="flex flex-col justify-between h-[60px] text-[8px] font-bold text-[var(--text-faint)] mb-[14px]">
                       <span className="leading-none text-right w-5">100%</span>
                       <span className="leading-none text-right w-5">60%</span>
                     </div>
@@ -520,17 +536,17 @@ const Addashboard = () => {
                             key={"student-" + idx}
                             className="flex flex-col items-center gap-1"
                           >
-                            <div className="text-[6px] font-bold text-gray-500 h-[8px]">
+                            <div className="text-[6px] font-bold text-[var(--text-subtle)] h-[8px]">
                               {b.label}
                             </div>
-                            <div className="w-[8px] h-[60px] bg-[#F4F4F5] rounded-sm relative flex items-end">
+                            <div className="w-[8px] h-[60px] bg-[var(--bg-track)] rounded-sm relative flex items-end">
                               <div
-                                className="w-full bg-[#7C3AED] rounded-sm"
+                                className="w-full bg-[var(--bg-bar-fill)] rounded-sm"
                                 style={{ height: `${b.val}%` }}
                               ></div>
                             </div>
                             <span
-                              className={`text-[7px] font-bold mt-1 ${b.val > 0 ? "text-gray-800" : "text-gray-400"}`}
+                              className={`text-[7px] font-bold mt-1 ${b.val > 0 ? "text-[var(--text-secondary)]" : "text-[var(--text-faint)]"}`}
                             >
                               {b.day}
                             </span>
@@ -541,14 +557,14 @@ const Addashboard = () => {
                   </div>
                 </div>
                 {/* TEACHERS */}
-                <div className="flex-1 border border-gray-100 rounded-lg p-3 px-5 flex items-center shadow-sm">
-                  <div className="w-[40%] flex flex-col justify-center gap-3 border-r border-gray-100 pr-4">
-                    <p className="text-[9px] text-gray-400 font-bold tracking-[0.2em]">
+                <div className="flex-1 border border-[var(--border-card-subtle)] rounded-lg p-3 px-5 flex items-center shadow-sm">
+                  <div className="w-[40%] flex flex-col justify-center gap-3 border-r border-[var(--border-card-subtle)] pr-4">
+                    <p className="text-[9px] text-[var(--text-faint)] font-bold tracking-[0.2em]">
                       TEACHERS
                     </p>
                     <div className="space-y-2">
                       <div className="flex justify-between items-center">
-                        <span className="text-[11px] font-bold text-gray-800">
+                        <span className="text-[11px] font-bold text-[var(--text-secondary)]">
                           PRESENT
                         </span>
                         <span className="text-sm font-bold text-[#22C55E] flex items-center gap-1">
@@ -557,7 +573,7 @@ const Addashboard = () => {
                         </span>
                       </div>
                       <div className="flex justify-between items-center">
-                        <span className="text-[11px] font-bold text-gray-800">
+                        <span className="text-[11px] font-bold text-[var(--text-secondary)]">
                           ABSENT
                         </span>
                         <span className="text-sm font-bold text-[#EF4444] flex items-center gap-1">
@@ -568,7 +584,7 @@ const Addashboard = () => {
                     </div>
                   </div>
                   <div className="w-[60%] pl-5 flex h-full justify-between items-end pb-2">
-                    <div className="flex flex-col justify-between h-[60px] text-[8px] font-bold text-gray-400 mb-[14px]">
+                    <div className="flex flex-col justify-between h-[60px] text-[8px] font-bold text-[var(--text-faint)] mb-[14px]">
                       <span className="leading-none text-right w-5">100%</span>
                       <span className="leading-none text-right w-5">60%</span>
                     </div>
@@ -579,17 +595,17 @@ const Addashboard = () => {
                             key={"teacher-" + idx}
                             className="flex flex-col items-center gap-1"
                           >
-                            <div className="text-[6px] font-bold text-gray-500 h-[8px]">
+                            <div className="text-[6px] font-bold text-[var(--text-subtle)] h-[8px]">
                               {b.label}
                             </div>
-                            <div className="w-[8px] h-[60px] bg-[#F4F4F5] rounded-sm relative flex items-end">
+                            <div className="w-[8px] h-[60px] bg-[var(--bg-track)] rounded-sm relative flex items-end">
                               <div
-                                className="w-full bg-[#7C3AED] rounded-sm"
+                                className="w-full bg-[var(--bg-bar-fill)] rounded-sm"
                                 style={{ height: `${b.val}%` }}
                               ></div>
                             </div>
                             <span
-                              className={`text-[7px] font-bold mt-1 ${b.val > 0 ? "text-gray-800" : "text-gray-400"}`}
+                              className={`text-[7px] font-bold mt-1 ${b.val > 0 ? "text-[var(--text-secondary)]" : "text-[var(--text-faint)]"}`}
                             >
                               {b.day}
                             </span>
@@ -606,14 +622,14 @@ const Addashboard = () => {
           {/* ROW 2 */}
           <div className="flex gap-5">
             {/* LIVE CLASSES */}
-            <div className="w-[58%] bg-white rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-gray-100 flex flex-col h-[300px] overflow-hidden">
-              <div className="flex bg-[#F8F6FC] rounded-t-xl text-[12px] font-bold text-gray-500 overflow-x-auto no-scrollbar shrink-0">
+            <div className="w-[58%] bg-[var(--bg-card)] rounded-xl shadow-[var(--shadow-card)] border border-[var(--border-card-subtle)] flex flex-col h-[300px] overflow-hidden">
+              <div className="flex bg-[var(--bg-card-muted)] rounded-t-xl text-[12px] font-bold text-[var(--text-subtle)] overflow-x-auto no-scrollbar shrink-0">
                 {["Live Classes", "Notices", "Exam Links", "Competition"].map(
                   (tab, idx, arr) => (
                     <div
                       key={tab}
                       onClick={() => setActiveTab(tab)}
-                      className={`px-6 py-3.5 cursor-pointer text-center w-1/4 transition-colors ${activeTab === tab ? "bg-[#C4B5FD] text-gray-800" : "hover:bg-gray-100"} ${idx !== arr.length - 1 ? "border-r-[2px] border-gray-300" : ""}`}
+                      className={`px-6 py-3.5 cursor-pointer text-center w-1/4 transition-colors ${activeTab === tab ? "bg-[var(--bg-tab-violet)] text-[var(--text-secondary)]" : "hover:bg-[var(--bg-table-row-hover)]"} ${idx !== arr.length - 1 ? "border-r-[2px] border-[var(--border-input)]" : ""}`}
                     >
                       {tab}
                     </div>
@@ -625,16 +641,16 @@ const Addashboard = () => {
                   tabData.map((item, idx) => (
                     <div
                       key={idx}
-                      className="flex justify-between items-center py-2.5 border-b border-gray-100 px-2 last:border-0 hover:bg-gray-50 rounded"
+                      className="flex justify-between items-center py-2.5 border-b border-[var(--border-card-subtle)] px-2 last:border-0 hover:bg-[var(--bg-table-row-hover)] rounded"
                     >
-                      <span className="font-bold text-sm text-black w-24 shrink-0 truncate">
+                      <span className="font-bold text-sm text-[var(--text-primary)] w-24 shrink-0 truncate">
                         {item.title || `${activeTab.split(" ")[0]} ${idx + 1}`}
                       </span>
                       <a
                         href={item.link ? (item.link.startsWith("http") ? item.link : `https://${item.link}`) : "#"}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 text-center text-blue-500 text-[11px] font-medium hover:underline px-4 truncate"
+                        className="flex-1 text-center text-[var(--text-link)] text-[11px] font-medium hover:underline px-4 truncate"
                       >
                         {item.link || item.message || "View Details"}
                       </a>
@@ -642,14 +658,14 @@ const Addashboard = () => {
                         href={item.link ? (item.link.startsWith("http") ? item.link : `https://${item.link}`) : "#"}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="bg-[#586734] text-white px-5 py-1.5 rounded-md text-xs font-bold shadow-sm hover:opacity-90 shrink-0 w-24 text-center block"
+                        className="bg-[var(--bg-brand)] text-white px-5 py-1.5 rounded-md text-xs font-bold shadow-sm hover:opacity-90 shrink-0 w-24 text-center block"
                       >
                         {activeTab === "Live Classes" ? "Join Now" : "View"}
                       </a>
                     </div>
                   ))
                 ) : (
-                  <div className="text-center text-xs text-gray-400 mt-10">
+                  <div className="text-center text-xs text-[var(--text-faint)] mt-10">
                     No data available.
                   </div>
                 )}
@@ -657,18 +673,18 @@ const Addashboard = () => {
             </div>
 
             {/* SALARY OVERVIEW & UNPAID */}
-            <div className="w-[42%] bg-white rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-gray-100 flex flex-col h-[300px] overflow-hidden">
-              <div className="flex bg-[#F8F6FC] rounded-t-xl border-b border-gray-50 shrink-0">
-                <div className="w-1/2 px-5 py-3.5 text-sm font-bold text-gray-600 border-r border-[#EAE2FA]">
+            <div className="w-[42%] bg-[var(--bg-card)] rounded-xl shadow-[var(--shadow-card)] border border-[var(--border-card-subtle)] flex flex-col h-[300px] overflow-hidden">
+              <div className="flex bg-[var(--bg-card-muted)] rounded-t-xl border-b border-[var(--border-card-subtle)] shrink-0">
+                <div className="w-1/2 px-5 py-3.5 text-sm font-bold text-[var(--text-muted)] border-r border-[var(--border-lavender)]">
                   Salary Overview
                 </div>
-                <div className="w-1/2 px-5 py-3.5 text-sm font-bold text-gray-600">
+                <div className="w-1/2 px-5 py-3.5 text-sm font-bold text-[var(--text-muted)]">
                   Unpaid Teachers
                 </div>
               </div>
               <div className="flex flex-1 p-5 overflow-hidden">
-                <div className="w-[45%] flex flex-col justify-between items-center border-r border-gray-100 pr-5 shrink-0">
-                  <h3 className="text-[11px] font-bold w-full text-left text-black">
+                <div className="w-[45%] flex flex-col justify-between items-center border-r border-[var(--border-card-subtle)] pr-5 shrink-0">
+                  <h3 className="text-[11px] font-bold w-full text-left text-[var(--text-primary)]">
                     Paid & Dues Chart
                   </h3>
                   <div className="w-[110px] h-[110px] my-auto relative flex justify-center items-center">
@@ -682,17 +698,17 @@ const Addashboard = () => {
                     />
                   </div>
                   <div className="flex justify-between w-full text-[9px] font-bold px-1 mt-2">
-                    <span className="flex items-center gap-1.5 text-gray-800">
+                    <span className="flex items-center gap-1.5 text-[var(--text-secondary)]">
                       <span className="w-2 h-2 rounded-full bg-[#FF0000]"></span>{" "}
                       PAID{" "}
-                      <span className="text-gray-400 font-normal">
+                      <span className="text-[var(--text-faint)] font-normal">
                         {paidPercent}%
                       </span>
                     </span>
-                    <span className="flex items-center gap-1.5 text-gray-800">
+                    <span className="flex items-center gap-1.5 text-[var(--text-secondary)]">
                       <span className="w-2 h-2 rounded-full bg-[#22C55E]"></span>{" "}
                       DUES{" "}
-                      <span className="text-gray-400 font-normal">
+                      <span className="text-[var(--text-faint)] font-normal">
                         {duesPercent}%
                       </span>
                     </span>
@@ -703,18 +719,18 @@ const Addashboard = () => {
                     unpaidTeachers.map((t) => (
                       <div
                         key={t.id || t.name}
-                        className="flex justify-between items-center bg-[#FDFDFD] rounded-md px-3 py-1.5 border border-gray-100 hover:bg-gray-50 shrink-0"
+                        className="flex justify-between items-center bg-[var(--bg-card-subtle)] rounded-md px-3 py-1.5 border border-[var(--border-card-subtle)] hover:bg-[var(--bg-table-row-hover)] shrink-0"
                       >
-                        <span className="text-[10px] font-bold text-gray-700 truncate pr-2">
+                        <span className="text-[10px] font-bold text-[var(--text-body)] truncate pr-2">
                           {t.name}
                         </span>
                         <div className="flex gap-1.5">
-                          <button className="bg-[#FEE2E2] text-[#EF4444] p-1.5 rounded-md hover:bg-red-200">
+                          <button className="bg-[var(--bg-danger-soft)] text-[var(--text-danger)] p-1.5 rounded-md hover:opacity-80">
                             <FaFileInvoice size={10} />
                           </button>
                           <button
                             onClick={() => handleMarkPaid(t.id)}
-                            className="bg-[#DCFCE7] text-[#22C55E] p-1.5 rounded-md hover:bg-green-200 transition-colors"
+                            className="bg-[var(--bg-success-soft)] text-[var(--text-success)] p-1.5 rounded-md hover:opacity-80 transition-colors"
                           >
                             <FaMoneyBillWave size={10} />
                           </button>
@@ -722,7 +738,7 @@ const Addashboard = () => {
                       </div>
                     ))
                   ) : (
-                    <div className="text-center text-xs text-gray-400 mt-5">
+                    <div className="text-center text-xs text-[var(--text-faint)] mt-5">
                       No unpaid teachers.
                     </div>
                   )}
@@ -734,17 +750,17 @@ const Addashboard = () => {
           {/* ROW 3 */}
           <div className="flex gap-5">
             {/* FEE ANALYTICS */}
-            <div className="w-[66%] bg-white rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-gray-100 flex flex-col overflow-hidden h-[300px]">
-              <div className="bg-[#F8F6FC] px-5 py-3 flex justify-between items-center border-b border-gray-50 shrink-0">
+            <div className="w-[66%] bg-[var(--bg-card)] rounded-xl shadow-[var(--shadow-card)] border border-[var(--border-card-subtle)] flex flex-col overflow-hidden h-[300px]">
+              <div className="bg-[var(--bg-card-muted)] px-5 py-3 flex justify-between items-center border-b border-[var(--border-card-subtle)] shrink-0">
                 <div className="flex items-center gap-4">
-                  <h2 className="text-sm font-bold text-gray-600">
+                  <h2 className="text-sm font-bold text-[var(--text-muted)]">
                     Fee Analytics
                   </h2>
                   <div className="flex items-center gap-2">
                     <select
                       value={feeStatus}
                       onChange={(e) => setFeeStatus(e.target.value)}
-                      className="border border-gray-200 rounded bg-white text-gray-500 text-[10px] px-2 py-1 outline-none shadow-sm cursor-pointer"
+                      className="border border-[var(--border-card)] rounded bg-[var(--bg-input-card)] text-[var(--text-subtle)] text-[10px] px-2 py-1 outline-none shadow-sm cursor-pointer"
                     >
                       <option value="paid">Paid</option>
                       <option value="unpaid">Unpaid</option>
@@ -752,7 +768,7 @@ const Addashboard = () => {
                     <select
                       value={feeMonth}
                       onChange={(e) => setFeeMonth(e.target.value)}
-                      className="border border-gray-200 rounded bg-white text-gray-500 text-[10px] px-2 py-1 outline-none shadow-sm cursor-pointer"
+                      className="border border-[var(--border-card)] rounded bg-[var(--bg-input-card)] text-[var(--text-subtle)] text-[10px] px-2 py-1 outline-none shadow-sm cursor-pointer"
                     >
                       <option value="">Month</option>
                       {allLabels.map((m) => (
@@ -763,12 +779,12 @@ const Addashboard = () => {
                     </select>
                   </div>
                 </div>
-                <span className="text-[#586734] font-bold text-[15px] tracking-wide">
+                <span className="text-[var(--text-brand-alt)] font-bold text-[15px] tracking-wide">
                   ₹{feeTotalAmount.toLocaleString()}
                 </span>
               </div>
               <div className="flex flex-col flex-1 overflow-hidden">
-                <div className="bg-[#F3F4F6] flex items-center text-[9px] font-bold text-gray-600 uppercase tracking-wider px-5 py-2.5 shrink-0">
+                <div className="bg-[var(--bg-table-header-soft)] flex items-center text-[9px] font-bold text-[var(--text-table-header-soft)] uppercase tracking-wider px-5 py-2.5 shrink-0">
                   <div className="w-[28%] pl-2">Student Name</div>
                   <div className="w-[20%]">Class</div>
                   <div className="w-[20%]">Time</div>
@@ -780,24 +796,24 @@ const Addashboard = () => {
                     feeData.map((r, i) => (
                       <div
                         key={`fee-${i}`}
-                        className="flex items-center px-5 py-3.5 border-b border-gray-50 text-[11px] hover:bg-gray-50"
+                        className="flex items-center px-5 py-3.5 border-b border-[var(--border-card-subtle)] text-[11px] hover:bg-[var(--bg-table-row-hover)]"
                       >
-                        <div className="w-[28%] font-semibold text-black pl-2 truncate pr-2">
+                        <div className="w-[28%] font-semibold text-[var(--text-primary)] pl-2 truncate pr-2">
                           {r.student_name}
                         </div>
-                        <div className="w-[20%] text-gray-600 truncate pr-2">
+                        <div className="w-[20%] text-[var(--text-muted)] truncate pr-2">
                           {r.class}
                         </div>
-                        <div className="w-[20%] text-gray-600">{r.time}</div>
-                        <div className="w-[17%] text-gray-800 font-medium">
+                        <div className="w-[20%] text-[var(--text-muted)]">{r.time}</div>
+                        <div className="w-[17%] text-[var(--text-secondary)] font-medium">
                           ₹{parseInt(r.amount).toLocaleString()}
                         </div>
                         <div className="w-[15%] flex justify-center">
                           <span
                             className={`px-3.5 py-1 rounded-full font-bold shadow-sm text-[9px] ${
                               r.status.toLowerCase() === "paid"
-                                ? "bg-[#DCFCE7] text-[#22C55E]"
-                                : "bg-[#FEE2E2] text-[#EF4444]"
+                                ? "bg-[var(--bg-success-soft)] text-[var(--text-success)]"
+                                : "bg-[var(--bg-danger-soft)] text-[var(--text-danger)]"
                             }`}
                           >
                             {r.status}
@@ -806,7 +822,7 @@ const Addashboard = () => {
                       </div>
                     ))
                   ) : (
-                    <div className="text-center text-xs text-gray-400 mt-10">
+                    <div className="text-center text-xs text-[var(--text-faint)] mt-10">
                       No fee records found.
                     </div>
                   )}
@@ -815,12 +831,12 @@ const Addashboard = () => {
             </div>
 
             {/* APPROVALS */}
-            <div className="w-[34%] bg-white rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-gray-100 flex flex-col overflow-hidden h-[300px]">
-              <div className="bg-[#F8F6FC] px-5 border-b border-gray-50 h-[48px] flex items-center shrink-0">
-                <h2 className="text-sm font-bold text-gray-600">Approvals</h2>
+            <div className="w-[34%] bg-[var(--bg-card)] rounded-xl shadow-[var(--shadow-card)] border border-[var(--border-card-subtle)] flex flex-col overflow-hidden h-[300px]">
+              <div className="bg-[var(--bg-card-muted)] px-5 border-b border-[var(--border-card-subtle)] h-[48px] flex items-center shrink-0">
+                <h2 className="text-sm font-bold text-[var(--text-muted)]">Approvals</h2>
               </div>
               <div className="flex flex-col flex-1 overflow-hidden">
-                <div className="bg-[#F3F4F6] flex items-center text-[9px] font-bold text-gray-600 uppercase tracking-wider px-5 py-2.5 shrink-0">
+                <div className="bg-[var(--bg-table-header-soft)] flex items-center text-[9px] font-bold text-[var(--text-table-header-soft)] uppercase tracking-wider px-5 py-2.5 shrink-0">
                   <div className="flex-1 pl-2">Student Name</div>
                   <div className="w-20 text-center">Status</div>
                 </div>
@@ -829,23 +845,23 @@ const Addashboard = () => {
                     approvalsData.map((r, i) => (
                       <div
                         key={r.id || i}
-                        className="flex items-center px-5 py-3.5 border-b border-gray-50 text-[11px] hover:bg-gray-50"
+                        className="flex items-center px-5 py-3.5 border-b border-[var(--border-card-subtle)] text-[11px] hover:bg-[var(--bg-table-row-hover)]"
                       >
-                        <div className="flex-1 font-semibold text-black pl-2 truncate pr-2">
+                        <div className="flex-1 font-semibold text-[var(--text-primary)] pl-2 truncate pr-2">
                           {r.student_name}
                         </div>
                         <div className="w-20 flex justify-center">
                           <button
                             onClick={() => setSelectedApproval(r)}
-                            className="border border-gray-200 bg-white text-gray-600 rounded px-2.5 py-1 flex items-center gap-1.5 text-[9px] shadow-sm hover:bg-gray-50 font-bold transition-colors"
+                            className="border border-[var(--border-card)] bg-[var(--bg-card)] text-[var(--text-muted)] rounded px-2.5 py-1 flex items-center gap-1.5 text-[9px] shadow-sm hover:bg-[var(--bg-table-row-hover)] font-bold transition-colors"
                           >
-                            <FaEye size={10} className="text-gray-400" /> View
+                            <FaEye size={10} className="text-[var(--text-faint)]" /> View
                           </button>
                         </div>
                       </div>
                     ))
                   ) : (
-                    <div className="text-center text-xs text-gray-400 mt-10">
+                    <div className="text-center text-xs text-[var(--text-faint)] mt-10">
                       No approvals pending.
                     </div>
                   )}
@@ -858,13 +874,13 @@ const Addashboard = () => {
 
       {/* APPROVAL OVERLAY */}
       {selectedApproval && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-          <div className="bg-white rounded-xl shadow-xl w-[90%] max-w-[450px] overflow-hidden flex flex-col">
-            <div className="px-5 py-4 border-b border-gray-100 flex justify-between items-center bg-[#F8F6FC]">
-              <h3 className="font-bold text-gray-700">Approval Details</h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--bg-modal-overlay)] backdrop-blur-sm">
+          <div className="bg-[var(--bg-modal)] rounded-xl shadow-[var(--shadow-modal)] border border-[var(--border-modal)] w-[90%] max-w-[450px] overflow-hidden flex flex-col">
+            <div className="px-5 py-4 border-b border-[var(--border-card-subtle)] flex justify-between items-center bg-[var(--bg-modal-header)]">
+              <h3 className="font-bold text-[var(--text-body)]">Approval Details</h3>
               <button
                 onClick={() => setSelectedApproval(null)}
-                className="text-gray-400 hover:text-gray-600 font-bold text-xl leading-none"
+                className="text-[var(--text-faint)] hover:text-[var(--text-muted)] font-bold text-xl leading-none"
               >
                 &times;
               </button>
@@ -872,13 +888,13 @@ const Addashboard = () => {
 
             <div className="p-5 flex flex-col gap-4">
               <div className="flex justify-between items-center text-sm">
-                <span className="text-gray-500">Student Name:</span>
-                <span className="font-bold text-black">
+                <span className="text-[var(--text-subtle)]">Student Name:</span>
+                <span className="font-bold text-[var(--text-primary)]">
                   {selectedApproval.student_name}
                 </span>
               </div>
 
-              <div className="w-full h-[250px] bg-gray-100 rounded-lg flex flex-col items-center justify-center border border-dashed border-gray-300 relative overflow-hidden">
+              <div className="w-full h-[250px] bg-[var(--bg-input-subtle)] rounded-lg flex flex-col items-center justify-center border border-dashed border-[var(--border-input)] relative overflow-hidden">
                 {/* Fallback layout if specific file URL isn't defined explicitly */}
                 {selectedApproval.file_url ? (
                   <img
@@ -888,8 +904,8 @@ const Addashboard = () => {
                   />
                 ) : (
                   <>
-                    <FaFileInvoice className="text-gray-300 text-5xl mb-2" />
-                    <span className="text-xs text-gray-400 font-medium">
+                    <FaFileInvoice className="text-[var(--text-faint)] text-5xl mb-2" />
+                    <span className="text-xs text-[var(--text-faint)] font-medium">
                       Payment Screenshot
                     </span>
                   </>
@@ -897,10 +913,10 @@ const Addashboard = () => {
               </div>
             </div>
 
-            <div className="px-5 py-4 bg-gray-50 border-t border-gray-100 flex gap-4">
+            <div className="px-5 py-4 bg-[var(--bg-modal-footer)] border-t border-[var(--border-card-subtle)] flex gap-4">
               <button
                 onClick={() => handleApprovalAction("decline")}
-                className="flex-1 bg-white border border-red-500 text-red-500 font-bold py-2 rounded shadow-sm hover:bg-red-50 transition-colors"
+                className="flex-1 bg-[var(--bg-card)] border border-red-500 text-red-500 font-bold py-2 rounded shadow-sm hover:bg-[var(--bg-danger-soft)] transition-colors"
               >
                 DECLINE
               </button>

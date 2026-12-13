@@ -9,6 +9,7 @@ import Bug from "../assets/Bug.png";
 import Calender from "../assets/Calendar.png";
 import Fee from "../assets/Fee.png";
 import Customer from "../assets/Customer.png";
+import { THEME_STORAGE_KEY } from "../Context/ThemeContext";
 
 const TSidemenu = () => {
   const navigate = useNavigate();
@@ -17,7 +18,11 @@ const TSidemenu = () => {
   const [checkInOpen, setCheckInOpen] = useState(false);
 
   const HandleLogout = () => {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
     localStorage.clear();
+    if (savedTheme) {
+      localStorage.setItem(THEME_STORAGE_KEY, savedTheme);
+    }
     sessionStorage.clear();
     navigate("/");
   };
@@ -25,7 +30,7 @@ const TSidemenu = () => {
   return (
     <>
       {/* ====== Desktop Sidebar ====== */}
-      <div className="hidden sm:flex w-[270px] text-white bg-[#586734] flex-col h-screen sticky top-0">
+      <div className="hidden sm:flex w-[270px] text-[var(--text-sidebar)] bg-[var(--bg-sidebar)] flex-col h-screen sticky top-0">
         <div className="flex-1 overflow-y-auto">
           <NavItem img={<img src="/dashboard.svg" alt="" className="h-7 w-7 mr-2 ml-1.5" />} label="Dashboard" to="/teacher" />
           <NavItem
@@ -53,14 +58,14 @@ const TSidemenu = () => {
             href="https://wa.me/919564259749?text=Hello%20I%20need%20support"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-[15px] w-full bg-[#F2F2DF] text-[#586734] py-2 px-3 rounded-[5px] cursor-pointer font-semibold"
+            className="flex items-center gap-[15px] w-full bg-[var(--bg-sidebar-btn)] text-[var(--text-sidebar-btn)] py-2 px-3 rounded-[5px] cursor-pointer font-semibold"
           >
             <img src={Customer} alt="" className="w-6 h-6" />
             Customer Support 
           </a>
           <button
             onClick={HandleLogout}
-            className="flex items-center gap-[15px] w-full bg-[#F2F2DF] text-[#586734] py-2 px-3 rounded-[5px] cursor-pointer font-semibold"
+            className="flex items-center gap-[15px] w-full bg-[var(--bg-sidebar-btn)] text-[var(--text-sidebar-btn)] py-2 px-3 rounded-[5px] cursor-pointer font-semibold"
           >
             <FaSignOutAlt className="h-6 w-6" /> Log Out
           </button>
@@ -68,7 +73,7 @@ const TSidemenu = () => {
       </div>
 
       {/* ====== Mobile Sidebar (Android layout) ====== */}
-      <div className="sm:hidden font-[Poppins] sticky top-0 left-0 w-[65px] bg-[#586734] h-screen flex flex-col items-center justify-between py-4">
+      <div className="sm:hidden font-[Poppins] sticky top-0 left-0 w-[65px] bg-[var(--bg-sidebar)] h-screen flex flex-col items-center justify-between py-4">
         <div className="flex flex-col w-full">
           
           <MobileIcon to="/teacher" img={<img src="/dashboard.svg" alt="" className="h-[50px] w-[50px]" />} label="Dashboard" />
@@ -111,13 +116,12 @@ const NavItem = ({ img, label, to }) => {
   return (
     <Link
       to={to}
-      className={`flex items-center gap-[15px] pl-[23px] cursor-pointer border-b border-[#F0EADC]
-        ${isActive ? "bg-[#7c8b4f]" : "hover:bg-[#7c8b4f]"}`}
+      className={`flex items-center gap-[15px] pl-[23px] cursor-pointer border-b border-[var(--border-sidebar)]
+        ${isActive ? "bg-[var(--bg-sidebar-active)]" : "hover:bg-[var(--bg-sidebar-hover)]"}`}
     >
       {typeof img === "string" ? <img src={img} alt={label} className="h-10 w-10" /> : img}
       <span
-        className={`text-base font-semibold font-['Poppins'] py-[21px] capitalize
-          ${isActive ? "text-white" : "text-white"}`}
+        className={`text-base font-semibold font-['Poppins'] py-[21px] capitalize text-[var(--text-sidebar)]`}
       >
         {label}
       </span>
@@ -130,11 +134,11 @@ const MobileIcon = ({ img, to, label }) => {
   const isActive = location.pathname === to;
 
   return (
-    <div className="w-full flex justify-center border-b border-[#F0EADC] py-2 border-opacity-50">
+    <div className="w-full flex justify-center border-b border-[var(--border-sidebar)] py-2 border-opacity-50">
       <Link
         to={to}
         className={`flex flex-col items-center justify-center w-[60px] h-[70px] transition-all p-1
-          ${isActive ? "bg-[#7c8b4f] rounded-lg" : ""}`}
+          ${isActive ? "bg-[var(--bg-sidebar-active)] rounded-lg" : ""}`}
       >
        {typeof img === "string" ? (
   <img

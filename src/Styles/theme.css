@@ -1,0 +1,390 @@
+/* ==========================================================================
+   EduVilla Centralized Theme System
+   Edit this single file to customize the entire application's Light & Dark
+   color palette (Admin, Teacher, Student portals, Auth, and shared UI).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* App & Page Backgrounds */
+  --bg-app: #f0eadc;
+  --bg-app-alt: #ebe5d9;
+  --bg-app-warm: #f5eddd;
+  --bg-login-panel: #e0d4b8;
+  --bg-page-shell: #ffffff;
+
+  /* Cards & Elevated Surfaces */
+  --bg-card: #ffffff;
+  --bg-card-subtle: #fdfdfd;
+  --bg-card-muted: #f8f6fc;
+  --bg-card-soft: #f5edfd;
+  --bg-card-soft-hover: #eae0f5;
+  --bg-card-lavender: #f7f2ff;
+  --bg-card-sage-light: #d2dcbe;
+  --bg-card-sage-soft: #d1dac0;
+  --bg-card-sage-bar: #d3dabe;
+  --bg-card-sage-header: #c8d1b7;
+  --bg-card-olive-soft: #bcc79e;
+  --bg-card-neutral: #f0f0f0;
+  --bg-elevated: #ffffff;
+
+  /* Brand & Sidebar */
+  --bg-brand: #586734;
+  --bg-brand-strong: #576238;
+  --bg-brand-hover: #4a572c;
+  --bg-brand-hover-alt: #4b582e;
+  --bg-brand-muted: #5f6b45;
+  --bg-brand-muted-hover: #4d5738;
+  --bg-brand-soft: #f4f6f0;
+
+  --bg-sidebar: #586734;
+  --bg-sidebar-active: #7c8b4f;
+  --bg-sidebar-hover: #7c8b4f;
+  --text-sidebar: #ffffff;
+  --text-sidebar-active: #1f2937;
+  --text-sidebar-muted: #d1cfcf;
+  --border-sidebar: #f0eadc;
+  --bg-sidebar-btn: #f2f2df;
+  --text-sidebar-btn: #586734;
+
+  /* Text Hierarchy */
+  --text-primary: #000000;
+  --text-secondary: #1f2937;
+  --text-body: #374151;
+  --text-muted: #4b5563;
+  --text-subtle: #6b7280;
+  --text-faint: #9ca3af;
+  --text-brand: #576238;
+  --text-brand-alt: #586734;
+  --text-warm-accent: #cf8852;
+  --text-link: #007bff;
+  --text-on-brand: #ffffff;
+
+  /* Borders & Dividers */
+  --border-primary: #cac8b3;
+  --border-secondary: #d5d0b5;
+  --border-divider: #a3a68a;
+  --border-divider-subtle: #d6d0c0;
+  --border-divider-warm: #a09c92;
+  --border-brand: #576238;
+  --border-card: #e5e7eb;
+  --border-card-subtle: #f3f4f6;
+  --border-card-strong: #9ca3af;
+  --border-sage: #b6b79e;
+  --border-lavender: #eae2fa;
+  --border-dark: #000000;
+
+  /* Inputs, Selects & Dropdowns */
+  --bg-input: #e5e5e5;
+  --bg-input-card: #ffffff;
+  --bg-input-sage: #d3dabe;
+  --bg-input-subtle: #f9fafb;
+  --border-input: #d1d5db;
+  --text-input: #000000;
+  --placeholder-input: #9ca3af;
+  --bg-dropdown: #ffffff;
+  --bg-dropdown-hover: #f3f4f6;
+  --text-dropdown: #111827;
+
+  /* Tables */
+  --bg-table: #ffffff;
+  --bg-table-header: #576238;
+  --bg-table-header-soft: #f3f4f6;
+  --text-table-header: #ffffff;
+  --text-table-header-soft: #4b5563;
+  --bg-table-row: #ffffff;
+  --bg-table-row-alt: #f9f7ed;
+  --bg-table-row-hover: #f9fafb;
+  --border-table: #cac8b3;
+
+  /* Modals & Overlays */
+  --bg-modal: #ffffff;
+  --bg-modal-warm: #f0eadc;
+  --bg-modal-header: #f8f6fc;
+  --bg-modal-footer: #f9fafb;
+  --bg-modal-overlay: rgba(0, 0, 0, 0.5);
+  --border-modal: #e5e7eb;
+
+  /* Tabs, Buttons & Interactive Pills */
+  --bg-tab-purple-active: #d6c1f2;
+  --bg-tab-purple-strong: #a471e2;
+  --bg-tab-violet: #c4b5fd;
+  --bg-tab-lavender: #d0b2ff;
+  --bg-tab-slate-active: #7c85a3;
+  --bg-tab-slate-hover: #68708c;
+  --bg-tab-slate-inactive: #c5cbe0;
+
+  --bg-btn-primary: #005596;
+  --bg-btn-primary-hover: #004080;
+  --bg-btn-blue: #0a5699;
+  --bg-btn-blue-hover: #08467d;
+  --bg-btn-disabled: #d1d1d1;
+  --text-btn-disabled: #919191;
+
+  --bg-pill-gold: #ffd95d;
+  --text-pill-gold: #000000;
+  --border-pill-gold: #fbdd7c;
+
+  /* Status, Badges & KPI Cards */
+  --bg-present: #ace184;
+  --text-present: #49b029;
+  --bg-absent: #ff6669;
+  --text-absent: #990003;
+  --bg-absent-hover: #a97879;
+  --bg-neutral-badge: #cccccc;
+  --text-neutral-badge: #666666;
+
+  --bg-success-soft: #dcfce7;
+  --text-success: #22c55e;
+  --bg-danger-soft: #fee2e2;
+  --text-danger: #ef4444;
+  --bg-info-soft: #dbeafe;
+  --text-info: #2563eb;
+  --bg-purple-soft: #f3e8ff;
+  --text-purple: #7c3aed;
+
+  --bg-kpi-blue: #99d3ff;
+  --text-kpi-blue: #075985;
+  --bg-kpi-red: #fac1c1;
+  --text-kpi-red: #991b1b;
+
+  --bg-track: #f4f4f5;
+  --bg-bar-fill: #7c3aed;
+
+  /* Charts */
+  --chart-grid: #f3f4f6;
+  --chart-tick: #9ca3af;
+  --chart-bar: #586734;
+  --chart-line: #fbbf24;
+  --chart-point-border: #000000;
+
+  /* Skeletons */
+  --bg-skeleton-card: #ffffff;
+  --bg-skeleton-bar: #e5e7eb;
+  --bg-skeleton-surface: #111827;
+  --shimmer-highlight: rgba(255, 255, 255, 0.35);
+
+  /* Theme Toggle Button */
+  --bg-toggle: #ffffff;
+  --bg-toggle-hover: #e4dac8;
+  --border-toggle: #cac8b3;
+  --text-toggle: #576238;
+
+  /* Shadows */
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
+  --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================================================
+   Dark Theme Overrides
+   ========================================================================== */
+:root.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* App & Page Backgrounds */
+  --bg-app: #121410;
+  --bg-app-alt: #141712;
+  --bg-app-warm: #151813;
+  --bg-login-panel: #1b1f17;
+  --bg-page-shell: #121410;
+
+  /* Cards & Elevated Surfaces */
+  --bg-card: #1c2019;
+  --bg-card-subtle: #22271e;
+  --bg-card-muted: #242230;
+  --bg-card-soft: #262235;
+  --bg-card-soft-hover: #322c46;
+  --bg-card-lavender: #252232;
+  --bg-card-sage-light: #2b3321;
+  --bg-card-sage-soft: #29311f;
+  --bg-card-sage-bar: #2a3220;
+  --bg-card-sage-header: #2d3622;
+  --bg-card-olive-soft: #313b24;
+  --bg-card-neutral: #232720;
+  --bg-elevated: #232820;
+
+  /* Brand & Sidebar */
+  --bg-brand: #4d5c2b;
+  --bg-brand-strong: #465427;
+  --bg-brand-hover: #5e7035;
+  --bg-brand-hover-alt: #5a6c32;
+  --bg-brand-muted: #536139;
+  --bg-brand-muted-hover: #627244;
+  --bg-brand-soft: #252b1e;
+
+  --bg-sidebar: #1f2616;
+  --bg-sidebar-active: #3c4a26;
+  --bg-sidebar-hover: #323e20;
+  --text-sidebar: #f3f1eb;
+  --text-sidebar-active: #e2e8cf;
+  --text-sidebar-muted: #a6b096;
+  --border-sidebar: #323a29;
+  --bg-sidebar-btn: #2d3622;
+  --text-sidebar-btn: #dce6c8;
+
+  /* Text Hierarchy */
+  --text-primary: #f3f1eb;
+  --text-secondary: #e2dfd6;
+  --text-body: #d1cdc2;
+  --text-muted: #b0aca0;
+  --text-subtle: #969286;
+  --text-faint: #7d796e;
+  --text-brand: #adc474;
+  --text-brand-alt: #b4cb7a;
+  --text-warm-accent: #e8a46e;
+  --text-link: #60a5fa;
+  --text-on-brand: #ffffff;
+
+  /* Borders & Dividers */
+  --border-primary: #343a2d;
+  --border-secondary: #3b4233;
+  --border-divider: #3e4535;
+  --border-divider-subtle: #2f3428;
+  --border-divider-warm: #424839;
+  --border-brand: #6c8042;
+  --border-card: #2d3227;
+  --border-card-subtle: #252a20;
+  --border-card-strong: #434a3a;
+  --border-sage: #4a5438;
+  --border-lavender: #39344c;
+  --border-dark: #4c5342;
+
+  /* Inputs, Selects & Dropdowns */
+  --bg-input: #252a21;
+  --bg-input-card: #22271e;
+  --bg-input-sage: #2b3321;
+  --bg-input-subtle: #20241c;
+  --border-input: #434a3a;
+  --text-input: #f3f1eb;
+  --placeholder-input: #8b877c;
+  --bg-dropdown: #232820;
+  --bg-dropdown-hover: #30372b;
+  --text-dropdown: #f3f1eb;
+
+  /* Tables */
+  --bg-table: #1c2019;
+  --bg-table-header: #384423;
+  --bg-table-header-soft: #252a20;
+  --text-table-header: #f3f1eb;
+  --text-table-header-soft: #c7c3b7;
+  --bg-table-row: #1c2019;
+  --bg-table-row-alt: #22271f;
+  --bg-table-row-hover: #292f25;
+  --border-table: #343a2d;
+
+  /* Modals & Overlays */
+  --bg-modal: #1e221b;
+  --bg-modal-warm: #1a1e17;
+  --bg-modal-header: #252232;
+  --bg-modal-footer: #232820;
+  --bg-modal-overlay: rgba(0, 0, 0, 0.72);
+  --border-modal: #343a2d;
+
+  /* Tabs, Buttons & Interactive Pills */
+  --bg-tab-purple-active: #574185;
+  --bg-tab-purple-strong: #6b46a8;
+  --bg-tab-violet: #4c3b75;
+  --bg-tab-lavender: #5b438f;
+  --bg-tab-slate-active: #56607d;
+  --bg-tab-slate-hover: #647091;
+  --bg-tab-slate-inactive: #31374a;
+
+  --bg-btn-primary: #1368b0;
+  --bg-btn-primary-hover: #1a79c9;
+  --bg-btn-blue: #1368b0;
+  --bg-btn-blue-hover: #1a79c9;
+  --bg-btn-disabled: #2d3129;
+  --text-btn-disabled: #7d8177;
+
+  --bg-pill-gold: #d9b23d;
+  --text-pill-gold: #15140f;
+  --border-pill-gold: #b8942d;
+
+  /* Status, Badges & KPI Cards */
+  --bg-present: #1f3b1e;
+  --text-present: #7ee787;
+  --bg-absent: #451c1f;
+  --text-absent: #ff8b8e;
+  --bg-absent-hover: #5e272b;
+  --bg-neutral-badge: #2c3028;
+  --text-neutral-badge: #a4a89d;
+
+  --bg-success-soft: #173321;
+  --text-success: #4ade80;
+  --bg-danger-soft: #3d1b1d;
+  --text-danger: #f87171;
+  --bg-info-soft: #192d46;
+  --text-info: #60a5fa;
+  --bg-purple-soft: #2e2348;
+  --text-purple: #c4b5fd;
+
+  --bg-kpi-blue: #1a3752;
+  --text-kpi-blue: #93c5fd;
+  --bg-kpi-red: #451f23;
+  --text-kpi-red: #fca5a5;
+
+  --bg-track: #2b3027;
+  --bg-bar-fill: #8b5cf6;
+
+  /* Charts */
+  --chart-grid: #2c3127;
+  --chart-tick: #9c988c;
+  --chart-bar: #849c4f;
+  --chart-line: #fbbf24;
+  --chart-point-border: #f3f1eb;
+
+  /* Skeletons */
+  --bg-skeleton-card: #1c2019;
+  --bg-skeleton-bar: #2d3228;
+  --bg-skeleton-surface: #181c15;
+  --shimmer-highlight: rgba(255, 255, 255, 0.08);
+
+  /* Theme Toggle Button */
+  --bg-toggle: #232820;
+  --bg-toggle-hover: #30372b;
+  --border-toggle: #3e4535;
+  --text-toggle: #facc15;
+
+  /* Shadows */
+  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-modal: 0 24px 36px -6px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   Global Base & Element Theme Wiring
+   ========================================================================== */
+html,
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+}
+
+input,
+textarea,
+select {
+  color: inherit;
+}
+
+select option {
+  background-color: var(--bg-dropdown);
+  color: var(--text-dropdown);
+}
+
+/* Smooth transition only while actively toggling theme (prevents FOUC & animation interference) */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease, box-shadow 250ms ease !important;
+}
+
+@media print {
+  html,
+  body {
+    background: #f0eadc !important;
+    color: #000000 !important;
+  }
+}
+

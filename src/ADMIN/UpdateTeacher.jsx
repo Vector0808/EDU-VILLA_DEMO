@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
+import ThemeToggle from "../components/ThemeToggle";
 
 const UpdateTeacher = ({ teacherID, onClose }) => {
   console.log("UpdateTeacher component rendered");
@@ -137,20 +138,21 @@ const UpdateTeacher = ({ teacherID, onClose }) => {
   const formContent = (
     <>
       <div className="flex pt-[px] flex-row justify-between items-center mb-[6px]">
-        <h1 className="justify-start text-[#576238] text-4xl font-semibold ">UPDATE TEACHER</h1>
+        <h1 className="justify-start text-[var(--text-brand)] text-4xl font-semibold ">UPDATE TEACHER</h1>
 
         <div className="flex items-center space-x-[15px]">
-          <div className="bg-green-900 text-white w-[40px] h-[40px] rounded-full flex items-center justify-center">
+          {!onClose && <ThemeToggle />}
+          <div className="bg-[var(--bg-brand)] text-white w-[40px] h-[40px] rounded-full flex items-center justify-center">
             👤
           </div>
-          <div className="text-sm">
+          <div className="text-sm text-[var(--text-primary)]">
             <div className="font-semibold">{admininfo?.name}</div>
-            <div className="text-xs">{admininfo?.email}</div>
+            <div className="text-xs text-[var(--text-muted)]">{admininfo?.email}</div>
           </div>
           {onClose && (
             <button
               onClick={onClose}
-              className="text-4xl text-[#576238] hover:text-red-600 ml-4 pb-2"
+              className="text-4xl text-[var(--text-brand)] hover:text-red-600 ml-4 pb-2"
               type="button"
             >
               &times;
@@ -158,7 +160,7 @@ const UpdateTeacher = ({ teacherID, onClose }) => {
           )}
         </div>
       </div>
-      <div className="border-b-2 border-[#576238] -mx-8 mb-[30px]"></div>
+      <div className="border-b-2 border-[var(--border-brand)] -mx-8 mb-[30px]"></div>
       {error && <div className="mb-4 p-2 bg-red-700 text-white">{error}</div>}
 
       <form onSubmit={handleUpdate} className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -215,8 +217,8 @@ const UpdateTeacher = ({ teacherID, onClose }) => {
 
   if (onClose) {
     return (
-      <div className="fixed inset-0 z-[100] flex items-center justify-center bg-blur bg-opacity-50 backdrop-blur-sm">
-        <div className="bg-[#F0EADC] p-8 rounded-2xl w-[90%] max-w-5xl max-h-[90vh] overflow-y-auto shadow-2xl relative overflow-x-hidden">
+      <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--bg-modal-overlay)] backdrop-blur-sm">
+        <div className="bg-[var(--bg-modal-warm)] text-[var(--text-primary)] border border-[var(--border-modal)] p-8 rounded-2xl w-[90%] max-w-5xl max-h-[90vh] overflow-y-auto shadow-[var(--shadow-modal)] relative overflow-x-hidden">
           {formContent}
         </div>
       </div>
@@ -225,10 +227,10 @@ const UpdateTeacher = ({ teacherID, onClose }) => {
 
   return (
     <div className="flex h-screen">
-      <aside className="w-[270px] bg-[#586734]">
+      <aside className="w-[270px] bg-[var(--bg-sidebar)]">
         <ADSidemenu />
       </aside>
-      <main className="flex-1 bg-[#F0EADC] p-4 overflow-auto">
+      <main className="flex-1 bg-[var(--bg-app)] text-[var(--text-primary)] p-4 overflow-auto">
         {formContent}
       </main>
     </div>
@@ -239,7 +241,7 @@ const UpdateTeacher = ({ teacherID, onClose }) => {
 const Input = ({ label, name, value, onChange, type="text", required=false }) => (
   <div className="mb-3">
     <label className="block text-sm font-medium mb-1">{label}{required && <span className="text-red-500">*</span>}</label>
-    <input type={type} name={name} value={value} onChange={onChange} required={required} className="w-full h-12 px-3 border  bg-neutral-200 rounded-[10px]" />
+    <input type={type} name={name} value={value} onChange={onChange} required={required} className="w-full h-12 px-3 border border-[var(--border-input)] bg-[var(--bg-input)] text-[var(--text-input)] rounded-[10px]" />
   </div>
 );
 
@@ -247,7 +249,7 @@ const Input = ({ label, name, value, onChange, type="text", required=false }) =>
 const Select = ({ label, name, value, onChange, options, required=false }) => (
   <div className="mb-3">
     <label className="block text-sm font-medium mb-1">{label}{required && <span className="text-red-500">*</span>}</label>
-    <select name={name} value={value} onChange={onChange} required={required} className="w-full h-12 px-3 border rounded-[10px] bg-neutral-200">
+    <select name={name} value={value} onChange={onChange} required={required} className="w-full h-12 px-3 border border-[var(--border-input)] rounded-[10px] bg-[var(--bg-input)] text-[var(--text-input)]">
       <option value="">Select {label}</option>
       {options.map(opt => <option key={opt} value={opt}>{opt}</option>)}
     </select>

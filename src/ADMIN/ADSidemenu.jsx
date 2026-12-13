@@ -79,7 +79,7 @@ const ADSidemenu = () => {
   };
 
   return (
-    <div className="w-[270px] text-white sticky bg-[#586734] left-0 top-0 h-screen flex flex-col">
+    <div className="w-[270px] text-[var(--text-sidebar)] sticky bg-[var(--bg-sidebar)] left-0 top-0 h-screen flex flex-col">
       {/* Header 
       <div className="border-b-3 h-[62px] border-white flex gap-[8px]">
         <img
@@ -137,12 +137,12 @@ const ADSidemenu = () => {
                   }
                   className="cursor-pointer flex items-center gap-2"
                 >
-                  <span className="text-white">├</span>
-                  <span className="hover:text-[#d1cfcf]">STUDENTS</span>
+                  <span className="text-[var(--text-sidebar)]">├</span>
+                  <span className="hover:text-[var(--text-sidebar-muted)]">STUDENTS</span>
                 </div>
 
                 {classMenu === "students" && (
-                  <div className="ml-6 mt-1 flex flex-col gap-1 text-white text-sm font-normal">
+                  <div className="ml-6 mt-1 flex flex-col gap-1 text-[var(--text-sidebar)] text-sm font-normal">
                     {classes.map((cls) => (
                       <div key={cls}>
                         {/* Class Name (click to toggle sections) */}
@@ -155,7 +155,7 @@ const ADSidemenu = () => {
       fetchSections(cls); // ✅ fetch sections dynamically
     }
   }}
-  className="cursor-pointer hover:text-[#d1cfcf]"
+  className="cursor-pointer hover:text-[var(--text-sidebar-muted)]"
 >
   └ {cls}
 </div>
@@ -173,8 +173,8 @@ const ADSidemenu = () => {
                                   <div
                                     className={`cursor-pointer transition-colors ${
                                       isActive
-                                        ? "text-gray-800 font-semibold"
-                                        : "hover:text-[#d1cfcf]"
+                                        ? "text-[var(--text-sidebar-active)] font-semibold"
+                                        : "hover:text-[var(--text-sidebar-muted)]"
                                     }`}
                                   >
                                     ↳ Section {sec}
@@ -192,12 +192,12 @@ const ADSidemenu = () => {
 
               {/* TEACHERS */}
               <div className="cursor-pointer flex items-center gap-2">
-                <span className="text-white">└</span>
+                <span className="text-[var(--text-sidebar)]">└</span>
                 <Link
                   to={`/CheckInTeacher/${encodeURIComponent("teacher")}`}
-                  className={`hover:text-[#d1cfcf] ${
+                  className={`hover:text-[var(--text-sidebar-muted)] ${
                     activeItem === "/CheckInTeacher/teacher"
-                      ? "text-gray-800 font-semibold"
+                      ? "text-[var(--text-sidebar-active)] font-semibold"
                       : ""
                   }`}
                 >
@@ -209,9 +209,9 @@ const ADSidemenu = () => {
         </div> 
 
         <NavItem img={<img src={Fee} alt="notice" className="h-10 w-10" />} label="Notices" to = "/notices" /> 
-        <NavItem img={<FaTrophy className="h-7 w-7 text-[#586734] mx-1 bg-white p-1 rounded-full" />} label="Competition" to="/competition" />
-        <NavItem img={<FaChartLine className="h-7 w-7 text-[#586734] mx-1 bg-white p-1 rounded-full" />} label="Daily Performance" to="/dailyperformance" />
-        <NavItem img={<FaClipboardList className="h-7 w-7 text-[#586734] mx-1 bg-white p-1 rounded-full" />} label="Assignment Supervision" to="/assignmentsupervision" />
+        <NavItem img={<FaTrophy className="h-7 w-7 text-[var(--bg-brand)] mx-1 bg-[var(--bg-card)] p-1 rounded-full" />} label="Competition" to="/competition" />
+        <NavItem img={<FaChartLine className="h-7 w-7 text-[var(--bg-brand)] mx-1 bg-[var(--bg-card)] p-1 rounded-full" />} label="Daily Performance" to="/dailyperformance" />
+        <NavItem img={<FaClipboardList className="h-7 w-7 text-[var(--bg-brand)] mx-1 bg-[var(--bg-card)] p-1 rounded-full" />} label="Assignment Supervision" to="/assignmentsupervision" />
       </div>
 
       {/* Bottom Buttons */}
@@ -220,14 +220,14 @@ const ADSidemenu = () => {
           href="https://wa.me/919564259749?text=Hello%20I%20need%20support"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-[15px] w-full bg-[#F2F2DF] text-[#586734] py-2 px-3 rounded-[5px] cursor-pointer text-center justify-start text-Moss font-semibold font-['Poppins'] capitalize"
+          className="flex items-center gap-[15px] w-full bg-[var(--bg-sidebar-btn)] text-[var(--text-sidebar-btn)] py-2 px-3 rounded-[5px] cursor-pointer text-center justify-start font-semibold font-['Poppins'] capitalize"
         >
           <img src="/Customer.png" alt="" className="w-6 h-6" />
           Customer Support
         </a>
         <button
           onClick={HandleLogout}
-          className="flex items-center gap-[15px] w-full bg-[#F2F2DF] text-[#586734] py-2 px-3 rounded-[5px] cursor-pointer text-center justify-start font-semibold font-['Poppins'] capitalize"
+          className="flex items-center gap-[15px] w-full bg-[var(--bg-sidebar-btn)] text-[var(--text-sidebar-btn)] py-2 px-3 rounded-[5px] cursor-pointer text-center justify-start font-semibold font-['Poppins'] capitalize"
         >
           <FaSignOutAlt className="h-6 w-6" /> Log Out
         </button>
@@ -243,12 +243,12 @@ const NavItem = ({ img, label, to, active }) => {
   return (
     <Link
       to={to}
-      className={`flex items-center gap-[15px] border-b border-[#F0EADC] -mx-2 pl-[23px] cursor-pointer transition-colors ${
-        isActive || active ? "bg-[#7c8b4f] " : "hover:bg-[#7c8b4f]"
+      className={`flex items-center gap-[15px] border-b border-[var(--border-sidebar)] -mx-2 pl-[23px] cursor-pointer transition-colors ${
+        isActive || active ? "bg-[var(--bg-sidebar-active)] " : "hover:bg-[var(--bg-sidebar-hover)]"
       }`}
     >
       {img}
-      <span className="text-white text-base font-semibold font-['Poppins'] mt-[21px] pb-[21px] capitalize">
+      <span className="text-[var(--text-sidebar)] text-base font-semibold font-['Poppins'] mt-[21px] pb-[21px] capitalize">
         {label}
       </span>
     </Link>

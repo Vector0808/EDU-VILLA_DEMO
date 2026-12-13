@@ -5,15 +5,18 @@ import './index.css'
 import App from './App.jsx'
 import { BrowserRouter } from 'react-router'
 import AuthProvider  from './Context/AuthProvider.jsx'
+import { ThemeProvider } from './Context/ThemeContext.jsx'
 
 
 createRoot(document.getElementById('root')).render(
 
     <BrowserRouter>
     <StrictMode>
-      <AuthProvider>
-      <App />
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+        <App />
+        </AuthProvider>
+      </ThemeProvider>
     </StrictMode>
   </BrowserRouter>
 

@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import ADSidemenu from "./ADSidemenu";
+import ThemeToggle from "../components/ThemeToggle";
 import { Loader2 } from "lucide-react";
 
 const API_BASE = "https://erp2-0-2.onrender.com";
 
 const Avatar = () => (
-  <div className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center overflow-hidden bg-gray-50 shrink-0">
+  <div className="w-12 h-12 rounded-full border border-[var(--border-input)] flex items-center justify-center overflow-hidden bg-[var(--bg-input-subtle)] shrink-0">
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#586734" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      <circle cx="12" cy="7" r="4" stroke="#586734" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="var(--text-brand-alt)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <circle cx="12" cy="7" r="4" stroke="var(--text-brand-alt)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
   </div>
 );
@@ -47,11 +48,11 @@ const ImagePlusIcon = () => (
 
 const CardHeader = ({ leftTitle, rightTitle, highlightSide }) => {
   return (
-    <div className="flex justify-between items-center bg-[#F7F2FF] h-[45px] text-base">
-      <div className={`h-full flex items-center px-6 font-semibold ${highlightSide === 'left' ? 'bg-[#D0B2FF] opacity-60 text-black' : 'text-black opacity-60'}`}>
+    <div className="flex justify-between items-center bg-[var(--bg-card-lavender)] h-[45px] text-base">
+      <div className={`h-full flex items-center px-6 font-semibold ${highlightSide === 'left' ? 'bg-[var(--bg-tab-lavender)] opacity-75 text-[var(--text-primary)]' : 'text-[var(--text-primary)] opacity-60'}`}>
         {leftTitle}
       </div>
-      <div className={`h-full flex items-center px-6 font-semibold ${highlightSide === 'right' ? 'bg-[#D0B2FF] opacity-60 text-black' : 'text-black opacity-60'}`}>
+      <div className={`h-full flex items-center px-6 font-semibold ${highlightSide === 'right' ? 'bg-[var(--bg-tab-lavender)] opacity-75 text-[var(--text-primary)]' : 'text-[var(--text-primary)] opacity-60'}`}>
         {rightTitle}
       </div>
     </div>
@@ -59,16 +60,16 @@ const CardHeader = ({ leftTitle, rightTitle, highlightSide }) => {
 }
 
 const IssueCard = ({ title, time, desc, showDelete, attachmentUrl, onDelete }) => (
-  <div className="flex border border-gray-200 rounded-md p-4 items-start bg-white">
+  <div className="flex border border-[var(--border-card)] rounded-md p-4 items-start bg-[var(--bg-card)]">
     <Avatar />
     <div className="flex-1 min-w-0 ml-4">
       <div className="flex justify-between items-center mb-1">
-        <h3 className="font-semibold text-sm text-gray-800 truncate">{title}</h3>
+        <h3 className="font-semibold text-sm text-[var(--text-secondary)] truncate">{title}</h3>
         <div className="flex items-center gap-3 shrink-0 ml-2">
-          <span className="text-[11px] text-gray-400 font-medium">{time}</span>
+          <span className="text-[11px] text-[var(--text-faint)] font-medium">{time}</span>
           {showDelete && (
             <button 
-              className="text-gray-500 hover:text-red-500 transition-colors"
+              className="text-[var(--text-subtle)] hover:text-[var(--text-danger)] transition-colors"
               onClick={onDelete}
             >
               <TrashIcon />
@@ -76,13 +77,13 @@ const IssueCard = ({ title, time, desc, showDelete, attachmentUrl, onDelete }) =
           )}
         </div>
       </div>
-      <p className="text-[13px] text-gray-600 leading-snug pr-4">{desc}</p>
+      <p className="text-[13px] text-[var(--text-muted)] leading-snug pr-4">{desc}</p>
       {attachmentUrl && (
         <a 
           href={attachmentUrl.startsWith('http') ? attachmentUrl : `${API_BASE}${attachmentUrl}`} 
           target="_blank" 
           rel="noreferrer" 
-          className="mt-3 inline-flex items-center gap-2 border border-gray-300 px-3 py-1.5 rounded-md text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+          className="mt-3 inline-flex items-center gap-2 border border-[var(--border-input)] px-3 py-1.5 rounded-md text-xs font-semibold text-[var(--text-body)] hover:bg-[var(--bg-table-row-hover)] transition-colors"
         >
           <DownloadIcon /> Attachment
         </a>
@@ -92,10 +93,10 @@ const IssueCard = ({ title, time, desc, showDelete, attachmentUrl, onDelete }) =
 );
 
 const DownloadCard = ({ title, showDelete, url }) => (
-  <div className="flex border border-gray-200 rounded-md p-4 items-center justify-between bg-white">
+  <div className="flex border border-[var(--border-card)] rounded-md p-4 items-center justify-between bg-[var(--bg-card)]">
     <div className="flex items-center">
       <Avatar />
-      <h3 className="font-semibold text-sm text-gray-800 ml-4">{title}</h3>
+      <h3 className="font-semibold text-sm text-[var(--text-secondary)] ml-4">{title}</h3>
     </div>
     <div className="flex items-center gap-4">
       {url && (
@@ -103,7 +104,7 @@ const DownloadCard = ({ title, showDelete, url }) => (
           href={url.startsWith('http') ? url : `${API_BASE}${url}`} 
           target="_blank" 
           rel="noreferrer" 
-          className="flex items-center gap-2 border border-gray-300 px-4 py-1.5 rounded-md text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+          className="flex items-center gap-2 border border-[var(--border-input)] px-4 py-1.5 rounded-md text-sm font-semibold text-[var(--text-body)] hover:bg-[var(--bg-table-row-hover)] transition-colors"
         >
           <DownloadIcon /> Download
         </a>
@@ -300,36 +301,39 @@ const Notices = () => {
 
   return (
     <div className="mx-auto flex h-screen">
-      <aside className="w-[270px] grid-cols-[270px_1fr] h-screen bg-[#586734] sticky top-0 left-0">
+      <aside className="w-[270px] grid-cols-[270px_1fr] h-screen bg-[var(--bg-sidebar)] sticky top-0 left-0">
         <ADSidemenu />
       </aside>
 
-      <main className="overflow-y-auto w-[100vw] h-screen bg-white">
-        <div className="min-h-screen bg-[#F0EADC] pr-8 pl-[30px] font-sans pb-[30px]">
+      <main className="overflow-y-auto w-[100vw] h-screen bg-[var(--bg-app)]">
+        <div className="min-h-screen bg-[var(--bg-app)] pr-8 pl-[30px] font-sans pb-[30px]">
           {/* Header */}
           <div className="flex pt-[10px] flex-row justify-between items-center mb-[10px]">
-            <h1 className="justify-start text-[#576238] text-4xl font-[Poppins] font-semibold uppercase">
+            <h1 className="justify-start text-[var(--text-brand)] text-4xl font-[Poppins] font-semibold uppercase">
               NOTICES
             </h1>
 
-            <div className="flex items-center space-x-[15px]">
-              <div className="bg-[#586734] text-white w-[40px] h-[40px] rounded-full flex items-center justify-center text-lg">
-                👤
-              </div>
-              <div className="text-sm text-black">
-                <div className="font-semibold uppercase">{admininfo?.name}</div>
-                <div className="text-xs">{admininfo?.email}</div>
+            <div className="flex items-center gap-4">
+              <ThemeToggle />
+              <div className="flex items-center space-x-[15px]">
+                <div className="bg-[var(--bg-brand)] text-white w-[40px] h-[40px] rounded-full flex items-center justify-center text-lg">
+                  👤
+                </div>
+                <div className="text-sm text-[var(--text-primary)]">
+                  <div className="font-semibold uppercase">{admininfo?.name}</div>
+                  <div className="text-xs text-[var(--text-muted)]">{admininfo?.email}</div>
+                </div>
               </div>
             </div>
           </div>
-          <div className="border-b border-[#576238] mt-[16px] -mx-8 mb-[30px]"></div>
+          <div className="border-b border-[var(--border-brand)] mt-[16px] -mx-8 mb-[30px]"></div>
 
           {/* Grid Layout */}
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
             {/* Left Column (Student) */}
             <div className="space-y-8">
               {/* Student Issues */}
-              <div className="bg-white rounded-md shadow-sm overflow-hidden h-[400px] flex flex-col">
+              <div className="bg-[var(--bg-card)] rounded-md shadow-sm overflow-hidden h-[400px] flex flex-col">
                 <CardHeader leftTitle="Student Issues" rightTitle="" highlightSide="left" />
                 <div className="p-5 space-y-4 overflow-y-auto flex-1 custom-scrollbar">
                   {studentIssues.length > 0 ? studentIssues.map(issue => (
@@ -341,13 +345,13 @@ const Notices = () => {
                       attachmentUrl={issue.attachment}
                     />
                   )) : (
-                    <p className="text-sm text-gray-500 text-center py-4">No issues found.</p>
+                    <p className="text-sm text-[var(--text-subtle)] text-center py-4">No issues found.</p>
                   )}
                 </div>
               </div>
 
               {/* Send Notice Student */}
-              <div className="bg-white rounded-md shadow-sm overflow-hidden">
+              <div className="bg-[var(--bg-card)] rounded-md shadow-sm overflow-hidden">
                 <CardHeader leftTitle="Send Notice" rightTitle="Student" highlightSide="right" />
                 <div className="p-5 space-y-5">
                   <div className="flex gap-4">
@@ -356,12 +360,12 @@ const Notices = () => {
                       placeholder="Write Subject" 
                       value={studentNoticeData.title}
                       onChange={e => setStudentNoticeData({...studentNoticeData, title: e.target.value})}
-                      className="border border-gray-200 rounded px-4 py-2.5 text-sm flex-1 outline-none focus:border-[#CBA4FF]" 
+                      className="border border-[var(--border-card)] bg-[var(--bg-input-card)] text-[var(--text-primary)] placeholder:text-[var(--placeholder-input)] rounded px-4 py-2.5 text-sm flex-1 outline-none focus:border-[#CBA4FF]" 
                     />
                     <select 
                       value={studentNoticeData.classname}
                       onChange={e => setStudentNoticeData({...studentNoticeData, classname: e.target.value})}
-                      className="border border-gray-200 rounded px-4 py-2.5 text-sm text-gray-500 w-[160px] outline-none"
+                      className="border border-[var(--border-card)] bg-[var(--bg-input-card)] rounded px-4 py-2.5 text-sm text-[var(--text-subtle)] w-[160px] outline-none"
                     >
                       <option value="">Select Class</option>
                       <option value="All">All Classes</option>
@@ -374,9 +378,9 @@ const Notices = () => {
                     placeholder="Type here..." 
                     value={studentNoticeData.message}
                     onChange={e => setStudentNoticeData({...studentNoticeData, message: e.target.value})}
-                    className="w-full border border-gray-200 rounded px-4 py-3 text-sm h-28 resize-none outline-none focus:border-[#CBA4FF]"
+                    className="w-full border border-[var(--border-card)] bg-[var(--bg-input-card)] text-[var(--text-primary)] placeholder:text-[var(--placeholder-input)] rounded px-4 py-3 text-sm h-28 resize-none outline-none focus:border-[#CBA4FF]"
                   ></textarea>
-                  <label className="w-full cursor-pointer border-2 border-dashed border-[#b3b3b3] rounded-md p-3.5 flex justify-center items-center gap-2 text-sm text-[#586734] font-semibold hover:bg-gray-50 transition-colors">
+                  <label className="w-full cursor-pointer border-2 border-dashed border-[var(--border-card-strong)] rounded-md p-3.5 flex justify-center items-center gap-2 text-sm text-[var(--text-brand-alt)] font-semibold hover:bg-[var(--bg-table-row-hover)] transition-colors">
                     <span className="truncate max-w-[80%]">{studentNoticeData.file ? studentNoticeData.file.name : "Select Attachment"}</span> <ImagePlusIcon />
                     <input 
                       type="file" 
@@ -388,7 +392,7 @@ const Notices = () => {
                   <button 
                     onClick={() => handleSendNotice('student')}
                     disabled={isSendingStudent}
-                    className="w-full bg-[#004A8F] text-white font-semibold py-3 rounded-md flex justify-center items-center gap-2 hover:bg-[#003B73] transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full bg-[var(--bg-btn-primary)] text-white font-semibold py-3 rounded-md flex justify-center items-center gap-2 hover:bg-[var(--bg-btn-primary-hover)] transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {isSendingStudent ? (
                       <>
@@ -404,7 +408,7 @@ const Notices = () => {
               </div>
 
               {/* Uploaded Notices Admin - Student */}
-              <div className="bg-white rounded-md shadow-sm overflow-hidden h-[400px] flex flex-col">
+              <div className="bg-[var(--bg-card)] rounded-md shadow-sm overflow-hidden h-[400px] flex flex-col">
                 <CardHeader leftTitle="Student" rightTitle="Uploaded Notices by Admin" highlightSide="left" />
                 <div className="p-5 space-y-4 overflow-y-auto flex-1 custom-scrollbar">
                   {studentNotices.length > 0 ? studentNotices.map(notice => (
@@ -418,7 +422,7 @@ const Notices = () => {
                       onDelete={() => handleDeleteNotice(notice.id, 'student')}
                     />
                   )) : (
-                    <p className="text-sm text-gray-500 text-center py-4">No notices found.</p>
+                    <p className="text-sm text-[var(--text-subtle)] text-center py-4">No notices found.</p>
                   )}
                 </div>
               </div>
@@ -427,7 +431,7 @@ const Notices = () => {
             {/* Right Column (Teacher) */}
             <div className="space-y-8">
               {/* Teacher Issues */}
-              <div className="bg-white rounded-md shadow-sm overflow-hidden h-[400px] flex flex-col">
+              <div className="bg-[var(--bg-card)] rounded-md shadow-sm overflow-hidden h-[400px] flex flex-col">
                 <CardHeader leftTitle="Teacher Issues" rightTitle="" highlightSide="left" />
                 <div className="p-5 space-y-4 overflow-y-auto flex-1 custom-scrollbar">
                   {teacherIssues.length > 0 ? teacherIssues.map(issue => (
@@ -439,13 +443,13 @@ const Notices = () => {
                       attachmentUrl={issue.attachment}
                     />
                   )) : (
-                    <p className="text-sm text-gray-500 text-center py-4">No issues found.</p>
+                    <p className="text-sm text-[var(--text-subtle)] text-center py-4">No issues found.</p>
                   )}
                 </div>
               </div>
 
               {/* Send Notice Teacher */}
-              <div className="bg-white rounded-md shadow-sm overflow-hidden">
+              <div className="bg-[var(--bg-card)] rounded-md shadow-sm overflow-hidden">
                 <CardHeader leftTitle="Send Notice" rightTitle="Teacher" highlightSide="right" />
                 <div className="p-5 space-y-5">
                   <div className="flex gap-4">
@@ -454,12 +458,12 @@ const Notices = () => {
                       placeholder="Write Subject" 
                       value={teacherNoticeData.title}
                       onChange={e => setTeacherNoticeData({...teacherNoticeData, title: e.target.value})}
-                      className="border border-gray-200 rounded px-4 py-2.5 text-sm flex-1 outline-none focus:border-[#CBA4FF]" 
+                      className="border border-[var(--border-card)] bg-[var(--bg-input-card)] text-[var(--text-primary)] placeholder:text-[var(--placeholder-input)] rounded px-4 py-2.5 text-sm flex-1 outline-none focus:border-[#CBA4FF]" 
                     />
                     <select 
                       value={teacherNoticeData.teacher_id}
                       onChange={e => setTeacherNoticeData({...teacherNoticeData, teacher_id: e.target.value})}
-                      className="border border-gray-200 rounded px-4 py-2.5 text-sm text-gray-500 w-[160px] outline-none"
+                      className="border border-[var(--border-card)] bg-[var(--bg-input-card)] rounded px-4 py-2.5 text-sm text-[var(--text-subtle)] w-[160px] outline-none"
                     >
                       <option value="">Select Teacher</option>
                       <option value="All">All Teachers</option>
@@ -472,9 +476,9 @@ const Notices = () => {
                     placeholder="Type here..." 
                     value={teacherNoticeData.message}
                     onChange={e => setTeacherNoticeData({...teacherNoticeData, message: e.target.value})}
-                    className="w-full border border-gray-200 rounded px-4 py-3 text-sm h-28 resize-none outline-none focus:border-[#CBA4FF]"
+                    className="w-full border border-[var(--border-card)] bg-[var(--bg-input-card)] text-[var(--text-primary)] placeholder:text-[var(--placeholder-input)] rounded px-4 py-3 text-sm h-28 resize-none outline-none focus:border-[#CBA4FF]"
                   ></textarea>
-                  <label className="w-full cursor-pointer border-2 border-dashed border-[#b3b3b3] rounded-md p-3.5 flex justify-center items-center gap-2 text-sm text-[#586734] font-semibold hover:bg-gray-50 transition-colors">
+                  <label className="w-full cursor-pointer border-2 border-dashed border-[var(--border-card-strong)] rounded-md p-3.5 flex justify-center items-center gap-2 text-sm text-[var(--text-brand-alt)] font-semibold hover:bg-[var(--bg-table-row-hover)] transition-colors">
                     <span className="truncate max-w-[80%]">{teacherNoticeData.file ? teacherNoticeData.file.name : "Select Attachment"}</span> <ImagePlusIcon />
                     <input 
                       type="file" 
@@ -486,7 +490,7 @@ const Notices = () => {
                   <button 
                     onClick={() => handleSendNotice('teacher')}
                     disabled={isSendingTeacher}
-                    className="w-full bg-[#004A8F] text-white font-semibold py-3 rounded-md flex justify-center items-center gap-2 hover:bg-[#003B73] transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full bg-[var(--bg-btn-primary)] text-white font-semibold py-3 rounded-md flex justify-center items-center gap-2 hover:bg-[var(--bg-btn-primary-hover)] transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {isSendingTeacher ? (
                       <>
@@ -502,7 +506,7 @@ const Notices = () => {
               </div>
 
               {/* Uploaded Notices Admin - Teacher */}
-              <div className="bg-white rounded-md shadow-sm overflow-hidden h-[400px] flex flex-col">
+              <div className="bg-[var(--bg-card)] rounded-md shadow-sm overflow-hidden h-[400px] flex flex-col">
                 <CardHeader leftTitle="Teacher" rightTitle="Uploaded Notices by Admin" highlightSide="left" />
                 <div className="p-5 space-y-4 overflow-y-auto flex-1 custom-scrollbar">
                   {teacherNotices.length > 0 ? teacherNotices.map(notice => (
@@ -516,7 +520,7 @@ const Notices = () => {
                       onDelete={() => handleDeleteNotice(notice.id, 'teacher')}
                     />
                   )) : (
-                    <p className="text-sm text-gray-500 text-center py-4">No notices found.</p>
+                    <p className="text-sm text-[var(--text-subtle)] text-center py-4">No notices found.</p>
                   )}
                 </div>
               </div>
@@ -531,15 +535,15 @@ const Notices = () => {
           width: 6px;
         }
         .custom-scrollbar::-webkit-scrollbar-track {
-          background: #f1f1f1; 
+          background: var(--bg-card-subtle); 
           border-radius: 4px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: #d1d5db; 
+          background: var(--border-card-strong); 
           border-radius: 4px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: #9ca3af; 
+          background: var(--text-subtle); 
         }
       `}} />
     </div>

@@ -4,6 +4,7 @@ import API from "../API/axiosConfig"; // ✅ Centralized Axios Instance
 import { FaRegCheckCircle } from "react-icons/fa";
 import { X } from "lucide-react";
 import TSidemenu from "./TSidemenu";
+import ThemeToggle from "../components/ThemeToggle";
 
 const TeacherSelfat = () => {
   const [selectedMonth, setSelectedMonth] = useState("Select Month");
@@ -64,33 +65,36 @@ const TeacherSelfat = () => {
 
       {/* ===== Desktop Layout ===== */}
 
-      <main className="overflow-x-auto flex-1 hidden sm:block h-screen bg-white">
-        <div className="bg-[#F0EADC] min-h-screen  pb-[30px]">
+      <main className="overflow-x-auto flex-1 hidden sm:block h-screen bg-[var(--bg-app)]">
+        <div className="bg-[var(--bg-app)] text-[var(--text-primary)] min-h-screen  pb-[30px]">
           {/* Header */}
-          <div className="flex flex-row gap-[30px]  ">
-            <img
-              src={teacher.photo || "/men.png"}
-              className="w-[40px] h-[51px] mt-[9px]  ml-[30px] object-cover rounded-full"
-            />
+          <div className="flex flex-row justify-between items-center pr-8">
+            <div className="flex flex-row gap-[30px]  ">
+              <img
+                src={teacher.photo || "/men.png"}
+                className="w-[40px] h-[51px] mt-[9px]  ml-[30px] object-cover rounded-full"
+              />
 
-            <div className="flex mt-[20px] gap-[30px] ">
-              <p className="text-center justify-start text-black text-sm font-semibold font-['Poppins'] capitalize">
-                Name: {teacher.name}
-              </p>
+              <div className="flex mt-[20px] gap-[30px] ">
+                <p className="text-center justify-start text-[var(--text-primary)] text-sm font-semibold font-['Poppins'] capitalize">
+                  Name: {teacher.name}
+                </p>
 
-              <p className="text-center justify-start text-black text-sm font-semibold font-['Poppins'] capitalize">
-                Ph No: {teacher.phone}
-              </p>
-              <p className="text-center justify-start text-black text-sm font-semibold font-['Poppins'] capitalize">
-                Email: {teacher.email}
-              </p>
-            </div> 
+                <p className="text-center justify-start text-[var(--text-primary)] text-sm font-semibold font-['Poppins'] capitalize">
+                  Ph No: {teacher.phone}
+                </p>
+                <p className="text-center justify-start text-[var(--text-primary)] text-sm font-semibold font-['Poppins'] capitalize">
+                  Email: {teacher.email}
+                </p>
+              </div> 
+            </div>
+            <ThemeToggle className="mt-2" />
           </div>
-          <div className="border-b -mx-0.25 mb-[30px] mt-[6px] border-[#A3A68A]"></div>
+          <div className="border-b -mx-0.25 mb-[30px] mt-[6px] border-[var(--border-divider)]"></div>
 
           {/* Title */}
           <div className="justify-between items-center flex flex-row">
-            <h1 className="text-[#576238] pt-[15px] text-6xl  ml-[30px] font-semibold font-['Poppins'] capitalize mb-2">
+            <h1 className="text-[var(--text-brand)] pt-[15px] text-6xl  ml-[30px] font-semibold font-['Poppins'] capitalize mb-2">
               ATTENDANCE
             </h1>
             <div className="flex gap-[80px]">
@@ -99,7 +103,7 @@ const TeacherSelfat = () => {
                 alt="attendance"
                 className="w-[150px]  "
               />
-              <span className="text-8xl mt-7 mr-[30px] font-extrabold font-['Poppins'] capitalize   text-[#576238]">
+              <span className="text-8xl mt-7 mr-[30px] font-extrabold font-['Poppins'] capitalize   text-[var(--text-brand)]">
                 {attendancePercentage}%
               </span>
             </div>
@@ -110,7 +114,7 @@ const TeacherSelfat = () => {
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
-              className="border-2 border-[#B6B79E] ml-[28px] mb-[19.5px]  px-1 py-1 font-semibold font-['Poppins']"
+              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] ml-[28px] mb-[19.5px]  px-1 py-1 font-semibold font-['Poppins']"
             >
               <option>Select Month</option>
               <option>January</option>
@@ -132,7 +136,7 @@ const TeacherSelfat = () => {
           <div className="ml-[30px] pb-[30px] mr-[30px]">
             <table className="w-full text-center">
               <thead className="w-full">
-                <tr className="bg-[#576238] text-base font-semibold font-['Poppins'] capitalize text-white">
+                <tr className="bg-[var(--bg-table-header)] text-base font-semibold font-['Poppins'] capitalize text-[var(--text-table-header)]">
                   <th className="p-2">Date</th>
                   <th className="p-3">Present</th>
                   <th className="p-3">Absent</th>
@@ -142,19 +146,19 @@ const TeacherSelfat = () => {
                 {attendanceData.map((entry, idx) => (
                   <tr key={idx} className="">
                     {/* Date */}
-                    <td className="border border-[#CAC8B3] text-black text-2xl font-semibold font-['Poppins'] capitalize">
+                    <td className="border border-[var(--border-table)] text-[var(--text-primary)] text-2xl font-semibold font-['Poppins'] capitalize">
                       {entry.date}
                     </td>
 
                     {/* Present Button */}
-                    <td className="p-2 border border-[#CAC8B3]">
+                    <td className="p-2 border border-[var(--border-table)]">
                       <div className="p-[2px] rounded-md flex justify-center">
                         <button
                           className={`w-24 h-8 p-2 rounded-[5px] inline-flex justify-center items-center gap-2 text-xs font-semibold font-['Poppins'] capitalize transition
                         ${
                           entry.status === "present"
-                            ? "bg-[#ACE184] text-[#49B029]"
-                            : "bg-[#CCCCCC] text-[#666666]"
+                            ? "bg-[var(--bg-present)] text-[var(--text-present)]"
+                            : "bg-[var(--bg-neutral-badge)] text-[var(--text-neutral-badge)]"
                         }`}
                         >
                           <FaRegCheckCircle className="w-4 h-4" /> Present
@@ -163,14 +167,14 @@ const TeacherSelfat = () => {
                     </td>
 
                     {/* Absent Button */}
-                    <td className="p-2 border border-[#CAC8B3]">
+                    <td className="p-2 border border-[var(--border-table)]">
                       <div className="p-[2px] rounded-md flex justify-center">
                         <button
                           className={`w-24 h-8 p-2 rounded-[5px] inline-flex justify-center items-center gap-2 text-xs font-semibold font-['Poppins'] capitalize transition
                         ${
                           entry.status === "absent"
-                            ? "bg-[#FF6669] text-[#990003] hover:bg-[#a97879]"
-                            : "bg-[#CCCCCC] text-[#666666]"
+                            ? "bg-[var(--bg-absent)] text-[var(--text-absent)] hover:bg-[var(--bg-absent-hover)]"
+                            : "bg-[var(--bg-neutral-badge)] text-[var(--text-neutral-badge)]"
                         }`}
                         >
                           <X className="w-4 h-4" /> Absent
@@ -187,31 +191,34 @@ const TeacherSelfat = () => {
 
       {/* ===== Androiddddddd Layout ===== */}
 
-      <main className="block sm:hidden flex-1 bg-[#F0EADC] px-2 py-2 overflow-y-auto min-h-screen">
+      <main className="block sm:hidden flex-1 bg-[var(--bg-app)] text-[var(--text-primary)] px-2 py-2 overflow-y-auto min-h-screen">
         {/* Header */}
-        <div className="flex items-center mb-4">
-          <img
-            src={teacher.photo || "/men.png"}
-            alt="Teacher"
-            className="w-[64px] h-[84px] rounded-md object-cover"
-          />
-          <div className="ml-4 text-left">
-            <p className="text-[#000] font-semibold font-[poppins] text-xs">
-              Name: {teacher.name}
-            </p>
-            <p className="font-semibold font-[poppins] text-xs">
-              Ph No: {teacher.phone}
-            </p>
-            <p className="font-semibold font-[poppins] break-all text-xs">
-              Email: {teacher.email}
-            </p>
-          </div> 
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center">
+            <img
+              src={teacher.photo || "/men.png"}
+              alt="Teacher"
+              className="w-[64px] h-[84px] rounded-md object-cover"
+            />
+            <div className="ml-4 text-left">
+              <p className="text-[var(--text-primary)] font-semibold font-[poppins] text-xs">
+                Name: {teacher.name}
+              </p>
+              <p className="font-semibold font-[poppins] text-xs">
+                Ph No: {teacher.phone}
+              </p>
+              <p className="font-semibold font-[poppins] break-all text-xs">
+                Email: {teacher.email}
+              </p>
+            </div>
+          </div>
+          <ThemeToggle />
         </div>
 
-        <div className="border border-[#A3A68A] -mx-3 mb-[15px]"></div>
+        <div className="border border-[var(--border-divider)] -mx-3 mb-[15px]"></div>
 
         {/* Attendance Title */}
-        <h1 className="text-[#576238] text-left text-3xl font-semibold font-['Poppins']  ">
+        <h1 className="text-[var(--text-brand)] text-left text-3xl font-semibold font-['Poppins']  ">
           ATTENDANCE
         </h1>
 
@@ -222,7 +229,7 @@ const TeacherSelfat = () => {
             alt="attendance"
             className="w-[120px] h-[120px] "
           />
-          <h1 className="text-5xl font-extrabold font-['Poppins'] text-[#576238] text-center">
+          <h1 className="text-5xl font-extrabold font-['Poppins'] text-[var(--text-brand)] text-center">
             {attendancePercentage}%
           </h1>
         </div>
@@ -232,7 +239,7 @@ const TeacherSelfat = () => {
           <select
             value={selectedMonth}
             onChange={(e) => setSelectedMonth(e.target.value)}
-            className="border-1 border-[#576238] rounded-sm px-1 py-1 font-semibold font-['Poppins]"
+            className="border-1 border-[var(--border-brand)] bg-[var(--bg-input-card)] text-[var(--text-primary)] rounded-sm px-1 py-1 font-semibold font-['Poppins]"
           >
             <option>Select Month</option>
             <option>January</option>
@@ -252,11 +259,11 @@ const TeacherSelfat = () => {
 
         {/* Attendance Table */}
         <div className="overflow-x-auto">
-          <table className="w-full border border-[#CAC8B3] text-center  rounded-lg shadow-md">
+          <table className="w-full border border-[var(--border-table)] text-center  rounded-lg shadow-md">
             <thead>
-              <tr className="bg-[#576238] text-sm font-semibold text-white font-['Poppins']">
-                <th className="p-2 border border-[#CAC8B3]">Date</th>
-                <th className="p-2 border border-[#CAC8B3]">Status</th>
+              <tr className="bg-[var(--bg-table-header)] text-sm font-semibold text-[var(--text-table-header)] font-['Poppins']">
+                <th className="p-2 border border-[var(--border-table)]">Date</th>
+                <th className="p-2 border border-[var(--border-table)]">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -266,21 +273,21 @@ const TeacherSelfat = () => {
                   .toString()
                   .padStart(2, "0");
                 return (
-                  <tr key={idx} className="even:bg-[#F9F7ED]">
+                  <tr key={idx} className="even:bg-[var(--bg-table-row-alt)]">
                     {/* Date */}
-                    <td className="border border-[#CAC8B3] text-black text-lg font-semibold font-['Poppins']">
+                    <td className="border border-[var(--border-table)] text-[var(--text-primary)] text-lg font-semibold font-['Poppins']">
                       {day}
                     </td>
 
                     {/* Status Buttons */}
-                    <td className="border border-[#CAC8B3] p-2">
+                    <td className="border border-[var(--border-table)] p-2">
                       <div className="flex justify-center gap-2">
                         <button
                           className={`w-24 h-8 p-2 rounded-[5px] inline-flex justify-center items-center gap-2 text-xs font-semibold font-['Poppins'] capitalize transition
                         ${
                           entry.status === "present"
-                            ? "bg-[#ACE184] text-[#49B029]"
-                            : "bg-[#CCCCCC] text-[#666666]"
+                            ? "bg-[var(--bg-present)] text-[var(--text-present)]"
+                            : "bg-[var(--bg-neutral-badge)] text-[var(--text-neutral-badge)]"
                         }`}
                         >
                           <FaRegCheckCircle className="w-4 h-4" /> Present
@@ -289,8 +296,8 @@ const TeacherSelfat = () => {
                           className={`w-24 h-8 p-2 rounded-[5px] inline-flex justify-center items-center gap-2 text-xs font-semibold font-['Poppins'] capitalize transition
                         ${
                           entry.status === "absent"
-                            ? "bg-[#FF6669] text-[#990003] hover:bg-[#a97879]"
-                            : "bg-[#CCCCCC] text-[#666666]"
+                            ? "bg-[var(--bg-absent)] text-[var(--text-absent)] hover:bg-[var(--bg-absent-hover)]"
+                            : "bg-[var(--bg-neutral-badge)] text-[var(--text-neutral-badge)]"
                         }`}
                         >
                           <X className="w-4 h-4" /> Absent

@@ -6,6 +6,7 @@ import { Check, X, Loader2 } from "lucide-react";
 import { FaRegCheckCircle } from "react-icons/fa";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import TSidemenu from "./TSidemenu";
+import ThemeToggle from "../components/ThemeToggle";
 import { useParams } from "react-router-dom";
 import { set } from "date-fns";
 
@@ -151,34 +152,37 @@ const TeacherAttendance = () => {
       <TSidemenu />
  
       {/* 🖥️ Desktop View */}
-      <main className="hidden md:block overflow-x-auto flex-1 w-full h-screen bg-white">
-        <div className="bg-[#f5eddd] min-h-screen pb-[30px] text-gray-800">
+      <main className="hidden md:block overflow-x-auto flex-1 w-full h-screen bg-[var(--bg-app-warm)]">
+        <div className="bg-[var(--bg-app-warm)] min-h-screen pb-[30px] text-[var(--text-primary)]">
           {/* Header */}
-          <div className="flex flex-row gap-[30px]">
-            <img
-              src={teacher.photo || "/men.png"}
-              className="w-[40px] h-[51px] mt-[9px] mb-[px] ml-[30px] object-cover rounded-full"
-            />
+          <div className="flex flex-row justify-between items-center pr-8">
+            <div className="flex flex-row gap-[30px]">
+              <img
+                src={teacher.photo || "/men.png"}
+                className="w-[40px] h-[51px] mt-[9px] mb-[px] ml-[30px] object-cover rounded-full"
+              />
 
-            <div className="flex mt-[20px] gap-[30px]">
-              <p className="text-sm text-black font-semibold font-['Poppins']">
-                Name: {teacher.name}
-              </p>
-              <p className="text-sm text-black font-semibold font-['Poppins']">
-                Ph No: {teacher.phone}
-              </p>
-              <p className="text-sm text-black font-semibold font-['Poppins']">
-                Email: {teacher.email} 
-              </p>
+              <div className="flex mt-[20px] gap-[30px]">
+                <p className="text-sm text-[var(--text-primary)] font-semibold font-['Poppins']">
+                  Name: {teacher.name}
+                </p>
+                <p className="text-sm text-[var(--text-primary)] font-semibold font-['Poppins']">
+                  Ph No: {teacher.phone}
+                </p>
+                <p className="text-sm text-[var(--text-primary)] font-semibold font-['Poppins']">
+                  Email: {teacher.email} 
+                </p>
+              </div>
             </div>
+            <ThemeToggle className="mt-2" />
           </div>
 
-          <div className="border-b mb-[30px] mt-[6px] border-[#A3A68A]" />
+          <div className="border-b mb-[30px] mt-[6px] border-[var(--border-divider)]" />
 
           {/* Filters */}
           <div className="ml-[32px] mb-[19.5px] flex gap-4 items-center">
             <select
-              className="border-2 border-[#B6B79E] px-1 py-1 font-semibold font-['Poppins']"
+              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] px-1 py-1 font-semibold font-['Poppins']"
               value={Class}
               onChange={(e) => {
                 const id = e.target.value;
@@ -195,7 +199,7 @@ const TeacherAttendance = () => {
             </select>
 
             <select
-              className="border-2 border-[#B6B79E] px-1 py-1 font-semibold font-['Poppins']"
+              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] px-1 py-1 font-semibold font-['Poppins']"
               value={section}
               onChange={(e) => setSection(e.target.value)}
             >
@@ -207,7 +211,7 @@ const TeacherAttendance = () => {
 
             <input
               type="date"
-              className="border-2 border-[#B6B79E] px-2 py-1 font-semibold font-['Poppins']"
+              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] px-2 py-1 font-semibold font-['Poppins']"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
             />
@@ -217,7 +221,7 @@ const TeacherAttendance = () => {
           <div className="ml-[30px] pb-[30px] mr-[30px]">
             <table className="w-full text-center">
               <thead>
-                <tr className="bg-[#576238] text-base font-semibold font-['Poppins'] text-white">
+                <tr className="bg-[var(--bg-table-header)] text-base font-semibold font-['Poppins'] text-[var(--text-table-header)]">
                   <th className="p-3">Roll No</th>
                   <th className="p-3">Name</th>
                   <th className="p-3">Status</th>
@@ -226,19 +230,19 @@ const TeacherAttendance = () => {
               <tbody>
                 {students.map((student, index) => (
                   <tr key={student.id || index}>
-                    <td className="border border-[#CAC8B3] text-black text-2xl font-semibold font-['Poppins']">
+                    <td className="border border-[var(--border-table)] text-[var(--text-primary)] text-2xl font-semibold font-['Poppins']">
                       {index + 1}
                     </td>
-                    <td className="border border-[#CAC8B3] text-black text-2xl font-semibold font-['Poppins']">
+                    <td className="border border-[var(--border-table)] text-[var(--text-primary)] text-2xl font-semibold font-['Poppins']">
                       {student.name}
                     </td>
-                    <td className="border border-[#CAC8B3] p-2">
+                    <td className="border border-[var(--border-table)] p-2">
                       <div className="flex justify-center gap-2">
                         <button
                           className={`w-24 h-8 p-2 rounded-[5px] inline-flex justify-center items-center gap-2 text-xs font-semibold transition ${
                             attendance[student.id] === "present"
-                              ? "bg-[#ACE184] text-[#49B029]"
-                              : "bg-[#CCCCCC] text-[#666666]"
+                              ? "bg-[var(--bg-present)] text-[var(--text-present)]"
+                              : "bg-[var(--bg-neutral-badge)] text-[var(--text-neutral-badge)]"
                           }`}
                           onClick={() =>
                             handleAttendance(student.id, "present")
@@ -250,8 +254,8 @@ const TeacherAttendance = () => {
                         <button
                           className={`w-24 h-8 p-2 rounded-[5px] inline-flex justify-center items-center gap-2 text-xs font-semibold transition ${
                             attendance[student.id] === "absent"
-                              ? "bg-[#FF6669] text-[#990003]"
-                              : "bg-[#CCCCCC] text-[#666666]"
+                              ? "bg-[var(--bg-absent)] text-[var(--text-absent)]"
+                              : "bg-[var(--bg-neutral-badge)] text-[var(--text-neutral-badge)]"
                           }`}
                           onClick={() => handleAttendance(student.id, "absent")}
                         >
@@ -269,7 +273,7 @@ const TeacherAttendance = () => {
             <button
               onClick={handleSubmit}
               disabled={isSubmitting}
-              className="h-10 px-4 bg-[#005596] rounded-lg inline-flex items-center gap-2 hover:bg-[#003e6e] text-white text-lg font-semibold font-['Inter'] disabled:opacity-70 disabled:cursor-not-allowed"
+              className="h-10 px-4 bg-[var(--bg-btn-primary)] rounded-lg inline-flex items-center gap-2 hover:bg-[var(--bg-btn-primary-hover)] text-white text-lg font-semibold font-['Inter'] disabled:opacity-70 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (
                 <><Loader2 className="w-5 h-5 animate-spin" /> Submitting...</>
@@ -282,33 +286,36 @@ const TeacherAttendance = () => {
       </main>
 
       {/* 📱 Android View */}
-      <main className="block md:hidden overflow-x-auto flex-1  h-screen bg-[#f5eddd] text-gray-800">
+      <main className="block md:hidden overflow-x-auto flex-1  h-screen bg-[var(--bg-app-warm)] text-[var(--text-primary)]">
         {/* Header */}
-        <div className="flex items-center mt-2 ml-2 mb-4">
-          <img
-            src={teacher.photo || "/men.png"}
-            alt="Teacher"
-            className="w-[64px] h-[84px] rounded-md object-cover"
-          />
-          <div className="ml-4 text-left">
-            <p className="text-[#000] font-semibold text-xs font-[poppins]">
-              Name: {teacher.name}
-            </p>
-            <p className="font-semibold font-[poppins] text-xs">
-              Ph No: {teacher.phone}
-            </p>
-            <p className="font-semibold font-[poppins] break-all text-xs">
-              Email: {teacher.email}
-            </p>
+        <div className="flex items-center justify-between mt-2 mx-2 mb-4">
+          <div className="flex items-center">
+            <img
+              src={teacher.photo || "/men.png"}
+              alt="Teacher"
+              className="w-[64px] h-[84px] rounded-md object-cover"
+            />
+            <div className="ml-4 text-left">
+              <p className="text-[var(--text-primary)] font-semibold text-xs font-[poppins]">
+                Name: {teacher.name}
+              </p>
+              <p className="font-semibold font-[poppins] text-xs">
+                Ph No: {teacher.phone}
+              </p>
+              <p className="font-semibold font-[poppins] break-all text-xs">
+                Email: {teacher.email}
+              </p>
+            </div>
           </div>
+          <ThemeToggle />
         </div>
 
-        <div className="border border-[#A3A68A] -mx-4 mb-5"></div>
+        <div className="border border-[var(--border-divider)] -mx-4 mb-5"></div>
 
         {/* Filters */}
         <div className="flex   justify-right ml-[12px] mt-2 gap-2">
           <select
-            className="border w-30 border-[#B6B79E] text-xs px-2 py-1 rounded font-semibold"
+            className="border w-30 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] text-xs px-2 py-1 rounded font-semibold"
             value={Class}
             onChange={(e) => {
               const id = e.target.value;
@@ -324,7 +331,7 @@ const TeacherAttendance = () => {
             ))}
           </select> 
           <select
-            className="border w-30 border-[#B6B79E] text-xs px-2 py-1 rounded font-semibold"
+            className="border w-30 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] text-xs px-2 py-1 rounded font-semibold"
             value={section}
             onChange={(e) => setSection(e.target.value)}
           >
@@ -335,7 +342,7 @@ const TeacherAttendance = () => {
           </select>
           <input
             type="date"
-            className="border w-8 border-[#B6B79E] text-xs px-2 py-1 rounded font-semibold"
+            className="border w-8 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] text-xs px-2 py-1 rounded font-semibold"
             value={selectedDate}
             onChange={(e) => setSelectedDate(e.target.value)}
           />
@@ -345,7 +352,7 @@ const TeacherAttendance = () => {
         <div className="mt-3 mx-3">
           <table className="w-full text-center">
             <thead>
-              <tr className="bg-[#576238] text-white text-sm">
+              <tr className="bg-[var(--bg-table-header)] text-[var(--text-table-header)] text-sm">
                 <th className="p-2">Date</th>
                 <th className="p-2">Status</th>
               </tr>
@@ -353,16 +360,16 @@ const TeacherAttendance = () => {
             <tbody>
               {students.map((student, index) => (
                 <tr key={student.id || index}>
-                  <td className="border border-[#CAC8B3] text-black text-xs font-semibold font-['Poppins']">
+                  <td className="border border-[var(--border-table)] text-[var(--text-primary)] text-xs font-semibold font-['Poppins']">
                     {index + 1}. {student.name}
                   </td>
-                  <td className="border border-[#CAC8B3] p-1">
+                  <td className="border border-[var(--border-table)] p-1">
                     <div className="flex justify-center gap-2">
                       <button
                         className={`w-8 h-8 p-1 rounded flex justify-center items-center ${
                           attendance[student.id] === "present"
-                            ? "bg-[#ACE184] text-[#49B029]"
-                            : "bg-[#CCCCCC] text-[#666666]"
+                            ? "bg-[var(--bg-present)] text-[var(--text-present)]"
+                            : "bg-[var(--bg-neutral-badge)] text-[var(--text-neutral-badge)]"
                         }`}
                         onClick={() => handleAttendance(student.id, "present")}
                       >
@@ -371,8 +378,8 @@ const TeacherAttendance = () => {
                       <button
                         className={`w-8 h-8 p-1 rounded flex justify-center items-center ${
                           attendance[student.id] === "absent"
-                            ? "bg-[#FF6669] text-[#990003]"
-                            : "bg-[#CCCCCC] text-[#666666]"
+                            ? "bg-[var(--bg-absent)] text-[var(--text-absent)]"
+                            : "bg-[var(--bg-neutral-badge)] text-[var(--text-neutral-badge)]"
                         }`}
                         onClick={() => handleAttendance(student.id, "absent")}
                       >
@@ -391,7 +398,7 @@ const TeacherAttendance = () => {
           <button
             onClick={handleSubmit}
             disabled={isSubmitting}
-            className="h-10 px-4 bg-[#005596] rounded-lg flex items-center gap-2 hover:bg-[#003e6e] text-white text-sm font-semibold font-['Inter'] disabled:opacity-70 disabled:cursor-not-allowed"
+            className="h-10 px-4 bg-[var(--bg-btn-primary)] rounded-lg flex items-center gap-2 hover:bg-[var(--bg-btn-primary-hover)] text-white text-sm font-semibold font-['Inter'] disabled:opacity-70 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
               <><Loader2 className="w-4 h-4 animate-spin" /> Submitting...</>

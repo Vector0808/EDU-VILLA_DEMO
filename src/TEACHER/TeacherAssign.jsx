@@ -6,6 +6,7 @@ import API from "../API/axiosConfig"; // centralized axios instance
 import Group from "../assets/Group.png";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import TSidemenu from "./TSidemenu";
+import ThemeToggle from "../components/ThemeToggle";
 import { Trash2, Download, ChevronDown, ChevronUp, Search, Loader2 } from "lucide-react";
 import { FaMicrophone, FaVideo, FaFilePdf, FaTrash } from "react-icons/fa";
 
@@ -289,36 +290,39 @@ const TeacherAssign = () => {
         <div className="flex h-auto">
           <TSidemenu />
 
-          <main className="overflow-x-auto flex-1  h-screen bg-white">
-            <div className="bg-[#F0EADC] min-h-screen   pb-[30px] text-gray-800">
+          <main className="overflow-x-auto flex-1  h-screen bg-[var(--bg-app)]">
+            <div className="bg-[var(--bg-app)] min-h-screen   pb-[30px] text-[var(--text-primary)]">
               <div>
                 {/* Header */}
 
-                <div className="flex flex-row gap-[30px]  ">
-                  <img
-                    src={teacher?.photo || "/men.png"}
-                    className="w-[40px] h-[51px] mt-[9px]  ml-[30px] object-cover rounded-full"
-                  />
+                <div className="flex flex-row justify-between items-center pr-8">
+                  <div className="flex flex-row gap-[30px]  ">
+                    <img
+                      src={teacher?.photo || "/men.png"}
+                      className="w-[40px] h-[51px] mt-[9px]  ml-[30px] object-cover rounded-full"
+                    />
 
-                  <div className="flex mt-[20px] gap-[30px] ">
-                    <p className="text-center justify-start text-black text-sm font-semibold font-['Poppins'] capitalize">
-                      Name: {teacher?.fullName}
-                    </p>
+                    <div className="flex mt-[20px] gap-[30px] ">
+                      <p className="text-center justify-start text-[var(--text-primary)] text-sm font-semibold font-['Poppins'] capitalize">
+                        Name: {teacher?.fullName}
+                      </p>
 
-                    <p className="text-center justify-start text-black text-sm font-semibold font-['Poppins'] capitalize">
-                      Ph No: {teacher?.mobile}
-                    </p>
-                    <p className="text-center justify-start text-black text-sm font-semibold font-['Poppins'] capitalize">
-                      Email: {teacher?.email}
-                    </p>
+                      <p className="text-center justify-start text-[var(--text-primary)] text-sm font-semibold font-['Poppins'] capitalize">
+                        Ph No: {teacher?.mobile}
+                      </p>
+                      <p className="text-center justify-start text-[var(--text-primary)] text-sm font-semibold font-['Poppins'] capitalize">
+                        Email: {teacher?.email}
+                      </p>
+                    </div>
                   </div>
+                  <ThemeToggle className="mt-2" />
                 </div>
-                <div className="border-b -mx-0.25 mb-[30px] mt-[6px] border-[#A3A68A]"></div>
+                <div className="border-b -mx-0.25 mb-[30px] mt-[6px] border-[var(--border-divider)]"></div>
 
                 {/* Title */}
-                <div className=" w-[1215px] h-14 bg-[#D3DABE]  mx-[15px] rounded-[5px] gap-[2.5px] border-b-[3px] border-[#576238] flex items-center justify-center ">
+                <div className=" w-[1215px] h-14 bg-[var(--bg-card-sage-bar)]  mx-[15px] rounded-[5px] gap-[2.5px] border-b-[3px] border-[var(--border-brand)] flex items-center justify-center ">
                   <img src="/assign.svg" alt="" className="w-6 h-6  " />
-                  <p className="text-center justify-start text-black text-2xl font-semibold font-['Inter'] capitalize">
+                  <p className="text-center justify-start text-[var(--text-primary)] text-2xl font-semibold font-['Inter'] capitalize">
                     Assignment
                   </p>
                 </div>
@@ -327,7 +331,7 @@ const TeacherAssign = () => {
                 <div className="flex ml-[15px] ">
                   {/* Sidebar */}
                   <div className="bg-transparent  mt-[20px]  mr-[20px] rounded">
-                    <h2 className="w-36  rounded-[5px]  outline-1 outline-offset-[-1px] outline-[#576238] inline-flex justify-center items-center text-center  mb-[20px]  text-black text-2xl font-semibold font-['Inter'] capitalize">
+                    <h2 className="w-36  rounded-[5px]  outline-1 outline-offset-[-1px] outline-[var(--border-brand)] inline-flex justify-center items-center text-center  mb-[20px]  text-[var(--text-primary)] text-2xl font-semibold font-['Inter'] capitalize">
                       CLASSES
                     </h2>
                     <ul className="space-y-[15px]">
@@ -337,8 +341,8 @@ const TeacherAssign = () => {
                           <li
                             key={cls}
                             onClick={() => handleClassClick(cls)}
-                            className={` w-36 rounded-[5px] border-r-[3px] border-black  gap-2 cursor-pointer px-2 py-1 flex items-center   text-center  text-black text-2xl font-semibold font-['Inter'] capitalize ${
-                              classSelected === cls ? "bg-[#D3DABE]" : ""
+                            className={` w-36 rounded-[5px] border-r-[3px] border-[var(--border-dark)]  gap-2 cursor-pointer px-2 py-1 flex items-center   text-center  text-[var(--text-primary)] text-2xl font-semibold font-['Inter'] capitalize ${
+                              classSelected === cls ? "bg-[var(--bg-input-sage)]" : ""
                             }`}
                           >
                             <div>
@@ -356,7 +360,7 @@ const TeacherAssign = () => {
                   </div>
 
                   {/* Assignment Form (DESKTOP) */}
-                  <div className="flex flex-col border w-[1050px] h-auto pb-[20px] border-[#576238] rounded-[10px] mt-[20px] ">
+                  <div className="flex flex-col border w-[1050px] h-auto pb-[20px] border-[var(--border-brand)] rounded-[10px] mt-[20px] ">
                     {/* Two-column layout */}
                     <div className="flex ">
                       {/* Left side: Title + Subject + Textarea + Submit */}
@@ -368,24 +372,24 @@ const TeacherAssign = () => {
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
                             placeholder="Title"
-                            className="h-[40px] w-[120px] px-2 bg-[#D3DABE] rounded-[10px] 
-                     text-black text-xl font-semibold font-['Clash_Display'] 
-                     placeholder:text-center placeholder:align-middle"
+                            className="h-[40px] w-[120px] px-2 bg-[var(--bg-input-sage)] rounded-[10px] 
+                     text-[var(--text-primary)] text-xl font-semibold font-['Clash_Display'] 
+                     placeholder:text-center placeholder:align-middle placeholder:text-[var(--placeholder-input)]"
                           />
                           <input
                             type="text"
                             value={subject}
                             onChange={(e) => setSubject(e.target.value)}
                             placeholder="Subject"
-                            className="h-[40px] w-[120px] px-2 bg-[#D3DABE] rounded-[10px] 
-                     text-black text-xl font-semibold font-['Clash_Display'] 
-                     placeholder:text-center placeholder:align-middle"
+                            className="h-[40px] w-[120px] px-2 bg-[var(--bg-input-sage)] rounded-[10px] 
+                     text-[var(--text-primary)] text-xl font-semibold font-['Clash_Display'] 
+                     placeholder:text-center placeholder:align-middle placeholder:text-[var(--placeholder-input)]"
                           />
 
                           <select
                             value={sectionSelected}
                             onChange={(e) => setSectionSelected(e.target.value)}
-                            className="h-[40px] w-[120px] px-2 bg-[#D3DABE] rounded-[10px]"
+                            className="h-[40px] w-[120px] px-2 bg-[var(--bg-input-sage)] text-[var(--text-primary)] rounded-[10px]"
                           >
                             {sections.map((sec) => (
                               <option key={sec} value={sec}>
@@ -402,9 +406,9 @@ const TeacherAssign = () => {
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
                             placeholder="Assignment"
-                            className="w-112 h-48 bg-[#D3DABE] rounded-[10px] p-2 
-                     text-black text-xl font-semibold font-['Clash_Display'] 
-                     placeholder:text-center placeholder:align-bottom "
+                            className="w-112 h-48 bg-[var(--bg-input-sage)] rounded-[10px] p-2 
+                     text-[var(--text-primary)] text-xl font-semibold font-['Clash_Display'] 
+                     placeholder:text-center placeholder:align-bottom placeholder:text-[var(--placeholder-input)]"
                           ></textarea>
                         </div>
 
@@ -412,7 +416,7 @@ const TeacherAssign = () => {
                         <button
                           onClick={handleSubmit}
                           disabled={uploading}
-                          className="w-36 mt-[20px] h-12 flex justify-center bg-[#005596] rounded-[10px] items-center ml-[15px] disabled:opacity-70 disabled:cursor-not-allowed"
+                          className="w-36 mt-[20px] h-12 flex justify-center bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] rounded-[10px] items-center ml-[15px] disabled:opacity-70 disabled:cursor-not-allowed"
                         >
                           <span className="justify-center flex items-center gap-[8px] text-white text-xl font-semibold font-['Inter'] leading-loose">
                             {uploading && !file ? (
@@ -427,7 +431,7 @@ const TeacherAssign = () => {
                       {/* Right side: File Upload + Upload button */}
                       <div className="flex flex-col justify-start gap-2 px-[15px]">
                         {/* Desktop Media Box */}
-                        <div className="border-2 border-dashed w-106 h-48 mt-[55px] border-[#576238] bg-white rounded-[10px] flex items-center justify-center text-[#576238] relative overflow-hidden">
+                        <div className="border-2 border-dashed w-106 h-48 mt-[55px] border-[var(--border-brand)] bg-[var(--bg-card)] rounded-[10px] flex items-center justify-center text-[var(--text-brand)] relative overflow-hidden">
                           {recordingType === "video" ? (
                             <LiveVideo stream={streamRef.current} />
                           ) : previewUrl ? (
@@ -457,13 +461,13 @@ const TeacherAssign = () => {
                         <div className="flex flex-wrap justify-center gap-2">
                           {!isRecording && !file && (
                             <>
-                              <button onClick={() => startRecording("audio")} className="bg-[#576238] hover:bg-[#4d5738] text-white px-3 py-1.5 rounded-[5px] text-sm font-semibold flex items-center gap-1 transition-colors">
+                              <button onClick={() => startRecording("audio")} className="bg-[var(--bg-brand-strong)] hover:bg-[var(--bg-brand-muted-hover)] text-white px-3 py-1.5 rounded-[5px] text-sm font-semibold flex items-center gap-1 transition-colors">
                                 Voice <FaMicrophone />
                               </button>
-                              <button onClick={() => startRecording("video")} className="bg-[#576238] hover:bg-[#4d5738] text-white px-3 py-1.5 rounded-[5px] text-sm font-semibold flex items-center gap-1 transition-colors">
+                              <button onClick={() => startRecording("video")} className="bg-[var(--bg-brand-strong)] hover:bg-[var(--bg-brand-muted-hover)] text-white px-3 py-1.5 rounded-[5px] text-sm font-semibold flex items-center gap-1 transition-colors">
                                 Video <FaVideo />
                               </button>
-                              <label className="bg-[#576238] hover:bg-[#4d5738] cursor-pointer text-white px-3 py-1.5 rounded-[5px] text-sm font-semibold flex items-center gap-1 transition-colors">
+                              <label className="bg-[var(--bg-brand-strong)] hover:bg-[var(--bg-brand-muted-hover)] cursor-pointer text-white px-3 py-1.5 rounded-[5px] text-sm font-semibold flex items-center gap-1 transition-colors">
                                 File <FaFilePdf />
                                 <input type="file" className="hidden" onChange={handleFileChange} />
                               </label>
@@ -489,7 +493,7 @@ const TeacherAssign = () => {
                         {/* Upload button */}
                         <button
                           onClick={handleSubmit}
-                          className={`bg-[#005596] w-106 h-10 mt-[15px] rounded-[10px] hover:bg-[#23608e] text-white text-xl font-semibold font-['Inter'] leading-loose inline-flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed`}
+                          className={`bg-[var(--bg-btn-primary)] w-106 h-10 mt-[15px] rounded-[10px] hover:bg-[var(--bg-btn-primary-hover)] text-white text-xl font-semibold font-['Inter'] leading-loose inline-flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed`}
                           disabled={uploading}
                         >
                           {uploading && file ? (
@@ -499,28 +503,28 @@ const TeacherAssign = () => {
                           )}
                         </button>
 
-                        <div className="flex items-center gap-2 mt-4 mb-2 bg-white rounded-md border border-gray-300 px-3 py-2 w-full">
-                          <Search className="text-gray-500 w-5 h-5" />
+                        <div className="flex items-center gap-2 mt-4 mb-2 bg-[var(--bg-input-card)] rounded-md border border-[var(--border-input)] px-3 py-2 w-full">
+                          <Search className="text-[var(--text-subtle)] w-5 h-5" />
                           <input
                             type="text"
                             placeholder="Search by subject..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="outline-none w-full text-gray-700 font-medium"
+                            className="outline-none w-full text-[var(--text-body)] placeholder:text-[var(--placeholder-input)] font-medium bg-transparent"
                           />
                         </div>
 
                         {/* Existing Assignments List */}
                         <div className="max-h-[300px] overflow-y-auto space-y-3 mt-3 pr-2">
                           {filteredAssignments.length === 0 ? (
-                            <p className="text-gray-500 text-sm italic">
+                            <p className="text-[var(--text-subtle)] text-sm italic">
                               No assignments found.
                             </p>
                           ) : (
                             filteredAssignments.map((a) => (
                               <div
                                 key={a.id}
-                                className="border border-gray-300 bg-white rounded-xl shadow-sm hover:shadow-md transition-all"
+                                className="border border-[var(--border-input)] bg-[var(--bg-card)] rounded-xl shadow-sm hover:shadow-md transition-all"
                               >
                                 {/* Header row */}
                                 <div
@@ -528,10 +532,10 @@ const TeacherAssign = () => {
                                   onClick={() => toggleExpand(a.id)}
                                 >
                                   <div>
-                                    <p className="font-semibold text-[#005596] text-lg">
+                                    <p className="font-semibold text-[var(--text-link)] text-lg">
                                       {a.subject}
                                     </p>
-                                    <p className="text-sm text-gray-600">
+                                    <p className="text-sm text-[var(--text-muted)]">
                                       {a.title} — {a.section}
                                     </p>
                                   </div>
@@ -546,7 +550,7 @@ const TeacherAssign = () => {
                                         target="_blank"
                                         rel="noreferrer"
                                         onClick={(e) => e.stopPropagation()}
-                                        className="bg-[#005596]  hover:bg-[#004080] text-white text-sm px-3 py-1.5 rounded-md flex items-center gap-1"
+                                        className="bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] text-white text-sm px-3 py-1.5 rounded-md flex items-center gap-1"
                                       >
                                         <Download className="w-4 h-4 " />{" "}
                                         Download
@@ -559,34 +563,34 @@ const TeacherAssign = () => {
                                         e.stopPropagation();
                                         handleDelete(a.id);
                                       }}
-                                      className="hover:text-red-800"
+                                      className="hover:text-red-500 text-[var(--text-primary)]"
                                     >
                                       <Trash2 className="w-5 h-5" />
                                     </button>
 
                                     {/* ⬇️ Expand / Collapse */}
                                     {expandedId === a.id ? (
-                                      <ChevronUp className="text-gray-500 w-5 h-5" />
+                                      <ChevronUp className="text-[var(--text-subtle)] w-5 h-5" />
                                     ) : (
-                                      <ChevronDown className="text-gray-500 w-5 h-5" />
+                                      <ChevronDown className="text-[var(--text-subtle)] w-5 h-5" />
                                     )}
                                   </div>
                                 </div>
 
                                 {/* Expanded content */}
                                 {expandedId === a.id && (
-                                  <div className="bg-gray-50 px-4 pb-3">
+                                  <div className="bg-[var(--bg-card-subtle)] px-4 pb-3">
                                     <p
                                       contentEditable
                                       suppressContentEditableWarning
                                       onBlur={(e) =>
                                         handleEdit(a.id, e.target.textContent)
                                       }
-                                      className="text-gray-700 text-sm border border-gray-300 rounded-md p-2 bg-white"
+                                      className="text-[var(--text-body)] text-sm border border-[var(--border-input)] rounded-md p-2 bg-[var(--bg-input-card)]"
                                     >
                                       {a.description}
                                     </p>
-                                    <p className="text-xs text-gray-400 mt-1">
+                                    <p className="text-xs text-[var(--text-faint)] mt-1">
                                       Created on: {a.created_at}
                                     </p>
                                   </div>
@@ -608,40 +612,43 @@ const TeacherAssign = () => {
 
       {/* ================= ANDROID / MOBILE VIEW (NEW) ================= */}
       <div className="md:hidden">
-        <div className="flex min-h-screen bg-[#F0EADC]">
+        <div className="flex min-h-screen bg-[var(--bg-app)]">
           <div className="h-screen sticky top-0 flex-shrink-0">
             <TSidemenu />
           </div>
 
           <main className=" flex-1 h-screen overflow-y-auto px-2 py-2 overflow-x-hidden">
-            <div className="bg-[#F0EADC]  pb- text-gray-800 ">
+            <div className="bg-[var(--bg-app)]  pb- text-[var(--text-primary)] ">
               {/* Header – stacked, tight */}
               {/* Header */}
-              <div className="flex items-center mb-4">
-                <img
-                  src={teacher?.photo || "/men.png"}
-                  alt="Teacher"
-                  className="w-[64px] h-[84px] rounded-md object-cover"
-                />
-                <div className="ml-4 text-left ">
-                  <p className="text-[#000] font-semibold font-[poppins] text-xs">
-                    Name: {teacher?.fullName}
-                  </p> 
-                  <p className="font-semibold text-[#000] font-[poppins] text-xs">
-                    Ph No: {teacher?.mobile}
-                  </p>
-                  <p className="font-semibold text-[#000] font-[poppins] break-all text-xs">
-                    Email: {teacher?.email}
-                  </p>
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center">
+                  <img
+                    src={teacher?.photo || "/men.png"}
+                    alt="Teacher"
+                    className="w-[64px] h-[84px] rounded-md object-cover"
+                  />
+                  <div className="ml-4 text-left ">
+                    <p className="text-[var(--text-primary)] font-semibold font-[poppins] text-xs">
+                      Name: {teacher?.fullName}
+                    </p> 
+                    <p className="font-semibold text-[var(--text-primary)] font-[poppins] text-xs">
+                      Ph No: {teacher?.mobile}
+                    </p>
+                    <p className="font-semibold text-[var(--text-primary)] font-[poppins] break-all text-xs">
+                      Email: {teacher?.email}
+                    </p>
+                  </div>
                 </div>
+                <ThemeToggle />
               </div>
 
-              <div className="border  -mx-3   mb-[15px] border-[#A3A68A]" />
+              <div className="border  -mx-3   mb-[15px] border-[var(--border-divider)]" />
 
               {/* Assignment title bar */}
-              <div className="w-auto   h-12 bg-[#D3DABE]  rounded-[5px] border-b-[3px] border-[#576238] flex items-center justify-center mb-3">
+              <div className="w-auto   h-12 bg-[var(--bg-card-sage-bar)]  rounded-[5px] border-b-[3px] border-[var(--border-brand)] flex items-center justify-center mb-3">
                 <img src="/assign.svg" alt="" className="w-5  h-5 mr-2" />
-                <p className="text-black text-lg font-semibold font-['Inter'] capitalize">
+                <p className="text-[var(--text-primary)] text-lg font-semibold font-['Inter'] capitalize">
                   Assignment
                 </p>
               </div>
@@ -650,7 +657,7 @@ const TeacherAssign = () => {
               <div className="flex   gap-3">
                 {/* Classes column – small like screenshot */}
                 <div className="">
-                  <h2 className="w-15 rounded-[5px] outline outline-[#576238] flex justify-center items-center text-center mb-2 text-black text-xs font-semibold font-['Inter']">
+                  <h2 className="w-15 rounded-[5px] outline outline-[var(--border-brand)] flex justify-center items-center text-center mb-2 text-[var(--text-primary)] text-xs font-semibold font-['Inter']">
                     Classes
                   </h2>
                   <ul className="space-y-1.5">
@@ -660,8 +667,8 @@ const TeacherAssign = () => {
                         <li
                           key={cls}
                           onClick={() => handleClassClick(cls)}
-                          className={` rounded-[5px] border-r-[3px] border-black gap-1 cursor-pointer px-1 py-1 flex items-center text-center  font-semibold font-['Inter'] ${
-                            classSelected === cls ? "bg-[#D3DABE]" : ""
+                          className={` rounded-[5px] border-r-[3px] border-[var(--border-dark)] gap-1 cursor-pointer px-1 py-1 flex items-center text-center  font-semibold font-['Inter'] ${
+                            classSelected === cls ? "bg-[var(--bg-input-sage)]" : ""
                           }`}
                         >
                           <img src={Group} alt="" className="w-4 h-4 mr-1" />
@@ -682,27 +689,27 @@ const TeacherAssign = () => {
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
                         placeholder="Title"
-                        className="h-9 w-[30px] flex-1 px-2 bg-[#D3DABE] rounded-[10px] text-black text-xs font-semibold font-['Clash_Display'] placeholder:text-center"
+                        className="h-9 w-[30px] flex-1 px-2 bg-[var(--bg-input-sage)] rounded-[10px] text-[var(--text-primary)] text-xs font-semibold font-['Clash_Display'] placeholder:text-center placeholder:text-[var(--placeholder-input)]"
                       />
                       <input
                         type="text"
                         value={subject}
                         onChange={(e) => setSubject(e.target.value)}
                         placeholder="Subject"
-                        className="h-9 w-[30px] flex-1 px-2 bg-[#D3DABE] rounded-[10px] text-black text-xs font-semibold font-['Clash_Display'] placeholder:text-center"
+                        className="h-9 w-[30px] flex-1 px-2 bg-[var(--bg-input-sage)] rounded-[10px] text-[var(--text-primary)] text-xs font-semibold font-['Clash_Display'] placeholder:text-center placeholder:text-[var(--placeholder-input)]"
                       />
                     </div>
 
                     <select
                       value={sectionSelected}
                       onChange={(e) => setSectionSelected(e.target.value)}
-                      className="h-9 w-full px-2 bg-[#D3DABE] rounded-[10px] text-xs"
+                      className="h-9 w-full px-2 bg-[var(--bg-input-sage)] text-[var(--text-primary)] rounded-[10px] text-xs"
                     >
                       {sections.map((sec) => (
                         <option
                           key={sec}
                           value={sec}
-                          className="bg-transparent w-auto"
+                          className="bg-[var(--bg-dropdown)] w-auto"
                         >
                           {sec}
                         </option>
@@ -716,13 +723,13 @@ const TeacherAssign = () => {
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Assignment"
-                    className="w-full bg-[#D3DABE] rounded-[10px] p-2 text-black text-xs font-semibold font-['Clash_Display'] placeholder:text-center"
+                    className="w-full bg-[var(--bg-input-sage)] rounded-[10px] p-2 text-[var(--text-primary)] text-xs font-semibold font-['Clash_Display'] placeholder:text-center placeholder:text-[var(--placeholder-input)]"
                   />
 
                   {/* Submit */}
                   <button
                     onClick={handleSubmit}
-                    className={`bg-[#005596] w-full h-9 rounded-[10px] hover:bg-[#23608e] text-white text-sm font-semibold font-['Inter'] flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed`}
+                    className={`bg-[var(--bg-btn-primary)] w-full h-9 rounded-[10px] hover:bg-[var(--bg-btn-primary-hover)] text-white text-sm font-semibold font-['Inter'] flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed`}
                     disabled={uploading}
                   >
                     {uploading && !file ? (
@@ -733,7 +740,7 @@ const TeacherAssign = () => {
                   </button>
 
                   {/* Mobile Upload Area */}
-                  <div className="border-2 border-dashed w-full h-32 border-[#576238] rounded-[10px] flex items-center justify-center text-[#576238] text-xs font-semibold bg-[#F0EADC] relative overflow-hidden">
+                  <div className="border-2 border-dashed w-full h-32 border-[var(--border-brand)] rounded-[10px] flex items-center justify-center text-[var(--text-brand)] text-xs font-semibold bg-[var(--bg-app)] relative overflow-hidden">
                     {recordingType === "video" ? (
                       <LiveVideo stream={streamRef.current} />
                     ) : previewUrl ? (
@@ -743,8 +750,8 @@ const TeacherAssign = () => {
                         <audio src={previewUrl} controls className="w-full px-2" />
                       ) : (
                         <div className="flex flex-col items-center">
-                          <FaFilePdf className="text-2xl text-gray-400 mb-1" />
-                          <span className="text-gray-600 font-medium text-center break-all px-2 text-xs">
+                          <FaFilePdf className="text-2xl text-[var(--text-faint)] mb-1" />
+                          <span className="text-[var(--text-muted)] font-medium text-center break-all px-2 text-xs">
                             {file?.name}
                           </span>
                         </div>
@@ -763,13 +770,13 @@ const TeacherAssign = () => {
                   <div className="flex flex-wrap justify-center gap-1.5">
                     {!isRecording && !file && (
                       <>
-                        <button onClick={() => startRecording("audio")} className="bg-[#576238] hover:bg-[#4d5738] text-white px-2 py-1 rounded-[5px] text-[10px] font-semibold flex items-center gap-1 transition-colors">
+                        <button onClick={() => startRecording("audio")} className="bg-[var(--bg-brand-strong)] hover:bg-[var(--bg-brand-muted-hover)] text-white px-2 py-1 rounded-[5px] text-[10px] font-semibold flex items-center gap-1 transition-colors">
                           Voice <FaMicrophone />
                         </button>
-                        <button onClick={() => startRecording("video")} className="bg-[#576238] hover:bg-[#4d5738] text-white px-2 py-1 rounded-[5px] text-[10px] font-semibold flex items-center gap-1 transition-colors">
+                        <button onClick={() => startRecording("video")} className="bg-[var(--bg-brand-strong)] hover:bg-[var(--bg-brand-muted-hover)] text-white px-2 py-1 rounded-[5px] text-[10px] font-semibold flex items-center gap-1 transition-colors">
                           Video <FaVideo />
                         </button>
-                        <label className="bg-[#576238] hover:bg-[#4d5738] cursor-pointer text-white px-2 py-1 rounded-[5px] text-[10px] font-semibold flex items-center gap-1 transition-colors">
+                        <label className="bg-[var(--bg-brand-strong)] hover:bg-[var(--bg-brand-muted-hover)] cursor-pointer text-white px-2 py-1 rounded-[5px] text-[10px] font-semibold flex items-center gap-1 transition-colors">
                           File <FaFilePdf />
                           <input type="file" className="hidden" onChange={handleFileChange} />
                         </label>
@@ -794,7 +801,7 @@ const TeacherAssign = () => {
 
                   <button
                     onClick={handleSubmit}
-                    className={`bg-[#005596] w-full h-9 rounded-[10px] hover:bg-[#23608e] text-white text-sm font-semibold font-['Inter'] flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed`}
+                    className={`bg-[var(--bg-btn-primary)] w-full h-9 rounded-[10px] hover:bg-[var(--bg-btn-primary-hover)] text-white text-sm font-semibold font-['Inter'] flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed`}
                     disabled={uploading}
                   >
                     {uploading && file ? (
@@ -805,38 +812,38 @@ const TeacherAssign = () => {
                   </button>
 
                   {/* Search */}
-                  <div className="flex items-center gap-2 mt-1 bg-white rounded-md border border-gray-300 px-3 py-1.5 w-full">
-                    <Search className="text-gray-500 w-4 h-4" />
+                  <div className="flex items-center gap-2 mt-1 bg-[var(--bg-input-card)] rounded-md border border-[var(--border-input)] px-3 py-1.5 w-full">
+                    <Search className="text-[var(--text-subtle)] w-4 h-4" />
                     <input
                       type="text"
                       placeholder="Search by subject..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="outline-none w-full text-[11px] text-gray-700 font-medium"
+                      className="outline-none w-full text-[11px] text-[var(--text-body)] placeholder:text-[var(--placeholder-input)] font-medium bg-transparent"
                     />
                   </div>
 
                   {/* Assignment list – scrollable */}
                   <div className="max-h-64 overflow-y-auto space-y-2 pr-1 w-auto pb-2 mt-1">
                     {filteredAssignments.length === 0 ? (
-                      <p className="text-gray-500 text-xs italic">
+                      <p className="text-[var(--text-subtle)] text-xs italic">
                         No assignments found.
                       </p>
                     ) : (
                       filteredAssignments.map((a) => (
                         <div
                           key={a.id}
-                          className="border border-gray-300 bg-white rounded-lg shadow-sm"
+                          className="border border-[var(--border-input)] bg-[var(--bg-card)] rounded-lg shadow-sm"
                         >
                           <div
                             className="flex justify-between items-center p-2 cursor-pointer"
                             onClick={() => toggleExpand(a.id)}
                           >
                             <div className="flex-1 min-w-0">
-                              <p className="font-semibold text-[#005596] truncate text-sm">
+                              <p className="font-semibold text-[var(--text-link)] truncate text-sm">
                                 {a.subject}
                               </p>
-                              <p className="text-[11px]  break-words line-clamp-2 text-gray-600">
+                              <p className="text-[11px]  break-words line-clamp-2 text-[var(--text-muted)]">
                                 {a.title} — {a.section}
                               </p>
                             </div>
@@ -849,7 +856,7 @@ const TeacherAssign = () => {
                                   target="_blank"
                                   rel="noreferrer"
                                   onClick={(e) => e.stopPropagation()}
-                                  className="bg-[#005596] hover:bg-[#004080] text-white text-[10px] px-2 py-1 rounded flex items-center gap-1"
+                                  className="bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] text-white text-[10px] px-2 py-1 rounded flex items-center gap-1"
                                 >
                                   <Download className="w-3 h-3" /> Download
                                 </a>
@@ -859,31 +866,31 @@ const TeacherAssign = () => {
                                   e.stopPropagation();
                                   handleDelete(a.id);
                                 }}
-                                className="hover:text-red-800"
+                                className="hover:text-red-500 text-[var(--text-primary)]"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
                               {expandedId === a.id ? (
-                                <ChevronUp className="text-gray-500 w-4 h-4" />
+                                <ChevronUp className="text-[var(--text-subtle)] w-4 h-4" />
                               ) : (
-                                <ChevronDown className="text-gray-500 w-4 h-4" />
+                                <ChevronDown className="text-[var(--text-subtle)] w-4 h-4" />
                               )}
                             </div>
                           </div>
 
                           {expandedId === a.id && (
-                            <div className="bg-gray-50 px-3 pb-2">
+                            <div className="bg-[var(--bg-card-subtle)] px-3 pb-2">
                               <p
                                 contentEditable
                                 suppressContentEditableWarning
                                 onBlur={(e) =>
                                   handleEdit(a.id, e.target.textContent)
                                 }
-                                className="text-gray-700 text-[11px] border border-gray-300 rounded-md p-2 bg-white"
+                                className="text-[var(--text-body)] text-[11px] border border-[var(--border-input)] rounded-md p-2 bg-[var(--bg-input-card)]"
                               >
                                 {a.description}
                               </p>
-                              <p className="text-[10px] text-gray-400 mt-1">
+                              <p className="text-[10px] text-[var(--text-faint)] mt-1">
                                 Created on: {a.created_at}
                               </p>
                             </div>

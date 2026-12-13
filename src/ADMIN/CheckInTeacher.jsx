@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import API from "../API/axiosConfig";
 import { Navigate, Link, useParams } from "react-router-dom"; // Adjust path if needed
 import ADSidemenu from "./ADSidemenu";
+import ThemeToggle from "../components/ThemeToggle";
 // teacher list component
 const CheckInTeacher = () => {
   const [teachers, setTeachers] = useState([]);
@@ -37,46 +38,47 @@ const CheckInTeacher = () => {
 
   return (
     <div className="flex h-screen">
-      <aside className="w-[270px] grid-cols-[270px_1fr]  h-screen bg-[#586734] sticky top-0 left-0">
+      <aside className="w-[270px] grid-cols-[270px_1fr]  h-screen bg-[var(--bg-sidebar)] sticky top-0 left-0">
         <ADSidemenu />
       </aside>
-      <main className="overflow-x-auto w-[100vw]  h-screen bg-white">
-        <div className="bg-[#F0EADC] min-h-screen">
+      <main className="overflow-x-auto w-[100vw]  h-screen bg-[var(--bg-app)]">
+        <div className="bg-[var(--bg-app)] text-[var(--text-primary)] min-h-screen">
           {/* Header */}
           <div className="flex justify-between items-center mb-[16px]">
-            <h1 className="text-4xl font-semibold font-['Poppins'] ml-[48px] mt-[10px] text-[#576238]">
+            <h1 className="text-4xl font-semibold font-['Poppins'] ml-[48px] mt-[10px] text-[var(--text-brand)]">
               CHECK IN
             </h1>
-            <div className="flex items-center mt-[10px]">
-              <div className="bg-[#576238] text-white w-10 h-10 rounded-full flex items-center justify-center">
+            <div className="flex items-center mt-[10px] gap-3">
+              <ThemeToggle />
+              <div className="bg-[var(--bg-brand-strong)] text-white w-10 h-10 rounded-full flex items-center justify-center">
                 👤
               </div>
-              <div className="text-sm ml-[15px] text-[#576238] mr-[15px]">
+              <div className="text-sm ml-[5px] text-[var(--text-brand)] mr-[15px]">
                 <div className="font-semibold">{admininfo?.name}</div>
-                <div className="text-xs">{admininfo?.email}</div>
+                <div className="text-xs text-[var(--text-muted)]">{admininfo?.email}</div>
               </div>
             </div>
           </div>
 
-          <div className="border-b -mx-0.25 mb-[30px] border-[#576238]"></div>
+          <div className="border-b -mx-0.25 mb-[30px] border-[var(--border-brand)]"></div>
 
           {/* Top Buttons */}
           <div className="flex pl-[30px] gap-3 mb-6">
             <Link
               to=""
-              className="text-black inline-flex justify-center items-center gap-2 h-[36px] w-auto px-3.5 py-2 bg-[#FFD95D] rounded-[5px] font-bold"
+              className="text-[var(--text-pill-gold)] inline-flex justify-center items-center gap-2 h-[36px] w-auto px-3.5 py-2 bg-[var(--bg-pill-gold)] rounded-[5px] font-bold"
             >
               TEACHERS
             </Link>
             <Link
               to={`/checkinsalary/${teacher_id}`}
-              className="border border-[#FBDD7C] h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
+              className="border border-[var(--border-pill-gold)] text-[var(--text-primary)] h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
             >
               SALARY LOOKUP
             </Link>
             <Link
               to={`/checkintattendance/${teacher_id}`}
-              className="border border-[#FBDD7C] h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
+              className="border border-[var(--border-pill-gold)] text-[var(--text-primary)] h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
             >
               Attendance LOOKUP
             </Link>
@@ -91,14 +93,14 @@ const CheckInTeacher = () => {
                 .map((teacher) => (
                   <div
                     key={teacher.id}
-                    className="flex jjustify-center gap-[100px] border-b-2  border-[#C9C8B3] py-1 items-center"
+                    className="flex jjustify-center gap-[100px] border-b-2  border-[var(--border-primary)] py-1 items-center"
                   >
                     <span className="font-bold h-[42px] w-[142px]">
                       {teacher.name}
                     </span>
                     <Link
                       to={`/mainteachercheckin/${teacher.id}`}
-                      className="text-white  font-semibold font-['Poppins']  py-1  text-sm w-[100px] h-[32px] p-2 bg-[#005596] rounded-[5px] inline-flex justify-center items-center gap-2"
+                      className="text-white  font-semibold font-['Poppins']  py-1  text-sm w-[100px] h-[32px] p-2 bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] rounded-[5px] inline-flex justify-center items-center gap-2"
                     >
                       Check in
                     </Link>
@@ -111,14 +113,14 @@ const CheckInTeacher = () => {
               {teachers.slice(Math.ceil(teachers.length / 2)).map((teacher) => (
                 <div
                   key={teacher.id}
-                  className="flex justify-center gap-[100px] border-b-2 border-[#C9C8B3] py-1  items-center"
+                  className="flex justify-center gap-[100px] border-b-2 border-[var(--border-primary)] py-1  items-center"
                 >
                   <span className="font-bold h-[42px] w-[142px]">
                     {teacher.name}
                   </span>
                   <Link
                     to={`/mainteachercheckin/${teacher.id}`}
-                    className="text-white  font-semibold font-['Poppins']  py-1  text-sm w-[100px] h-[32px] p-2 bg-[#005596] rounded-[5px] inline-flex justify-center items-center gap-2"
+                    className="text-white  font-semibold font-['Poppins']  py-1  text-sm w-[100px] h-[32px] p-2 bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] rounded-[5px] inline-flex justify-center items-center gap-2"
                   >
                     Check in
                   </Link>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Check, X } from "lucide-react";
 import ADSidemenu from "./ADSidemenu";
+import ThemeToggle from "../components/ThemeToggle";
 import API from "../API/axiosConfig";
 import { Loader2 } from "lucide-react";
  
@@ -121,33 +122,34 @@ const MarkAttendance = () => {
 
   return (
     <div className="flex h-screen">
-      <aside className="w-[270px] grid-cols-[270px_1fr]  h-screen bg-[#586734] sticky top-0 left-0">
+      <aside className="w-[270px] grid-cols-[270px_1fr]  h-screen bg-[var(--bg-sidebar)] sticky top-0 left-0">
         <ADSidemenu />
       </aside>
 
-      <main className="overflow-x-auto w-full  h-screen bg-white">
-        <div className="bg-[#F0EADC]  min-h-screen">
+      <main className="overflow-x-auto w-full  h-screen bg-[var(--bg-app)]">
+        <div className="bg-[var(--bg-app)] text-[var(--text-primary)]  min-h-screen">
           {/* Title */}
           <div>
             <div className="flex justify-between items-center ]  mb-[10px]  ">
-              <h1 className="text-4xl font-['Poppins'] font-semibold ml-[32px] mt-[10px] text-[#576238]">
+              <h1 className="text-4xl font-['Poppins'] font-semibold ml-[32px] mt-[10px] text-[var(--text-brand)]">
                 MARK ATTENDANCE
               </h1>
-              <div className="flex items-center mt-[10px] ">
-                <div className="bg-[#576238] text-white w-10 h-10 rounded-full flex items-center justify-center">
+              <div className="flex items-center mt-[10px] gap-3">
+                <ThemeToggle />
+                <div className="bg-[var(--bg-brand-strong)] text-white w-10 h-10 rounded-full flex items-center justify-center">
                   👤
                 </div>
-                <div className="text-sm ml-[15px] text-[#576238] mr-[15px]">
+                <div className="text-sm ml-[5px] text-[var(--text-brand)] mr-[15px]">
                   <div className="font-semibold">{admininfo?.name}</div>
-                  <div className="text-xs">{admininfo?.email}</div>
+                  <div className="text-xs text-[var(--text-muted)]">{admininfo?.email}</div>
                 </div>
               </div>
             </div>
-            <div className="border-b -mx-0.25 mb-[30px] mt-[16px] border-[#576238]"></div>
+            <div className="border-b -mx-0.25 mb-[30px] mt-[16px] border-[var(--border-brand)]"></div>
 
             <input
               type="date"
-              className="border-2 border-[#B6B79E] ml-[30px] rounded-md mb-[19.5px] px-2 py-1 font-semibold font-['Poppins']"
+              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] ml-[30px] rounded-md mb-[19.5px] px-2 py-1 font-semibold font-['Poppins']"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
             />
@@ -156,7 +158,7 @@ const MarkAttendance = () => {
             <div className=" ml-[30px] pb-[30px] mr-[30px] ">
               <table className="w-full  text-center">
                 <thead className="w-full">
-                  <tr className="bg-[#576238] text-base font-semibold font-['Poppins'] capitalize text-white">
+                  <tr className="bg-[var(--bg-table-header)] text-base font-semibold font-['Poppins'] capitalize text-[var(--text-table-header)]">
                     <th className="p-3 ">Serial No</th>
                     <th className="p-3 ">Name</th>
                     <th className="p-3 grid  ">Status</th>
@@ -165,25 +167,25 @@ const MarkAttendance = () => {
                 <tbody>
                   {attendanceData.map((teacher, index) => (
                     <tr key={teacher.id} className="">
-                      <td className=" border border-[#CAC8B3] justify-start text-black text-2xl font-semibold font-['Poppins'] capitalize">
+                      <td className=" border border-[var(--border-primary)] justify-start text-[var(--text-primary)] text-2xl font-semibold font-['Poppins'] capitalize">
                         {index + 1}
                       </td>
-                      <td className=" border border-[#CAC8B3] justify-start text-black text-2xl font-semibold font-['Poppins'] capitalize ">
+                      <td className=" border border-[var(--border-primary)] justify-start text-[var(--text-primary)] text-2xl font-semibold font-['Poppins'] capitalize ">
                         {teacher.name}
                       </td>
 
                       <div className=" justify-center    grid grid-flow-col grid-cols-2 items-center ">
                         {/* ✅ Present Button in its own td with light green pad */}
-                        <td className="border  grid-cols-1 border-[#CAC8B3] p-2">
+                        <td className="border  grid-cols-1 border-[var(--border-primary)] p-2">
                           <div className=" p-[2px] rounded-md ">
                             <button
                               onClick={() =>
                                 handleStatusChange(teacher.id, "Present")
                               }
-                              className={`w-24 h-8 p-2 bg-[#ACE184] rounded-[5px] inline-flex justify-center items-center gap-2 text-[#49B029] text-xs font-semibold font-['Poppins'] capitalize hover:bg-[#a7dc97] transition ${
+                              className={`w-24 h-8 p-2 rounded-[5px] inline-flex justify-center items-center gap-2 text-xs font-semibold font-['Poppins'] capitalize transition ${
                                 teacher.status === "Present"
-                                  ? "bg-[#ACE184] text-[#49B029]  "
-                                  : "bg-[#CCCCCC] text-[#666666]"
+                                  ? "bg-[var(--bg-present)] text-[var(--text-present)]"
+                                  : "bg-[var(--bg-neutral-badge)] text-[var(--text-neutral-badge)]"
                               }`}
                             >
                               <Check className="w-4 h-4" /> Present
@@ -192,7 +194,7 @@ const MarkAttendance = () => {
                         </td>
 
                         {/* ❌ Absent Button in its own td with light red pad */}
-                        <td className="border border-[#CAC8B3] p-2">
+                        <td className="border border-[var(--border-primary)] p-2">
                           <div className=" p-[2px] rounded-md inline-block">
                             <button
                               onClick={() =>
@@ -200,8 +202,8 @@ const MarkAttendance = () => {
                               }
                               className={`w-24 h-8 p-2 rounded-[5px] inline-flex justify-center items-center gap-2 text-xs font-semibold font-['Poppins'] capitalize transition ${
                                 teacher.status === "Absent"
-                                  ? "bg-[#FF6669] text-[#990003]"
-                                  : "bg-[#CCCCCC] text-[#666666]"
+                                  ? "bg-[var(--bg-absent)] text-[var(--text-absent)]"
+                                  : "bg-[var(--bg-neutral-badge)] text-[var(--text-neutral-badge)]"
                               }`}
                             >
                               <X className="w-4 h-4" /> Absent
@@ -217,7 +219,7 @@ const MarkAttendance = () => {
                <button
   onClick={handleSubmit}
   disabled={isSubmitting}
-  className={`h-10 px-6 bg-[#005596] rounded-md text-white text-lg font-semibold hover:bg-[#003e6e] transition flex items-center justify-center gap-2
+  className={`h-10 px-6 bg-[var(--bg-btn-primary)] rounded-md text-white text-lg font-semibold hover:bg-[var(--bg-btn-primary-hover)] transition flex items-center justify-center gap-2
     ${isSubmitting ? "opacity-70 cursor-not-allowed" : ""}`}
 >
   {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}

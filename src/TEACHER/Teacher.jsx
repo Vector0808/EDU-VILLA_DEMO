@@ -1,6 +1,7 @@
 /* eslint-disable no-unused-vars */
 import React, { useEffect, useState } from 'react';
 import TSidemenu from './TSidemenu';
+import ThemeToggle from '../components/ThemeToggle';
 import { FaPlus, FaLink, FaPaperPlane, FaRegImage } from 'react-icons/fa';
 import { Loader2 } from 'lucide-react';
 import API from '../API/axiosConfig';
@@ -164,7 +165,7 @@ const Teacher = () => {
     }, []);
 
   return (
-    <div className="flex h-screen bg-[#EBE5D9] font-['Poppins',sans-serif] overflow-hidden">
+    <div className="flex h-screen bg-[var(--bg-app-alt)] text-[var(--text-primary)] font-['Poppins',sans-serif] overflow-hidden">
       {/* Sidebar */}
       <TSidemenu />
 
@@ -172,51 +173,55 @@ const Teacher = () => {
      <div className="flex-1 overflow-y-auto w-full">
         
         {/* Header Information */}
-        <div className="hidden sm:flex flex-row gap-[30px]">
-          <img
-            src={teacher.photo || "/men.png"}
-            alt="Teacher"
-            className="w-[40px] h-[51px] mt-[9px] ml-[30px]  object-cover rounded-full"
-          />
+        <div className="hidden sm:flex flex-row justify-between items-center pr-8">
+          <div className="flex flex-row gap-[30px]">
+            <img
+              src={teacher.photo || "/men.png"}
+              alt="Teacher"
+              className="w-[40px] h-[51px] mt-[9px] ml-[30px]  object-cover rounded-full"
+            />
 
-          <div className="flex mt-[20px] gap-[30px]">
-            <p className="text-black text-sm font-semibold font-[Poppins]">
-              Name: {teacher?.name}
-            </p>
+            <div className="flex mt-[20px] gap-[30px]">
+              <p className="text-[var(--text-primary)] text-sm font-semibold font-[Poppins]">
+                Name: {teacher?.name}
+              </p>
 
-          
+              <p className="text-[var(--text-primary)] text-sm font-semibold font-[Poppins]">
+                Email ID: {teacher?.email}
+              </p>
 
-            <p className="text-black text-sm font-semibold font-[Poppins]">
-              Email ID: {teacher?.email}
-            </p>
-
-            <p className="text-black text-sm font-semibold font-[Poppins]">
-              Ph No: {teacher?.phone}
-            </p>
+              <p className="text-[var(--text-primary)] text-sm font-semibold font-[Poppins]">
+                Ph No: {teacher?.phone}
+              </p>
+            </div>
           </div>
+          <ThemeToggle className="mt-2" />
         </div>
 
-        <div className="sm:hidden flex items-center mb-4 mt-2 px-2">
-          <img
-            src={teacher.photo || "/men.png"}
-            alt="Teacher"
-            className="w-[64px] h-[84px] rounded-md object-cover"
-          /> 
-          <div className="ml-4 text-left">
-            <p className="text-[#000] font-semibold font-[poppins] text-xs">
-              Name: {teacher?.name}
-            </p>
-            <p className="text-[#000] font-semibold font-[poppins] text-xs">
-              Ph No: {teacher?.phone}
-            </p>
-            <p className="text-[#000] font-semibold font-[poppins] break-all text-xs">
-              Email: {teacher?.email}
-            </p>
+        <div className="sm:hidden flex items-center justify-between mb-4 mt-2 px-2">
+          <div className="flex items-center">
+            <img
+              src={teacher.photo || "/men.png"}
+              alt="Teacher"
+              className="w-[64px] h-[84px] rounded-md object-cover"
+            /> 
+            <div className="ml-4 text-left">
+              <p className="text-[var(--text-primary)] font-semibold font-[poppins] text-xs">
+                Name: {teacher?.name}
+              </p>
+              <p className="text-[var(--text-primary)] font-semibold font-[poppins] text-xs">
+                Ph No: {teacher?.phone}
+              </p>
+              <p className="text-[var(--text-primary)] font-semibold font-[poppins] break-all text-xs">
+                Email: {teacher?.email}
+              </p>
+            </div>
           </div>
+          <ThemeToggle />
         </div>
 
-        <div className="sm:hidden border border-[#A3A68A] mb-5"></div>
-        <div className="hidden sm:block border-b sm:mt-[5.7px] mb-[30px] border-[#A3A68A]" />
+        <div className="sm:hidden border border-[var(--border-divider)] mb-5"></div>
+        <div className="hidden sm:block border-b sm:mt-[5.7px] mb-[30px] border-[var(--border-divider)]" />
 
         {/* Dashboard Grid - 3x2 Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mx-[10px] lg:mx-[30px] mb-[30px]">
@@ -224,15 +229,15 @@ const Teacher = () => {
           {/* ----- ROW 1 ----- */}
           
           {/* Card 1: Generate Live Class Links */}
-          <div className="bg-white rounded shadow-sm flex flex-col overflow-hidden min-h-[300px]">
-            <div className="bg-[#F5EDFD] text-[#636273] font-bold text-[13px] sm:text-[15px] px-4 sm:px-5 py-3 sm:py-3.5">
+          <div className="bg-[var(--bg-card)] rounded shadow-sm flex flex-col overflow-hidden min-h-[300px]">
+            <div className="bg-[var(--bg-card-soft)] text-[var(--text-muted)] font-bold text-[13px] sm:text-[15px] px-4 sm:px-5 py-3 sm:py-3.5">
               Generate Live Class Links
             </div>
             <div className="p-4 sm:p-5 flex-1 flex flex-col space-y-4">
               <div className="grid grid-cols-1 gap-4">
                 <div>
-                  <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Class</label>
-                  <select name="class_id" value={liveClassData.class_id} onChange={handleLiveClassChange} className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-white">
+                  <label className="block text-[12px] sm:text-[13px] font-bold text-[var(--text-muted)] mb-1.5">Class</label>
+                  <select name="class_id" value={liveClassData.class_id} onChange={handleLiveClassChange} className="w-full border border-[var(--border-input)] rounded p-2 text-[var(--text-input)] outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-[var(--bg-input-card)]">
                     <option value="">Select</option>
                     <option value="1">Class 1</option>
                     <option value="2">Class 2</option>
@@ -242,8 +247,8 @@ const Teacher = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Subject</label>
-                  <select name="subject" value={liveClassData.subject} onChange={handleLiveClassChange} className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-white">
+                  <label className="block text-[12px] sm:text-[13px] font-bold text-[var(--text-muted)] mb-1.5">Subject</label>
+                  <select name="subject" value={liveClassData.subject} onChange={handleLiveClassChange} className="w-full border border-[var(--border-input)] rounded p-2 text-[var(--text-input)] outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-[var(--bg-input-card)]">
                     <option value="">Select</option>
                     <option value="Math">Math</option>
                     <option value="Science">Science</option>
@@ -255,28 +260,28 @@ const Teacher = () => {
 
               <div className="flex gap-3 sm:gap-4">
                 <div className="flex-1">
-                  <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Date</label>
+                  <label className="block text-[12px] sm:text-[13px] font-bold text-[var(--text-muted)] mb-1.5">Date</label>
                   <input 
                     type="date" 
                     name="date"
                     value={liveClassData.date}
                     onChange={handleLiveClassChange}
-                    className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm" 
+                    className="w-full border border-[var(--border-input)] bg-[var(--bg-input-card)] rounded p-2 text-[var(--text-input)] outline-none focus:border-purple-300 text-[12px] sm:text-sm" 
                   />
                 </div>
                 <div className="flex-1">
-                  <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Time</label>
+                  <label className="block text-[12px] sm:text-[13px] font-bold text-[var(--text-muted)] mb-1.5">Time</label>
                   <input 
                     type="time" 
                     name="time"
                     value={liveClassData.time}
                     onChange={handleLiveClassChange}
-                    className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm" 
+                    className="w-full border border-[var(--border-input)] bg-[var(--bg-input-card)] rounded p-2 text-[var(--text-input)] outline-none focus:border-purple-300 text-[12px] sm:text-sm" 
                   />
                 </div>
               </div>
               <div className="mt-auto pt-2">
-                  <button onClick={handleGenerateLiveClass} disabled={isGeneratingLive} className="w-full bg-[#7C85A3] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[#68708C] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed">
+                  <button onClick={handleGenerateLiveClass} disabled={isGeneratingLive} className="w-full bg-[var(--bg-tab-slate-active)] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[var(--bg-tab-slate-hover)] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed">
                     {isGeneratingLive ? (
                       <><Loader2 className="w-4 h-4 animate-spin" /> Generating...</>
                     ) : (
@@ -288,29 +293,29 @@ const Teacher = () => {
           </div>
 
           {/* Card 2: Raise an Issue */}
-          <div className="bg-white rounded shadow-sm flex flex-col overflow-hidden min-h-[300px]">
-            <div className="bg-[#F5EDFD] text-[#636273] font-bold text-[13px] sm:text-[15px] px-4 sm:px-5 py-3 sm:py-3.5">
+          <div className="bg-[var(--bg-card)] rounded shadow-sm flex flex-col overflow-hidden min-h-[300px]">
+            <div className="bg-[var(--bg-card-soft)] text-[var(--text-muted)] font-bold text-[13px] sm:text-[15px] px-4 sm:px-5 py-3 sm:py-3.5">
               Raise an Issue
             </div>
             
             <div className="p-4 sm:p-5 flex-1 flex flex-col space-y-4">
               <div className="flex flex-col flex-1">
-                <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Application Details</label>
+                <label className="block text-[12px] sm:text-[13px] font-bold text-[var(--text-muted)] mb-1.5">Application Details</label>
                 <textarea 
                   value={issueMsg}
                   onChange={(e) => setIssueMsg(e.target.value)}
-                  className="w-full border border-gray-300 rounded p-3 text-gray-500 outline-none focus:border-purple-300 text-[12px] sm:text-sm resize-none flex-1 placeholder:text-gray-400" 
+                  className="w-full border border-[var(--border-input)] bg-[var(--bg-input-card)] rounded p-3 text-[var(--text-input)] outline-none focus:border-purple-300 text-[12px] sm:text-sm resize-none flex-1 placeholder:text-[var(--placeholder-input)]" 
                   placeholder="Type here..."
                 ></textarea>
               </div>
               
-              <label className="border border-dashed border-[#8E9B71] rounded-md py-2.5 flex items-center justify-center gap-2 text-[#58633F] font-bold cursor-pointer hover:bg-gray-50 text-[13px] sm:text-[14px]">
+              <label className="border border-dashed border-[var(--border-sage)] rounded-md py-2.5 flex items-center justify-center gap-2 text-[var(--text-brand)] font-bold cursor-pointer hover:bg-[var(--bg-table-row-hover)] text-[13px] sm:text-[14px]">
                  {issueFile ? issueFile.name : 'Select Attachment'} <FaRegImage className="text-lg mt-0.5" />
                  <input type="file" className="hidden" onChange={(e) => setIssueFile(e.target.files[0])} />
               </label>
               
               <div className="mt-1">
-                 <button onClick={handleRaiseIssue} disabled={isRaisingIssue} className="w-full bg-[#7C85A3] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[#68708C] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed">
+                 <button onClick={handleRaiseIssue} disabled={isRaisingIssue} className="w-full bg-[var(--bg-tab-slate-active)] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[var(--bg-tab-slate-hover)] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed">
                    {isRaisingIssue ? (
                      <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</>
                    ) : (
@@ -322,16 +327,16 @@ const Teacher = () => {
           </div>
 
           {/* Card 3: Generate Exam Links */}
-          <div className="bg-white rounded shadow-sm flex flex-col overflow-hidden min-h-[300px]">
-            <div className="bg-[#F5EDFD] text-[#636273] font-bold text-[13px] sm:text-[15px] px-4 sm:px-5 py-3 sm:py-3.5">
+          <div className="bg-[var(--bg-card)] rounded shadow-sm flex flex-col overflow-hidden min-h-[300px]">
+            <div className="bg-[var(--bg-card-soft)] text-[var(--text-muted)] font-bold text-[13px] sm:text-[15px] px-4 sm:px-5 py-3 sm:py-3.5">
               Generate Exam Links
             </div>
             <div className="p-4 sm:p-5 flex-1 flex flex-col space-y-4">
               
               <div className="grid grid-cols-1 gap-4">
                 <div>
-                  <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Class</label>
-                  <select name="class_id" value={examLinkData.class_id} onChange={handleExamLinkChange} className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-white">
+                  <label className="block text-[12px] sm:text-[13px] font-bold text-[var(--text-muted)] mb-1.5">Class</label>
+                  <select name="class_id" value={examLinkData.class_id} onChange={handleExamLinkChange} className="w-full border border-[var(--border-input)] rounded p-2 text-[var(--text-input)] outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-[var(--bg-input-card)]">
                     <option value="">Select</option>
                     <option value="1">Class 1</option>
                     <option value="2">Class 2</option> 
@@ -341,8 +346,8 @@ const Teacher = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Subject</label>
-                  <select name="subject" value={examLinkData.subject} onChange={handleExamLinkChange} className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-white">
+                  <label className="block text-[12px] sm:text-[13px] font-bold text-[var(--text-muted)] mb-1.5">Subject</label>
+                  <select name="subject" value={examLinkData.subject} onChange={handleExamLinkChange} className="w-full border border-[var(--border-input)] rounded p-2 text-[var(--text-input)] outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-[var(--bg-input-card)]">
                     <option value="">Select</option>
                     <option value="Math">Math</option>
                     <option value="Science">Science</option>
@@ -354,28 +359,28 @@ const Teacher = () => {
 
               <div className="flex gap-3 sm:gap-4">
                 <div className="flex-1">
-                  <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Date</label>
+                  <label className="block text-[12px] sm:text-[13px] font-bold text-[var(--text-muted)] mb-1.5">Date</label>
                   <input 
                     type="date" 
                     name="date"
                     value={examLinkData.date}
                     onChange={handleExamLinkChange}
-                    className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm uppercase" 
+                    className="w-full border border-[var(--border-input)] bg-[var(--bg-input-card)] rounded p-2 text-[var(--text-input)] outline-none focus:border-purple-300 text-[12px] sm:text-sm uppercase" 
                   />
                 </div>
                 <div className="flex-1">
-                  <label className="block text-[12px] sm:text-[13px] font-bold text-gray-600 mb-1.5">Time</label>
+                  <label className="block text-[12px] sm:text-[13px] font-bold text-[var(--text-muted)] mb-1.5">Time</label>
                   <input 
                     type="time" 
                     name="time"
                     value={examLinkData.time}
                     onChange={handleExamLinkChange}
-                    className="w-full border border-gray-300 rounded p-2 text-gray-400 outline-none focus:border-purple-300 text-[12px] sm:text-sm" 
+                    className="w-full border border-[var(--border-input)] bg-[var(--bg-input-card)] rounded p-2 text-[var(--text-input)] outline-none focus:border-purple-300 text-[12px] sm:text-sm" 
                   />
                 </div>
               </div>
               <div className="mt-auto pt-2">
-                  <button onClick={handleGenerateExamLink} disabled={isGeneratingExam} className="w-full bg-[#7C85A3] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[#68708C] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed">
+                  <button onClick={handleGenerateExamLink} disabled={isGeneratingExam} className="w-full bg-[var(--bg-tab-slate-active)] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[var(--bg-tab-slate-hover)] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed">
                     {isGeneratingExam ? (
                       <><Loader2 className="w-4 h-4 animate-spin" /> Generating...</>
                     ) : (
@@ -390,107 +395,107 @@ const Teacher = () => {
           {/* ----- ROW 2 ----- */}
           
           {/* Card 4: Live Classes / Exam Links List */}
-          <div className="bg-white flex flex-col overflow-hidden h-[350px] min-w-0 shadow-sm rounded">
-            <div className="flex bg-[#F5EDFD]">
+          <div className="bg-[var(--bg-card)] flex flex-col overflow-hidden h-[350px] min-w-0 shadow-sm rounded">
+            <div className="flex bg-[var(--bg-card-soft)] shrink-0">
               <button 
-                className={`flex-1 sm:flex-none px-4 sm:px-6 py-2.5 font-bold text-[12px] sm:text-[13px] ${activeTabLeft === 'Live Classes' ? 'bg-[#D6C1F2] text-black' : 'text-gray-500 hover:bg-[#eae0f5]'}`}
+                className={`flex-1 sm:flex-none px-4 sm:px-6 py-2.5 font-bold text-[12px] sm:text-[13px] ${activeTabLeft === 'Live Classes' ? 'bg-[var(--bg-tab-purple-active)] text-[var(--text-primary)]' : 'text-[var(--text-subtle)] hover:bg-[var(--bg-card-soft-hover)]'}`}
                 onClick={() => setActiveTabLeft('Live Classes')}
               >
                 Live Classes
               </button>
               <button 
-                className={`flex-1 sm:flex-none px-4 sm:px-6 py-2.5 font-bold text-[12px] sm:text-[13px] ${activeTabLeft === 'Exam Links' ? 'bg-[#D6C1F2] text-black' : 'text-gray-500 hover:bg-[#eae0f5]'}`}
+                className={`flex-1 sm:flex-none px-4 sm:px-6 py-2.5 font-bold text-[12px] sm:text-[13px] ${activeTabLeft === 'Exam Links' ? 'bg-[var(--bg-tab-purple-active)] text-[var(--text-primary)]' : 'text-[var(--text-subtle)] hover:bg-[var(--bg-card-soft-hover)]'}`}
                 onClick={() => setActiveTabLeft('Exam Links')}
               >
                 Exam Links
               </button>
             </div>
             
-            <div className="p-4 sm:p-5 flex-1 flex flex-col space-y-4 overflow-y-auto overflow-x-hidden">
+            <div className="p-4 sm:p-5 flex-1 min-h-0 flex flex-col space-y-4 overflow-y-auto overflow-x-hidden">
                {(Array.isArray(activeTabLeft === 'Live Classes' ? liveClasses : examLinks)
   ? (activeTabLeft === 'Live Classes' ? liveClasses : examLinks)
   : []
 ).map((item, i) => (
-                  <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-1 border-b sm:border-none border-gray-100 pb-3 sm:pb-0">
+                  <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-1 border-b sm:border-none border-[var(--border-card-subtle)] pb-3 sm:pb-0 shrink-0">
                      <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-1 sm:gap-2 w-full sm:w-auto overflow-hidden">
-                        <span className="font-bold text-black text-[12px] sm:text-[13px] whitespace-nowrap">Class {item.class_id} - {item.subject}</span>
-                        <span className="text-[#007BFF] text-[12px] sm:text-[13px] tracking-widest font-semibold truncate w-full sm:w-auto">'{item.link}'</span>
+                        <span className="font-bold text-[var(--text-primary)] text-[12px] sm:text-[13px] whitespace-nowrap">Class {item.class_id} - {item.subject}</span>
+                        <span className="text-[var(--text-link)] text-[12px] sm:text-[13px] tracking-widest font-semibold truncate w-full sm:w-auto">'{item.link}'</span>
                      </div>
-                     <button onClick={() => window.open(item.link, '_blank')} className="bg-[#586734] text-white px-5 py-1.5 text-[12px] font-semibold hover:bg-[#4a572c] transition-colors w-full sm:w-auto mt-2 sm:mt-0">
+                     <button onClick={() => window.open(item.link, '_blank')} className="bg-[var(--bg-brand)] text-white px-5 py-1.5 text-[12px] font-semibold hover:bg-[var(--bg-brand-hover)] transition-colors w-full sm:w-auto mt-2 sm:mt-0">
                        Join Now
                      </button>
                   </div>
                ))}
                {(activeTabLeft === 'Live Classes' ? liveClasses : examLinks).length === 0 && (
-                 <div className="text-gray-400 text-sm text-center py-4">No links found.</div>
+                 <div className="text-[var(--text-faint)] text-sm text-center py-4">No links found.</div>
                )}
             </div>
           </div>
 
           {/* Card 5: Competition */}
-          <div className="bg-white flex flex-col overflow-hidden h-[350px] min-w-0 shadow-sm rounded">
-            <div className="bg-white text-gray-500 font-bold text-[13px] sm:text-[14px] px-5 py-3 rounded-t">
+          <div className="bg-[var(--bg-card)] flex flex-col overflow-hidden h-[350px] min-w-0 shadow-sm rounded">
+            <div className="bg-[var(--bg-card)] text-[var(--text-subtle)] font-bold text-[13px] sm:text-[14px] px-5 py-3 rounded-t shrink-0">
               Competition
             </div>
-            <div className="px-5">
+            <div className="px-5 shrink-0">
                <button 
-                  className={`px-6 py-1.5 font-bold text-[12px] sm:text-[13px] ${activeTabCenter === 'links' ? 'bg-[#7C85A3] text-white' : 'bg-[#C5CBE0] text-gray-600'} rounded-t`}
+                  className={`px-6 py-1.5 font-bold text-[12px] sm:text-[13px] ${activeTabCenter === 'links' ? 'bg-[var(--bg-tab-slate-active)] text-white' : 'bg-[var(--bg-tab-slate-inactive)] text-[var(--text-muted)]'} rounded-t`}
                   onClick={() => setActiveTabCenter('links')}
                 >
                   links
                </button>
             </div>
             
-            <div className="px-4 sm:px-5 pb-5 flex-1 flex flex-col space-y-4 overflow-hidden">
-              <div className="border border-gray-300 p-4 flex-1 flex flex-col space-y-4 rounded overflow-y-auto overflow-x-hidden">
+            <div className="px-4 sm:px-5 pb-5 flex-1 min-h-0 flex flex-col space-y-4 overflow-hidden">
+              <div className="border border-[var(--border-input)] p-4 flex-1 flex flex-col space-y-4 rounded overflow-y-auto overflow-x-hidden">
                  {(Array.isArray(competitions) ? competitions : []).map((item, i) => (
-                    <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-1 border-b sm:border-none border-gray-100 pb-3 sm:pb-0 last:border-0 last:pb-0">
+                    <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-1 border-b sm:border-none border-[var(--border-card-subtle)] pb-3 sm:pb-0 last:border-0 last:pb-0 shrink-0">
                        <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-1 sm:gap-2 w-full sm:w-auto overflow-hidden">
-                          <span className="font-bold text-black text-[12px] sm:text-[13px] whitespace-nowrap">{item.name}</span>
-                          <span className="text-[#007BFF] text-[12px] sm:text-[13px] tracking-widest font-semibold truncate w-full sm:w-auto">'{item.link}'</span>
+                          <span className="font-bold text-[var(--text-primary)] text-[12px] sm:text-[13px] whitespace-nowrap">{item.name}</span>
+                          <span className="text-[var(--text-link)] text-[12px] sm:text-[13px] tracking-widest font-semibold truncate w-full sm:w-auto">'{item.link}'</span>
                        </div>
-                       <button onClick={() => window.open(item.link, '_blank')} className="bg-[#586734] text-white px-5 py-1.5 text-[12px] font-semibold hover:bg-[#4a572c] transition-colors w-full sm:w-auto mt-2 sm:mt-0">
+                       <button onClick={() => window.open(item.link, '_blank')} className="bg-[var(--bg-brand)] text-white px-5 py-1.5 text-[12px] font-semibold hover:bg-[var(--bg-brand-hover)] transition-colors w-full sm:w-auto mt-2 sm:mt-0">
                          Join Now
                        </button>
                     </div>
                  ))}
                  {competitions.length === 0 && (
-                   <div className="text-gray-400 text-sm text-center py-4">No competitions found.</div>
+                   <div className="text-[var(--text-faint)] text-sm text-center py-4">No competitions found.</div>
                  )}
               </div>
             </div>
           </div>
 
           {/* Card 6: Admin / Student Notices */}
-          <div className="bg-white flex flex-col overflow-hidden h-[350px] min-w-0 shadow-sm rounded">
-            <div className="flex bg-[#F5EDFD]">
+          <div className="bg-[var(--bg-card)] flex flex-col overflow-hidden h-[350px] min-w-0 shadow-sm rounded">
+            <div className="flex bg-[var(--bg-card-soft)] shrink-0">
               <button 
-                className={`flex-1 sm:flex-none px-6 py-2.5 font-bold text-[12px] sm:text-[14px] ${activeTabRight === 'Admin' ? 'bg-[#A471E2] text-black' : 'text-gray-500 hover:bg-[#eae0f5]'}`}
+                className={`flex-1 sm:flex-none px-6 py-2.5 font-bold text-[12px] sm:text-[14px] ${activeTabRight === 'Admin' ? 'bg-[var(--bg-tab-purple-strong)] text-white' : 'text-[var(--text-subtle)] hover:bg-[var(--bg-card-soft-hover)]'}`}
                 onClick={() => setActiveTabRight('Admin')}
               >
                 Admin
               </button>
               <button 
-                className={`flex-1 sm:flex-none px-6 py-2.5 font-bold text-[12px] sm:text-[14px] ${activeTabRight === 'Student' ? 'bg-[#A471E2] text-black' : 'text-gray-500 hover:bg-[#eae0f5]'}`}
+                className={`flex-1 sm:flex-none px-6 py-2.5 font-bold text-[12px] sm:text-[14px] ${activeTabRight === 'Student' ? 'bg-[var(--bg-tab-purple-strong)] text-white' : 'text-[var(--text-subtle)] hover:bg-[var(--bg-card-soft-hover)]'}`}
                 onClick={() => setActiveTabRight('Student')}
               >
                 Student
               </button>
             </div>
-            <div className="p-4 sm:p-5 flex-1 flex flex-col space-y-4 overflow-y-auto overflow-x-hidden">
+            <div className="p-4 sm:p-5 flex-1 min-h-0 flex flex-col space-y-4 overflow-y-auto overflow-x-hidden">
                {notices.filter(n => activeTabRight === 'Admin' ? (n.target === 'teacher' || n.target === 'all' || !n.target) : (n.target === 'student')).map((notice, i) => (
-                 <div key={i} className="border border-gray-100 rounded shadow-sm p-4 flex flex-col sm:flex-row gap-4 sm:items-center">
-                    <div className="h-[46px] w-[46px] text-green-700 bg-white rounded-full flex-shrink-0 flex items-center justify-center border border-gray-300 overflow-hidden p-0.5">
+                 <div key={i} className="border border-[var(--border-card-subtle)] rounded shadow-sm p-4 flex flex-col sm:flex-row gap-4 sm:items-center shrink-0">
+                    <div className="h-[46px] w-[46px] text-green-700 bg-white rounded-full flex-shrink-0 flex items-center justify-center border border-[var(--border-input)] overflow-hidden p-0.5">
                        <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${notice.title}&backgroundColor=ffffff`} alt="Avatar" className="w-full h-full object-cover" />
                     </div>
                     <div className="flex flex-col justify-center">
-                      <span className="font-bold text-black text-[12px] sm:text-[13px] mb-1">{notice.title || "NOTICE"}</span>
-                      <p className="text-[11px] sm:text-[12px] font-medium text-gray-900 leading-tight">{notice.message}</p>
+                      <span className="font-bold text-[var(--text-primary)] text-[12px] sm:text-[13px] mb-1">{notice.title || "NOTICE"}</span>
+                      <p className="text-[11px] sm:text-[12px] font-medium text-[var(--text-secondary)] leading-tight">{notice.message}</p>
                     </div>
                  </div>
                ))}
                {notices.filter(n => activeTabRight === 'Admin' ? (n.target === 'teacher' || n.target === 'all' || !n.target) : (n.target === 'student')).length === 0 && (
-                 <div className="text-gray-400 text-sm text-center py-4">No notices found.</div>
+                 <div className="text-[var(--text-faint)] text-sm text-center py-4">No notices found.</div>
                )}
             </div>
           </div>
