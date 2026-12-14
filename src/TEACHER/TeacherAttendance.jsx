@@ -12,6 +12,7 @@ import SelectDropdown from "../components/SelectDropdown";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import { useParams } from "react-router-dom";
 import { set } from "date-fns";
+import { toast } from "react-toastify";
 
 const TeacherAttendance = () => {
   const { classname } = useParams();
@@ -98,13 +99,13 @@ const TeacherAttendance = () => {
   // ✅ Submit attendance
   const handleSubmit = async () => {
     if (!Class || !selectedDate) {
-      alert("Please select Class and Date before submitting!");
+      toast.warning("Please select Class and Date before submitting!");
       return;
     }
 
     const today = new Date().toISOString().split("T")[0];
     if (selectedDate !== today) {
-      alert("Attendance can only be marked for today's date!");
+      toast.warning("Attendance can only be marked for today's date!");
       return;
     }
 
@@ -134,10 +135,10 @@ const TeacherAttendance = () => {
         }
       );
 
-      alert(res.data.message || "Attendance submitted successfully!");
+      toast.success(res.data.message || "Attendance submitted successfully!");
     } catch (err) {
       console.error("Failed to submit attendance:", err);
-      alert("Attendance already submitted for the selected date.");
+      toast.error(err.response?.data?.error || "Attendance already submitted for the selected date.");
     } finally {
       setIsSubmitting(false);
     }

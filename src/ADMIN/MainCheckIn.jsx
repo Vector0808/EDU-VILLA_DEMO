@@ -7,6 +7,7 @@ import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
 import { useCardRefresh } from "../hooks/useCardRefresh";
+import { toast } from "react-toastify";
 
 const MainCheckIn = () => {
   const [students, setStudents] = useState([]);
@@ -42,9 +43,9 @@ const MainCheckIn = () => {
   const handleCheckIn = async (id) => {
     try {
       await API.post(`/api/students/${id}/checkin`);
-      alert(`Checked in student ${id}`);
+      toast.success(`Checked in student ${id}`);
     } catch (err) {
-      alert("Failed to check in");
+      toast.error("Failed to check in");
     }
   };
 

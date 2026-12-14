@@ -8,6 +8,7 @@ import { useCardRefresh } from '../hooks/useCardRefresh';
 import { FaPlus, FaLink, FaPaperPlane, FaRegImage } from 'react-icons/fa';
 import { Loader2 } from 'lucide-react';
 import API from '../API/axiosConfig';
+import { toast } from 'react-toastify';
 
 const Teacher = () => {
    const [teacher, setTeacher] = useState({
@@ -57,7 +58,7 @@ const Teacher = () => {
 
     const handleGenerateLiveClass = async () => {
       if (!liveClassData.class_id || !liveClassData.subject || !liveClassData.date || !liveClassData.time) {
-        alert("Please fill all fields");
+        toast.warning("Please fill all fields");
         return;
       }
       setIsGeneratingLive(true);
@@ -68,11 +69,12 @@ const Teacher = () => {
           subject: liveClassData.subject,
           start_time: start_time
         });
-        alert('Live class link generated successfully!');
+        toast.success('Live class link generated successfully!');
         setLiveClassData({ class_id: '', subject: '', date: '', time: '' });
+        fetchClassesAndExams();
       } catch (error) {
         console.error(error);
-        alert(error.response?.data?.error || 'Error generating live class link');
+        toast.error(error.response?.data?.error || 'Error generating live class link');
       } finally {
         setIsGeneratingLive(false);
       }
@@ -80,7 +82,7 @@ const Teacher = () => {
 
     const handleGenerateExamLink = async () => {
       if (!examLinkData.class_id || !examLinkData.subject || !examLinkData.date || !examLinkData.time) {
-        alert("Please fill all fields");
+        toast.warning("Please fill all fields");
         return;
       }
       setIsGeneratingExam(true);
@@ -91,11 +93,12 @@ const Teacher = () => {
           subject: examLinkData.subject,
           exam_time: exam_time
         });
-        alert('Exam link generated successfully!');
+        toast.success('Exam link generated successfully!');
         setExamLinkData({ class_id: '', subject: '', date: '', time: '' });
+        fetchClassesAndExams();
       } catch (error) {
         console.error(error);
-        alert(error.response?.data?.error || 'Error generating exam link');
+        toast.error(error.response?.data?.error || 'Error generating exam link');
       } finally {
         setIsGeneratingExam(false);
       }
@@ -103,7 +106,7 @@ const Teacher = () => {
 
     const handleRaiseIssue = async () => {
       if (!issueMsg) {
-        alert("Please enter application details");
+        toast.warning("Please enter application details");
         return;
       }
       setIsRaisingIssue(true);
@@ -121,12 +124,12 @@ const Teacher = () => {
         await API.post('/api/teachers/dashboard/raise-issue', formData, {
           headers: { 'Content-Type': 'multipart/form-data' }
         });
-        alert('Issue raised successfully!');
+        toast.success('Issue raised successfully!');
         setIssueMsg('');
         setIssueFile(null);
       } catch (error) {
         console.error(error);
-        alert(error.response?.data?.error || 'Error raising issue');
+        toast.error(error.response?.data?.error || 'Error raising issue');
       } finally {
         setIsRaisingIssue(false);
       }

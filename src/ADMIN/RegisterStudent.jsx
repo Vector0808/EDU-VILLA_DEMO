@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import SelectDropdown from "../components/SelectDropdown";
+import { toast } from "react-toastify";
 
 //------------------------------------date picker
 
@@ -186,7 +187,7 @@ const RegisterStudent = () => {
         throw new Error(data.error || "Registration failed");
       }
 
-      alert("Student registered successfully!");
+      toast.success("Student registered successfully!");
 
       setFormData({
         fullName: "",
@@ -213,7 +214,9 @@ const RegisterStudent = () => {
       setStudentImage(null); // Reset image
     } catch (err) {
       console.error("Registration error:", err);
-      setError(err.message || "Error occurred while registering student");
+      const errMsg = err.message || "Error occurred while registering student";
+      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setIsLoading(false);
     }

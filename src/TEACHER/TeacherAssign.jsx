@@ -11,6 +11,7 @@ import RefreshButton from "../components/RefreshButton";
 import SelectDropdown from "../components/SelectDropdown";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import { Trash2, Download, ChevronDown, ChevronUp, Search, Loader2 } from "lucide-react";
+import { toast } from "react-toastify";
 import { FaMicrophone, FaVideo, FaFilePdf, FaTrash } from "react-icons/fa";
 
 const LiveVideo = ({ stream }) => {
@@ -130,15 +131,27 @@ const TeacherAssign = () => {
   };
 
   const handleDelete = async (id) => {
-    await API.delete(`/api/teachers/delete/assignment/${id}`);
-    fetchAssignments();
+    try {
+      await API.delete(`/api/teachers/delete/assignment/${id}`);
+      toast.success("Assignment deleted!");
+      fetchAssignments();
+    } catch (error) {
+      console.error("Delete error:", error);
+      toast.error(error.response?.data?.error || "Failed to delete assignment");
+    }
   };
 
   const handleEdit = async (id, newdesc) => {
-    await API.put(`/api/teachers/edit/assignment/${id}`, {
-      description: newdesc,
-    });
-    fetchAssignments();
+    try {
+      await API.put(`/api/teachers/edit/assignment/${id}`, {
+        description: newdesc,
+      });
+      toast.success("Assignment updated!");
+      fetchAssignments();
+    } catch (error) {
+      console.error("Edit error:", error);
+      toast.error(error.response?.data?.error || "Failed to update assignment");
+    }
   };
 
   const handleClassClick = (cls) => setClassSelected(cls);
@@ -204,7 +217,7 @@ const TeacherAssign = () => {
       setFileType(type);
     } catch (err) {
       console.error("Error accessing media devices.", err);
-      alert("Could not access camera or microphone. Please allow permissions.");
+      toast.error("Could not access camera or microphone. Please allow permissions.");
     }
   };
 
@@ -248,7 +261,7 @@ const TeacherAssign = () => {
 
   const handleSubmit = async () => {
     if (!title || !subject || !sectionSelected) {
-      alert("Please fill Title, Subject, and Section.");
+      toast.warning("Please fill Title, Subject, and Section.");
       return;
     }
 
@@ -265,7 +278,7 @@ const TeacherAssign = () => {
       const res = await API.post("/api/teachers/assign-work", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
-      alert(res.data.message || "Assignment submitted!");
+      toast.success(res.data.message || "Assignment submitted!");
       setTitle("");
       setSubject("");
       setDescription("");
@@ -273,9 +286,10 @@ const TeacherAssign = () => {
       setPreviewUrl(null);
       setFileType(null);
       setUploading(false);
+      fetchAssignments();
     } catch (error) {
       console.error("Submit error:", error);
-      alert("Assignment submission failed.");
+      toast.error(error.response?.data?.error || "Assignment submission failed.");
       setUploading(false);
     }
   };

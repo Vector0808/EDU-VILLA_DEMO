@@ -4,6 +4,7 @@ import Sidemenu from "./Sidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
 import SelectDropdown from "../components/SelectDropdown";
+import { toast } from "react-toastify";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import {
   FaMicrophone,
@@ -172,7 +173,7 @@ const StudentSubmit = () => {
       setFileType(type);
     } catch (err) {
       console.error("Error accessing media devices.", err);
-      alert("Could not access camera or microphone. Please allow permissions.");
+      toast.error("Could not access camera or microphone. Please allow permissions.");
     }
   };
 
@@ -221,7 +222,7 @@ const StudentSubmit = () => {
 
   const handleSubmit = async () => {
     if (!file) {
-      alert("Please record audio/video or select a file to submit.");
+      toast.warning("Please record audio/video or select a file to submit.");
       return;
     }
 
@@ -251,13 +252,13 @@ const StudentSubmit = () => {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
       });
-      alert("Homework submitted successfully!");
+      toast.success("Homework submitted successfully!");
       setFile(null);
       setPreviewUrl(null);
       setFileType(null);
     } catch (err) {
       console.error("Error submitting homework:", err);
-      alert("Failed to submit homework.");
+      toast.error("Failed to submit homework.");
     } finally {
       setSubmitting(false);
     }

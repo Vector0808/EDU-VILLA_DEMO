@@ -28,6 +28,7 @@ import {
 } from "react-icons/fa";
 import { FiUser } from "react-icons/fi";
 import API from "../API/axiosConfig";
+import { toast } from "react-toastify";
 
 ChartJS.register(
   CategoryScale,
@@ -187,8 +188,12 @@ const Addashboard = () => {
 
     try {
       await API.post(`/api/admin/salary/mark-paid/${teacherId}`);
+      toast.success("Teacher salary marked as paid!");
+      fetchSalaryData();
     } catch (err) {
       console.log("Mark as paid error", err);
+      toast.error(err.response?.data?.error || "Failed to mark salary as paid");
+      fetchSalaryData();
     }
   };
 
@@ -287,8 +292,12 @@ const Addashboard = () => {
         prev.filter((s) => s.id !== selectedApproval.id),
       );
       setSelectedApproval(null);
+      toast.success(
+        action === "accept" ? "Approval accepted!" : "Approval declined!"
+      );
     } catch (err) {
       console.log("Approval Action FAILED", err);
+      toast.error(err.response?.data?.error || "Failed to process approval");
     }
   };
 

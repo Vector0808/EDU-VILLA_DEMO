@@ -11,6 +11,7 @@ import UpdateStudent from "./UpdateStudent.jsx";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
 import SelectDropdown from "../components/SelectDropdown";
+import { toast } from "react-toastify";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 
 const CheckInClass = () => {
@@ -54,11 +55,11 @@ const CheckInClass = () => {
   const handleRemarksSubmit = async (student_Id) => {
     try {
       if (!student || !student_Id) {
-        alert("Invalid student or ID");
+        toast.warning("Invalid student or ID");
         return;
       }
-      if (!examName) {
-        alert("Please select an exam name");
+      if (!examName || examName === "Select term" || examName === "Select Term") {
+        toast.warning("Please select an exam name");
         return;
       }
       setRemarksLoading(true);
@@ -66,11 +67,11 @@ const CheckInClass = () => {
         remarks,
         exam_name: examName,
       });
-      alert("Remarks submitted!");
+      toast.success("Remarks submitted!");
       setRemarks("");
     } catch (err) {
       console.error("Error uploading remarks:", err);
-      alert("Failed to submit remarks");
+      toast.error(err.response?.data?.error || "Failed to submit remarks");
     } finally {
       setRemarksLoading(false);
     }
@@ -78,7 +79,7 @@ const CheckInClass = () => {
 
   const handlepaid = async (student_Id) => {
     if (!selectedMonth || selectedMonth === "Month") {
-      alert("Please select a month first");
+      toast.warning("Please select a month first");
       return;
     }
 
@@ -89,10 +90,10 @@ const CheckInClass = () => {
         month: selectedMonth,
       });
 
-      alert(`Fee marked as PAID for ${selectedMonth}`);
+      toast.success(`Fee marked as PAID for ${selectedMonth}`);
     } catch (err) {
       console.error("Error marking fee as paid:", err.response?.data || err);
-      alert("Failed to mark fee as paid");
+      toast.error(err.response?.data?.error || "Failed to mark fee as paid");
     } finally {
       setPaidLoading(false);
     }
@@ -120,10 +121,10 @@ const CheckInClass = () => {
       await API.post(`/api/admin/upload/${type}`, formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
-      alert(`${type} uploaded successfully!`);
+      toast.success(`${type} uploaded successfully!`);
     } catch (err) {
       console.error("File upload error:", err);
-      alert(`Failed to upload ${type}`);
+      toast.error(err.response?.data?.error || `Failed to upload ${type}`);
     } finally {
       if (type === "result") {
         setResultUploading(false);
@@ -136,8 +137,8 @@ const CheckInClass = () => {
 
   const [selectedMonth, setSelectedMonth] = useState("Month");
   const handleFeePayment = async () => {
-    if (!selectedMonth) {
-      alert("Please select a month!");
+    if (!selectedMonth || selectedMonth === "Month") {
+      toast.warning("Please select a month!");
       return;
     }
 
@@ -167,14 +168,14 @@ const CheckInClass = () => {
               razorpay_signature: response.razorpay_signature,
               month: selectedMonth,
             });
-            alert("✅ Payment successful and verified!");
+            toast.success("Payment successful and verified!");
             console.warn("Verify Response:", verifyRes.data);
           } catch (verifyErr) {
             console.error(
               "Verification failed:",
               verifyErr.response?.data || verifyErr
             );
-            alert("❌ Payment verification failed!");
+            toast.error("Payment verification failed!");
           }
         },
         prefill: {
@@ -191,11 +192,11 @@ const CheckInClass = () => {
 
       rzp.on("payment.failed", function (response) {
         console.error("Payment failed:", response.error);
-        alert("❌ Payment failed. Please try again.");
+        toast.error("Payment failed. Please try again.");
       });
     } catch (err) {
       console.error("Fee payment error:", err.response?.data || err);
-      alert("Failed to create order. Please try again.");
+      toast.error("Failed to create order. Please try again.");
     }
   };
 

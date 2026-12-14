@@ -1,6 +1,9 @@
 import React, { Suspense, lazy, useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 import ProtectedRoutes from "./ProtectedRoutes";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { useTheme } from "./Context/ThemeContext";
 import { requestForToken, onMessageListener } from "./firebase";
 
 
@@ -50,6 +53,8 @@ const Students = lazy(() => import("./Pages/Students"));
 const StudentSubmit = lazy(() => import("./Pages/studentSubmit"));
 
 function App() {
+  const { theme } = useTheme();
+
   useEffect(() => {
     // Request permission and get push token
     requestForToken();
@@ -57,11 +62,25 @@ function App() {
     // Listen for incoming foreground messages
     onMessageListener().then(payload => {
       console.log('Received foreground message: ', payload);
-      // You can add a toast notification here to display the payload
+      const title = payload?.notification?.title;
+      const body = payload?.notification?.body;
+      if (title || body) {
+        toast.info(title ? (body ? `${title}: ${body}` : title) : body);
+      }
     }).catch(err => console.log('Failed to listen to messages: ', err));
   }, []);
 
   return (
+    <>
+    <ToastContainer
+      position="top-right"
+      autoClose={3000}
+      newestOnTop
+      closeOnClick
+      pauseOnHover
+      draggable
+      theme={theme === "dark" ? "dark" : "light"}
+    />
     <Suspense>
      
       <Routes>
@@ -370,6 +389,7 @@ function App() {
       </Routes>
     
     </Suspense>
+    </>
   );
 }
 

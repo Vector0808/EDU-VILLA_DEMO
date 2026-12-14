@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import SelectDropdown from "../components/SelectDropdown";
+import { toast } from "react-toastify";
 
 const UpdateTeacher = ({ teacherID, onClose }) => {
   console.log("UpdateTeacher component rendered");
@@ -122,7 +123,7 @@ const UpdateTeacher = ({ teacherID, onClose }) => {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "Update failed");
 
-    alert("Teacher updated successfully!");
+    toast.success("Teacher updated successfully!");
     if (onClose) {
       onClose();
     } else {
@@ -132,6 +133,7 @@ const UpdateTeacher = ({ teacherID, onClose }) => {
   } catch (err) {
     console.error(err);
     setError(err.message);
+    toast.error(err.message || "Update failed");
   } finally {
     setIsLoading(false);
   }

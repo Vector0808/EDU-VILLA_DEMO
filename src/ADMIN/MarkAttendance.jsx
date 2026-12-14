@@ -6,6 +6,7 @@ import RefreshButton from "../components/RefreshButton";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import API from "../API/axiosConfig";
 import { Loader2 } from "lucide-react";
+import { toast } from "react-toastify";
  
 
 const MarkAttendance = () => {
@@ -114,12 +115,12 @@ const MarkAttendance = () => {
       });
 
       if (res.status === 201) {
-        alert("✅ Attendance marked successfully!");
+        toast.success("Attendance marked successfully!");
       } 
       
     } catch (error) {
       console.error("Error submitting attendance:", error);
-      alert("Attendace already marked for this date.");
+      toast.error(error.response?.data?.error || "Attendance already marked for this date.");
     }
      finally {
     setIsSubmitting(false);

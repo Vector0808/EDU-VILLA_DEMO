@@ -5,6 +5,7 @@ import RefreshButton from "../components/RefreshButton";
 import SelectDropdown from "../components/SelectDropdown";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import { Loader2 } from "lucide-react";
+import { toast } from "react-toastify";
 
 const API_BASE = "https://erp2-0-2.onrender.com";
 
@@ -271,25 +272,25 @@ const Notices = () => {
       });
       const data = await res.json();
       if (data.success) {
-        alert("Notice deleted successfully");
+        toast.success("Notice deleted successfully");
         if (target === 'student') fetchStudentNotices();
         else fetchTeacherNotices();
       } else {
-        alert(data.message || data.error || "Failed to delete notice");
+        toast.error(data.message || data.error || "Failed to delete notice");
       }
     } catch (err) {
       console.error(err);
-      alert("Error deleting notice");
+      toast.error("Error deleting notice");
     }
   };
 
   const handleSendNotice = async (target) => {
     const data = target === 'student' ? studentNoticeData : teacherNoticeData;
     
-    if (!data.title) return alert("Subject required");
-    if (target === 'student' && !data.classname) return alert("Class required");
-    if (target === 'teacher' && !data.teacher_id) return alert("Teacher required");
-    if (!data.message && !data.file) return alert("Message or attachment required");
+    if (!data.title) { toast.warning("Subject required"); return; }
+    if (target === 'student' && !data.classname) { toast.warning("Class required"); return; }
+    if (target === 'teacher' && !data.teacher_id) { toast.warning("Teacher required"); return; }
+    if (!data.message && !data.file) { toast.warning("Message or attachment required"); return; }
 
     if (target === 'student') setIsSendingStudent(true);
     else setIsSendingTeacher(true);
@@ -317,7 +318,7 @@ const Notices = () => {
       });
       const result = await res.json();
       if (res.ok || res.status === 201) {
-        alert("Notice sent successfully");
+        toast.success("Notice sent successfully");
         if (target === 'student') {
           setStudentNoticeData({ title: '', classname: '', message: '', file: null });
           fetchStudentNotices();
@@ -326,11 +327,11 @@ const Notices = () => {
           fetchTeacherNotices();
         }
       } else {
-        alert(result.error || "Failed to send notice");
+        toast.error(result.error || "Failed to send notice");
       }
     } catch (err) {
       console.error(err);
-      alert("Failed to send notice");
+      toast.error("Failed to send notice");
     } finally {
       if (target === 'student') setIsSendingStudent(false);
       else setIsSendingTeacher(false);

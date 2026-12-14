@@ -4,6 +4,7 @@ import { motion } from 'motion/react'
 import { useState } from 'react';
 import { useNavigate} from 'react-router';
 import API from "../API/axiosConfig"
+import { toast } from "react-toastify"
 
 const Delete = ({ studentID,onClose }) => {
     const [loading, setLoading] = useState(false);
@@ -11,19 +12,22 @@ const Delete = ({ studentID,onClose }) => {
 
   const handleDelete = async () => {
       const ID = studentID;
-      if (!ID) return alert("No user selected!");
+      if (!ID) {
+        toast.warning("No user selected!");
+        return;
+      }
     try {
       setLoading(true);
 
     const response = await API.delete(`/api/admin/student/${ID}/delete`); 
     //console.log("Delete Response:", response.data);
-      alert("User deleted successfully"); // (optional)
+      toast.success("User deleted successfully");
       onClose(); // close modal after success
       navigate(-1)
 
     } catch (error) {
        console.error("Delete Error:", error);
-      alert("Failed to delete user");
+      toast.error("Failed to delete user");
     } finally {
       setLoading(false);
     }

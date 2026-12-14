@@ -4,6 +4,7 @@ import ThemeToggle from '../components/ThemeToggle';
 import RefreshButton from '../components/RefreshButton';
 import SelectDropdown from '../components/SelectDropdown';
 import { FaPlus, FaPaperPlane, FaRegImage, FaTrophy } from 'react-icons/fa';
+import { toast } from 'react-toastify';
 import { Loader2 } from 'lucide-react';
 import API from '../API/axiosConfig';
 import { Download } from "lucide-react";
@@ -126,7 +127,7 @@ const Students = () => {
 
   const handleRaiseIssueAdmin = async () => {
     if (!adminIssueSubject || !adminIssueMsg) {
-      alert("Please fill subject and message");
+      toast.warning("Please fill subject and message");
       return;
     }
     setIsSendingAdmin(true);
@@ -141,13 +142,13 @@ const Students = () => {
       await API.post('/api/student/dashboard/raise-issue', formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
-      alert('Issue raised to Admin successfully!');
+      toast.success('Issue raised to Admin successfully!');
       setAdminIssueSubject('');
       setAdminIssueMsg('');
       setAdminIssueFile(null);
     } catch(e) {
       console.log(e ||e.response?.data?.error || 'Error raising issue');
-      alert(e.response?.data?.error || 'Error raising issue');
+      toast.error(e.response?.data?.error || 'Error raising issue');
     } finally {
       setIsSendingAdmin(false);
     }
@@ -155,7 +156,7 @@ const Students = () => {
 
   const handleRaiseIssueTeacher = async () => {
     if (!teacherIssueSubject || !teacherIssueMsg || !selectedTeacher) {
-      alert("Please select a teacher, fill subject and message");
+      toast.warning("Please select a teacher, fill subject and message");
       return;
     }
     setIsSendingTeacher(true);
@@ -171,14 +172,14 @@ const Students = () => {
       await API.post('/api/student/dashboard/raise-issue', formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
-      alert('Issue raised to Teacher successfully!');
+      toast.success('Issue raised to Teacher successfully!');
       setTeacherIssueSubject('');
       setTeacherIssueMsg('');
       setTeacherIssueFile(null);
       setSelectedTeacher('');
     } catch(e) {
       console.log(e);
-      alert(e.response?.data?.error || 'Error raising issue');
+      toast.error(e.response?.data?.error || 'Error raising issue');
     } finally {
       setIsSendingTeacher(false);
     }

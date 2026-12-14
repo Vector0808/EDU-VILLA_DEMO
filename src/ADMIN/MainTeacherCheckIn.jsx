@@ -13,6 +13,7 @@ import UpdateTeacher from "./UpdateTeacher.jsx";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
 import SelectDropdown from "../components/SelectDropdown";
+import { toast } from "react-toastify";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 
 const MainTeacherCheckIn = () => {
@@ -51,7 +52,7 @@ const MainTeacherCheckIn = () => {
   const handlePaid = async () => {
     if (isPaying) return;
     if (salaryMonth === "Month" || !amount) {
-      alert("Please select a month and enter amount before marking paid");
+      toast.warning("Please select a month and enter amount before marking paid");
       return;
     }
 
@@ -65,12 +66,12 @@ const MainTeacherCheckIn = () => {
         }
       );
 
-      alert("Salary marked as paid successfully!");
+      toast.success("Salary marked as paid successfully!");
       setSalaryMonth("Month");
       setAmount("");
     } catch (err) {
       console.error("Error marking salary as paid:", err);
-      alert("Failed to mark salary as paid. Check console for details.");
+      toast.error("Failed to mark salary as paid. Check console for details.");
     } finally {
       setIsPaying(false); // ✅ stop loader (success or error)
     }

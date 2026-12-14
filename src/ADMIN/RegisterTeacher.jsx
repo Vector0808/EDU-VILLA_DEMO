@@ -5,6 +5,7 @@ import API from "../API/axiosConfig";
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import SelectDropdown from "../components/SelectDropdown";
+import { toast } from "react-toastify";
 const RegisterTeacher = () => {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
@@ -107,7 +108,9 @@ const RegisterTeacher = () => {
       
     } catch (err) {
       console.error("Registration error:", err);
-      setError(err.message || "Error occurred while registering teacher");
+      const errMsg = err.message || "Error occurred while registering teacher";
+      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setIsLoading(false);
     }
@@ -149,7 +152,7 @@ const RegisterTeacher = () => {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Registration failed");
 
-      alert("Teacher registered successfully!");
+      toast.success("Teacher registered successfully!");
 
       setFormData({
         fullName: "",
@@ -169,7 +172,9 @@ const RegisterTeacher = () => {
       setTeacherImage(null);
     } catch (err) {
       console.error("Registration error:", err);
-      setError(err.message || "Error occurred while registering teacher");
+      const errMsg = err.message || "Error occurred while registering teacher";
+      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setIsLoading(false);
     }

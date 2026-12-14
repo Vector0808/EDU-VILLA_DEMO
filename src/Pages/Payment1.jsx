@@ -7,6 +7,7 @@ import RefreshButton from "../components/RefreshButton";
 import SelectDropdown from "../components/SelectDropdown";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import API from "../API/axiosConfig";
+import { toast } from "react-toastify";
 import { Download, CreditCard, Landmark, ReceiptText, ImagePlus } from "lucide-react";
 
 const Payment1 = () => {
@@ -63,7 +64,7 @@ const Payment1 = () => {
   const handlePayment = async (paymentFor) => {
   try {
     if (!month) {
-      alert("Please select a month first");
+      toast.warning("Please select a month first");
       return;
     }
 
@@ -104,8 +105,8 @@ const Payment1 = () => {
         description: "Monthly fee collection",
         order_id: data.order_id,
 
-        handler: function (response) {
-          alert("Payment completed. Awaiting server verification.");
+        handler: function () {
+          toast.info("Payment completed. Awaiting server verification.");
         },
 
         prefill: {
@@ -123,7 +124,7 @@ const Payment1 = () => {
 
   } catch (err) {
     console.error("Payment Error:", err.response?.data || err);
-    alert(err.response?.data?.error || err.message || "Payment Failed");
+    toast.error(err.response?.data?.error || err.message || "Payment Failed");
   }
 };
   
@@ -178,8 +179,14 @@ const Payment1 = () => {
   };
 
   const handleUploadReceipt = async () => {
-    if (!receiptFile) return alert("Please select a file first");
-    if (!month) return alert("Please select a month first");
+    if (!receiptFile) {
+      toast.warning("Please select a file first");
+      return;
+    }
+    if (!month) {
+      toast.warning("Please select a month first");
+      return;
+    }
     
     setUploading(true);
     const formData = new FormData();
@@ -191,12 +198,12 @@ const Payment1 = () => {
       await API.post("/api/student/payment/upload-receipt", formData, {
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "multipart/form-data" },
       });
-      alert("Receipt uploaded successfully. Waiting for admin approval.");
+      toast.success("Receipt uploaded successfully. Waiting for admin approval.");
       setReceiptFile(null);
       setPreview(null);
     } catch (error) {
       console.error("Upload error:", error);
-      alert("Failed to upload receipt");
+      toast.error(error.response?.data?.error || "Failed to upload receipt");
     } finally {
       setUploading(false);
     }

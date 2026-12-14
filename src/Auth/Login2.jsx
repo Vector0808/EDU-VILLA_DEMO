@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Check, GraduationCap, BookOpen, Users } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import ThemeToggle from "../components/ThemeToggle";
+import { toast } from "react-toastify";
 
 const Login2 = () => {
   const [role, setRole] = useState("student");
@@ -39,13 +40,14 @@ const Login2 = () => {
       if (res.status === 200 && res.data.token) {
         if (res.data.role !== role) {
           setLoading(false);
-          alert("Login failed: Invalid role selection");
+          toast.error("Login failed: Invalid role selection");
           return;
         }
 
         // ✅ success animation first
         setLoading(false);
         setSuccess(true);
+        toast.success("Login successful!");
 
         localStorage.setItem("role", res.data.role);
         localStorage.setItem("token", res.data.token);
@@ -73,11 +75,11 @@ const Login2 = () => {
         }
       } else {
         setLoading(false);
-        alert("Login failed");
+        toast.error("Login failed");
       }
     } catch (error) {
       setLoading(false);
-      alert("Login failed");
+      toast.error(error.response?.data?.message || error.response?.data?.error || "Login failed");
     }
   };
 
