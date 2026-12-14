@@ -685,7 +685,7 @@ const Addashboard = () => {
                         href={item.link ? (item.link.startsWith("http") ? item.link : `https://${item.link}`) : "#"}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 text-center text-[var(--text-link)] text-[11px] font-medium hover:underline px-4 truncate"
+                        className="flex-1 min-w-0 text-center text-[var(--text-link)] text-[11px] font-medium hover:underline px-4 truncate"
                       >
                         {item.link || item.message || "View Details"}
                       </a>
@@ -693,7 +693,7 @@ const Addashboard = () => {
                         href={item.link ? (item.link.startsWith("http") ? item.link : `https://${item.link}`) : "#"}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="bg-[var(--bg-brand)] text-white px-5 py-1.5 rounded-md text-xs font-bold shadow-sm hover:opacity-90 shrink-0 w-24 text-center block"
+                        className="bg-[var(--bg-brand)] text-white rounded-[10px] px-5 py-1.5 h-[32px] text-[12px] font-semibold shadow-sm hover:bg-[var(--bg-brand-hover)] transition-colors w-[104px] inline-flex items-center justify-center whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         {activeTab === "Live Classes" ? "Join Now" : "View"}
                       </a>
