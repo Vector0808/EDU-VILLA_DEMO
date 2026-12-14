@@ -227,12 +227,12 @@ const Students = () => {
             
             <div className="p-5 flex-1 min-h-0 flex flex-col space-y-4 overflow-y-auto">
                {(activeTabLeft === 'Live Classes' ? liveClasses : examLinks).map((item, i) => (
-                  <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-1 border-b sm:border-none border-[var(--border-card-subtle)] pb-3 sm:pb-0 shrink-0">
-                     <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-1 sm:gap-2 w-full sm:w-auto overflow-hidden">
-                        <span className="font-bold text-[var(--text-primary)] text-[13px] whitespace-nowrap">Class {item.class_id} - {item.subject}</span>
-                        <span className="text-[var(--text-link)] text-[13px] tracking-widest font-semibold truncate w-full sm:w-auto">'{item.link}'</span>
+                  <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 mb-4 sm:mb-1 border-b sm:border-none border-[var(--border-card-subtle)] pb-3 sm:pb-0 shrink-0">
+                     <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-1 sm:gap-2 w-full sm:flex-1 min-w-0 overflow-hidden">
+                        <span className="font-bold text-[var(--text-primary)] text-[13px] whitespace-nowrap shrink-0">Class {item.class_id} - {item.subject}</span>
+                        <span className="text-[var(--text-link)] text-[13px] tracking-widest font-semibold truncate w-full sm:flex-1 sm:min-w-0">'{item.link}'</span>
                      </div>
-                     <button onClick={() => window.open(item.link, '_blank')} className="bg-[var(--bg-brand)] text-white px-5 py-1.5 text-[12px] font-semibold hover:bg-[var(--bg-brand-hover)] transition-colors w-full sm:w-auto mt-2 sm:mt-0">
+                     <button onClick={() => window.open(item.link, '_blank')} className="bg-[var(--bg-brand)] text-white px-5 py-1.5 h-[32px] text-[12px] font-semibold hover:bg-[var(--bg-brand-hover)] transition-colors w-full sm:w-[104px] inline-flex items-center justify-center whitespace-nowrap shrink-0 mt-2 sm:mt-0 cursor-pointer">
                        Join Now
                      </button>
                   </div>
@@ -376,12 +376,12 @@ const Students = () => {
               <div className="bg-[var(--bg-card)] border border-[var(--border-input)] p-5 h-full flex flex-col space-y-4 rounded">
                  {activeTabRight === 'Links' ? (
                    links.length > 0 ? links.map((item, i) => (
-                      <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 mb-4 sm:mb-1 border-b sm:border-none border-[var(--border-card-subtle)] pb-3 sm:pb-0 last:border-0 last:pb-0">
-                         <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-1 sm:gap-2 w-full sm:w-auto overflow-hidden">
-                            <span className="font-bold text-[var(--text-primary)] text-[13px] whitespace-nowrap">{item.name}</span>
-                            <span className="text-[var(--text-link)] text-[13px] tracking-widest font-semibold truncate w-full sm:w-auto">'{item.link}'</span>
+                      <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 mb-4 sm:mb-1 border-b sm:border-none border-[var(--border-card-subtle)] pb-3 sm:pb-0 last:border-0 last:pb-0 shrink-0">
+                         <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-1 sm:gap-2 w-full sm:flex-1 min-w-0 overflow-hidden">
+                            <span className="font-bold text-[var(--text-primary)] text-[13px] whitespace-nowrap shrink-0">{item.name}</span>
+                            <span className="text-[var(--text-link)] text-[13px] tracking-widest font-semibold truncate w-full sm:flex-1 sm:min-w-0">'{item.link}'</span>
                          </div>
-                         <button onClick={() => window.open(item.link, '_blank')} className="bg-[var(--bg-brand)] text-white px-5 py-1.5 text-[12px] font-semibold hover:bg-[var(--bg-brand-hover)] transition-colors w-full sm:w-auto mt-2 sm:mt-0">
+                         <button onClick={() => window.open(item.link, '_blank')} className="bg-[var(--bg-brand)] text-white px-5 py-1.5 h-[32px] text-[12px] font-semibold hover:bg-[var(--bg-brand-hover)] transition-colors w-full sm:w-[104px] inline-flex items-center justify-center whitespace-nowrap shrink-0 mt-2 sm:mt-0 cursor-pointer">
                            Join Now
                          </button>
                       </div>
