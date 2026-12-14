@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { FaCheckCircle, FaUserCircle, FaEdit } from "react-icons/fa";
 import { Link, useParams } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
@@ -11,6 +11,8 @@ import { MdDelete } from "react-icons/md";
 import DeleteTeacher from "./DeleteTeacher.jsx";
 import UpdateTeacher from "./UpdateTeacher.jsx";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 
 const MainTeacherCheckIn = () => {
   const [teacher, setTeacher] = useState({});
@@ -22,20 +24,25 @@ const MainTeacherCheckIn = () => {
   const [isPaying, setIsPaying] = useState(false);
   const { teacher_id } = useParams();
   const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
-  useEffect(() => {
-    const fetchTeacher = async () => {
-      const id = teacher_id ?? localStorage.getItem("teacher_Id");
-      try {
-        const res = await API.get(`/api/admin/teacher/${id}`);
-        setTeacher(res.data);
-        // Attendance without % sign
-        setAttendance(Number(res.data.attendance.percentage.replace("%", "")));
-      } catch (err) {
-        console.error("Error fetching teacher:", err);
-      }
-    };
-    fetchTeacher();
+  const fetchTeacher = useCallback(async () => {
+    const id = teacher_id ?? localStorage.getItem("teacher_Id");
+    try {
+      const res = await API.get(`/api/admin/teacher/${id}`);
+      setTeacher(res.data);
+      // Attendance without % sign
+      setAttendance(Number(res.data.attendance.percentage.replace("%", "")));
+    } catch (err) {
+      console.error("Error fetching teacher:", err);
+    }
   }, [teacher_id]);
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    teacherDetails: fetchTeacher,
+  });
+
+  useEffect(() => {
+    fetchTeacher();
+  }, [fetchTeacher]);
 
   // Example teacher data from backend
 
@@ -96,19 +103,26 @@ const MainTeacherCheckIn = () => {
           <div className="border-b mb-[30px] border-[var(--border-brand)]"></div>
 
           {/* Teacher Name */}
-          <div className="flex items-center gap-3 ml-[10px] mb-[30px]">
-            {/* Back Arrow */}
-            <button
-              onClick={() => navigate(-1)}
-              className="bg-[var(--bg-brand-strong)] hover:bg-[var(--bg-brand-hover-alt)] text-white rounded-full w-10 h-10 flex items-center justify-center shadow-md transition-all"
-            >
-              <ArrowLeft size={22} />
-            </button>
+          <div className="flex items-center justify-between gap-3 ml-[10px] mr-[15px] mb-[30px]">
+            <div className="flex items-center gap-3">
+              {/* Back Arrow */}
+              <button
+                onClick={() => navigate(-1)}
+                className="bg-[var(--bg-brand-strong)] hover:bg-[var(--bg-brand-hover-alt)] text-white rounded-full w-10 h-10 flex items-center justify-center shadow-md transition-all"
+              >
+                <ArrowLeft size={22} />
+              </button>
 
-            {/* Student Button */}
-            <button className="text-[var(--text-pill-gold)] text-2xl font-semibold font-['Poppins'] capitalize flex justify-center items-center gap-2 h-[52px] w-auto px-3.5 py-2 bg-[var(--bg-pill-gold)] rounded-[5px]">
-              {teacher.name}
-            </button>
+              {/* Student Button */}
+              <button className="text-[var(--text-pill-gold)] text-2xl font-semibold font-['Poppins'] capitalize flex justify-center items-center gap-2 h-[52px] w-auto px-3.5 py-2 bg-[var(--bg-pill-gold)] rounded-[5px]">
+                {teacher.name}
+              </button>
+            </div>
+            <RefreshButton
+              loading={isRefreshing("teacherDetails")}
+              onRefresh={() => refreshCard("teacherDetails")}
+              ariaLabel="Refresh Teacher Details and Attendance"
+            />
           </div>
 
           {/* Information Section */}

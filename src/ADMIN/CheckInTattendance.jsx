@@ -1,9 +1,11 @@
 /* eslint-disable no-unused-vars */
-import React, { useEffect, useState, useRef } from "react";
+import React, { useCallback, useEffect, useState, useRef } from "react";
 import API from "../API/axiosConfig";
 import { Link, useParams } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 
 const CheckInTattendance = () => {
   const [attendanceData, setAttendanceData] = useState([]);
@@ -11,22 +13,29 @@ const CheckInTattendance = () => {
   const { teacher_id } = useParams();
   const printRef = useRef();
   const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
-  useEffect(() => {
-    API.get(`/api/admin/teacher/attendance-lookup?month=${month}`)
-      .then((res) => { 
-        const mappedData = res.data.map((item) => ({
-          name: item.teacher_name,
-          present: item.present_days,
-          absent: item.absent_days,
-          percentage: parseFloat(item.percentage), // optional, to remove %
-        }));
-        setAttendanceData(mappedData);
-      })
-      .catch((err) => {
-        console.error("Error fetching attendance data:", err);
-        setAttendanceData([]);
-      });
+  const fetchTeacherAttendance = useCallback(async () => {
+    try {
+      const res = await API.get(`/api/admin/teacher/attendance-lookup?month=${month}`);
+      const mappedData = res.data.map((item) => ({
+        name: item.teacher_name,
+        present: item.present_days,
+        absent: item.absent_days,
+        percentage: parseFloat(item.percentage), // optional, to remove %
+      }));
+      setAttendanceData(mappedData);
+    } catch (err) {
+      console.error("Error fetching attendance data:", err);
+      setAttendanceData([]);
+    }
   }, [month]);
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    teacherAttendance: fetchTeacherAttendance,
+  });
+
+  useEffect(() => {
+    fetchTeacherAttendance();
+  }, [fetchTeacherAttendance]);
 
   const calculatePercentage = (present, absent) => {
     const total = present + absent;
@@ -95,25 +104,32 @@ const CheckInTattendance = () => {
               <span className="w-4 h-5 relative overflow-hidden">🖨️</span> Print
             </button>
           </div>
-          <select
-            className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] ml-[28px] mb-[19.5px]  px-1 py-1 font-semibold font-['Poppins']"
-            value={month}
-            onChange={(e) => setMonth(e.target.value)}
-          >
-            <option>Select month</option>
-            <option>January</option>
-            <option>February</option>
-            <option>March</option>
-            <option>April</option>
-            <option>May</option>
-            <option>June</option>
-            <option>July</option>
-            <option>August</option>
-            <option>September</option>
-            <option>October</option>
-            <option>November</option>
-            <option>December</option>
-          </select>
+          <div className="flex items-center justify-between ml-[28px] mr-[30px] mb-[19.5px] print:hidden">
+            <select
+              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] px-1 py-1 font-semibold font-['Poppins']"
+              value={month}
+              onChange={(e) => setMonth(e.target.value)}
+            >
+              <option>Select month</option>
+              <option>January</option>
+              <option>February</option>
+              <option>March</option>
+              <option>April</option>
+              <option>May</option>
+              <option>June</option>
+              <option>July</option>
+              <option>August</option>
+              <option>September</option>
+              <option>October</option>
+              <option>November</option>
+              <option>December</option>
+            </select>
+            <RefreshButton
+              loading={isRefreshing("teacherAttendance")}
+              onRefresh={() => refreshCard("teacherAttendance")}
+              ariaLabel="Refresh Teacher Attendance Lookup"
+            />
+          </div>
 
           {/* Attendance Table */}
 

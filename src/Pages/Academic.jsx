@@ -1,8 +1,10 @@
 /* eslint-disable no-unused-vars */
-import React, { useState, useEffect } from "react";
+import React, { useCallback, useState, useEffect } from "react";
 import { Download } from "lucide-react";
 import Sidemenu from "./Sidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 import API from "../API/axiosConfig";
 
 const Academic = () => {
@@ -17,22 +19,24 @@ const Academic = () => {
     photo: "",
   });
 
-  useEffect(() => {
-    const fetchStudent = async () => {
-      try {
-        const res = await API.get("/api/student/details");
-        setStudent(res.data);
-      } catch (err) {
-        console.error("Error fetching student details:", err);
-      }
-    };
-    fetchStudent();
+  const fetchStudent = useCallback(async () => {
+    try {
+      const res = await API.get("/api/student/details");
+      setStudent(res.data);
+    } catch (err) {
+      console.error("Error fetching student details:", err);
+    }
   }, []);
 
-  const handleTermChange = async (e) => {
-    const term = e.target.value;
-    setSelectedTerm(term);
-    if (term === "Select Term") return setAcademic({});
+  useEffect(() => {
+    fetchStudent();
+  }, [fetchStudent]);
+
+  const fetchAcademicByTerm = useCallback(async (term) => {
+    if (!term || term === "Select Term") {
+      setAcademic({});
+      return;
+    }
 
     try {
       const res = await API.get(`/api/student/academic-update?term=${term}`);
@@ -40,7 +44,23 @@ const Academic = () => {
     } catch (err) {
       console.error("Error fetching academic data:", err);
     }
+  }, []);
+
+  const handleTermChange = async (e) => {
+    const term = e.target.value;
+    setSelectedTerm(term);
+    await fetchAcademicByTerm(term);
   };
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    academic: async () => {
+      if (selectedTerm === "Select Term") {
+        await fetchStudent();
+      } else {
+        await fetchAcademicByTerm(selectedTerm);
+      }
+    },
+  });
 
   const handlePreview = (url) => {
     if (url) window.open(url, "_blank");
@@ -123,25 +143,32 @@ const Academic = () => {
                 GRADES
               </h2>
 
-              <div className="bg-[var(--bg-brand-strong)] text-white p-3 sm:ml-[30px] rounded-t-lg sm:w-[920px] w-full flex justify-between sm:justify-start sm:gap-[100px] items-center">
-                <span className="text-white text-lg font-semibold sm:ml-[30px] font-['Poppins']">
-                  Result
-                </span>
-                <select
-                  value={selectedTerm}
-                  onChange={handleTermChange}
-                  className="outline-none p-1 bg-transparent text-white text-lg font-semibold max-sm:text-base font-['Poppins'] text-right sm:text-left cursor-pointer"
-                >
-                  {terms.map((term) => (
-                    <option
-                      key={term}
-                      value={term}
-                      className="text-white bg-[var(--bg-brand-strong)]"
-                    >
-                      {term}
-                    </option>
-                  ))}
-                </select>
+              <div className="bg-[var(--bg-brand-strong)] text-white p-3 sm:ml-[30px] rounded-t-lg sm:w-[920px] w-full flex justify-between items-center gap-3">
+                <div className="flex justify-between sm:justify-start sm:gap-[100px] items-center flex-1">
+                  <span className="text-white text-lg font-semibold sm:ml-[30px] font-['Poppins']">
+                    Result
+                  </span>
+                  <select
+                    value={selectedTerm}
+                    onChange={handleTermChange}
+                    className="outline-none p-1 bg-transparent text-white text-lg font-semibold max-sm:text-base font-['Poppins'] text-right sm:text-left cursor-pointer"
+                  >
+                    {terms.map((term) => (
+                      <option
+                        key={term}
+                        value={term}
+                        className="text-white bg-[var(--bg-brand-strong)]"
+                      >
+                        {term}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <RefreshButton
+                  loading={isRefreshing("academic")}
+                  onRefresh={() => refreshCard("academic")}
+                  ariaLabel="Refresh Result and Academic Details"
+                />
               </div>
 
               <div className="bg-[var(--bg-card-olive-soft)] p-4 sm:ml-[30px] rounded-b-lg flex justify-between items-center sm:w-[920px] sm:pr-[85px] w-full mb-6">

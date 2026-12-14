@@ -1,7 +1,9 @@
 /* eslint-disable no-unused-vars */
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import TSidemenu from './TSidemenu';
 import ThemeToggle from '../components/ThemeToggle';
+import RefreshButton from '../components/RefreshButton';
+import { useCardRefresh } from '../hooks/useCardRefresh';
 import { FaPlus, FaLink, FaPaperPlane, FaRegImage } from 'react-icons/fa';
 import { Loader2 } from 'lucide-react';
 import API from '../API/axiosConfig';
@@ -129,40 +131,57 @@ const Teacher = () => {
       }
     };
 
-    useEffect(() => {
-      const fetchData = async () => {
-        try {
-          const res = await API.get("/api/teachers/profile");
-          setTeacher(res.data);
-        } catch (error) {
-          console.log("Error fetching profile", error);
-        }
-
-        try {
-          const liveRes = await API.get("/api/teachers/dashboard/my-live-classes");
-          setLiveClasses(liveRes.data.data || []);
-        } catch(e) { console.log("Error fetching live classes", e); }
-
-        try {
-          const examRes = await API.get("/api/teachers/dashboard/my-exams");
-          setExamLinks(
-  Array.isArray(examRes.data)
-    ? examRes.data
-    : []
-);
-        } catch(e) { console.log("Error fetching exam links", e); }
-
-        try {
-          const noticeRes = await API.get("/api/teachers/dashboard/notices");
-          setNotices(
-  Array.isArray(noticeRes.data)
-    ? noticeRes.data
-    : []
-);
-        } catch(e) { console.log("Error fetching notices", e); }
-      };
-      fetchData();
+    const fetchProfile = useCallback(async () => {
+      try {
+        const res = await API.get("/api/teachers/profile");
+        setTeacher(res.data);
+      } catch (error) {
+        console.log("Error fetching profile", error);
+      }
     }, []);
+
+    const fetchClassesAndExams = useCallback(async () => {
+      const [liveResult, examResult] = await Promise.allSettled([
+        API.get("/api/teachers/dashboard/my-live-classes"),
+        API.get("/api/teachers/dashboard/my-exams"),
+      ]);
+
+      if (liveResult.status === "fulfilled") {
+        setLiveClasses(liveResult.value.data.data || []);
+      } else {
+        console.log("Error fetching live classes", liveResult.reason);
+      }
+
+      if (examResult.status === "fulfilled") {
+        setExamLinks(Array.isArray(examResult.value.data) ? examResult.value.data : []);
+      } else {
+        console.log("Error fetching exam links", examResult.reason);
+      }
+    }, []);
+
+    const refreshCompetitions = useCallback(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      setCompetitions((prev) => (Array.isArray(prev) ? [...prev] : []));
+    }, []);
+
+    const fetchNotices = useCallback(async () => {
+      try {
+        const noticeRes = await API.get("/api/teachers/dashboard/notices");
+        setNotices(Array.isArray(noticeRes.data) ? noticeRes.data : []);
+      } catch (e) { console.log("Error fetching notices", e); }
+    }, []);
+
+    const { refreshCard, isRefreshing } = useCardRefresh({
+      liveExam: fetchClassesAndExams,
+      competition: refreshCompetitions,
+      notices: fetchNotices,
+    });
+
+    useEffect(() => {
+      fetchProfile();
+      fetchClassesAndExams();
+      fetchNotices();
+    }, [fetchProfile, fetchClassesAndExams, fetchNotices]);
 
   return (
     <div className="flex h-screen bg-[var(--bg-app-alt)] text-[var(--text-primary)] font-['Poppins',sans-serif] overflow-hidden">
@@ -396,19 +415,26 @@ const Teacher = () => {
           
           {/* Card 4: Live Classes / Exam Links List */}
           <div className="bg-[var(--bg-card)] flex flex-col overflow-hidden h-[350px] min-w-0 shadow-sm rounded">
-            <div className="flex bg-[var(--bg-card-soft)] shrink-0">
-              <button 
-                className={`flex-1 sm:flex-none px-4 sm:px-6 py-2.5 font-bold text-[12px] sm:text-[13px] ${activeTabLeft === 'Live Classes' ? 'bg-[var(--bg-tab-purple-active)] text-[var(--text-primary)]' : 'text-[var(--text-subtle)] hover:bg-[var(--bg-card-soft-hover)]'}`}
-                onClick={() => setActiveTabLeft('Live Classes')}
-              >
-                Live Classes
-              </button>
-              <button 
-                className={`flex-1 sm:flex-none px-4 sm:px-6 py-2.5 font-bold text-[12px] sm:text-[13px] ${activeTabLeft === 'Exam Links' ? 'bg-[var(--bg-tab-purple-active)] text-[var(--text-primary)]' : 'text-[var(--text-subtle)] hover:bg-[var(--bg-card-soft-hover)]'}`}
-                onClick={() => setActiveTabLeft('Exam Links')}
-              >
-                Exam Links
-              </button>
+            <div className="flex items-center justify-between gap-2 bg-[var(--bg-card-soft)] shrink-0 pr-3">
+              <div className="flex flex-1 sm:flex-none min-w-0">
+                <button 
+                  className={`flex-1 sm:flex-none px-4 sm:px-6 py-2.5 font-bold text-[12px] sm:text-[13px] ${activeTabLeft === 'Live Classes' ? 'bg-[var(--bg-tab-purple-active)] text-[var(--text-primary)]' : 'text-[var(--text-subtle)] hover:bg-[var(--bg-card-soft-hover)]'}`}
+                  onClick={() => setActiveTabLeft('Live Classes')}
+                >
+                  Live Classes
+                </button>
+                <button 
+                  className={`flex-1 sm:flex-none px-4 sm:px-6 py-2.5 font-bold text-[12px] sm:text-[13px] ${activeTabLeft === 'Exam Links' ? 'bg-[var(--bg-tab-purple-active)] text-[var(--text-primary)]' : 'text-[var(--text-subtle)] hover:bg-[var(--bg-card-soft-hover)]'}`}
+                  onClick={() => setActiveTabLeft('Exam Links')}
+                >
+                  Exam Links
+                </button>
+              </div>
+              <RefreshButton
+                loading={isRefreshing('liveExam')}
+                onRefresh={() => refreshCard('liveExam')}
+                ariaLabel="Refresh Live Classes and Exam Links"
+              />
             </div>
             
             <div className="p-4 sm:p-5 flex-1 min-h-0 flex flex-col space-y-4 overflow-y-auto overflow-x-hidden">
@@ -434,8 +460,13 @@ const Teacher = () => {
 
           {/* Card 5: Competition */}
           <div className="bg-[var(--bg-card)] flex flex-col overflow-hidden h-[350px] min-w-0 shadow-sm rounded">
-            <div className="bg-[var(--bg-card)] text-[var(--text-subtle)] font-bold text-[13px] sm:text-[14px] px-5 py-3 rounded-t shrink-0">
-              Competition
+            <div className="flex items-center justify-between gap-2 bg-[var(--bg-card)] text-[var(--text-subtle)] font-bold text-[13px] sm:text-[14px] px-5 py-2.5 rounded-t shrink-0">
+              <span>Competition</span>
+              <RefreshButton
+                loading={isRefreshing('competition')}
+                onRefresh={() => refreshCard('competition')}
+                ariaLabel="Refresh Competition"
+              />
             </div>
             <div className="px-5 shrink-0">
                <button 
@@ -468,19 +499,26 @@ const Teacher = () => {
 
           {/* Card 6: Admin / Student Notices */}
           <div className="bg-[var(--bg-card)] flex flex-col overflow-hidden h-[350px] min-w-0 shadow-sm rounded">
-            <div className="flex bg-[var(--bg-card-soft)] shrink-0">
-              <button 
-                className={`flex-1 sm:flex-none px-6 py-2.5 font-bold text-[12px] sm:text-[14px] ${activeTabRight === 'Admin' ? 'bg-[var(--bg-tab-purple-strong)] text-white' : 'text-[var(--text-subtle)] hover:bg-[var(--bg-card-soft-hover)]'}`}
-                onClick={() => setActiveTabRight('Admin')}
-              >
-                Admin
-              </button>
-              <button 
-                className={`flex-1 sm:flex-none px-6 py-2.5 font-bold text-[12px] sm:text-[14px] ${activeTabRight === 'Student' ? 'bg-[var(--bg-tab-purple-strong)] text-white' : 'text-[var(--text-subtle)] hover:bg-[var(--bg-card-soft-hover)]'}`}
-                onClick={() => setActiveTabRight('Student')}
-              >
-                Student
-              </button>
+            <div className="flex items-center justify-between gap-2 bg-[var(--bg-card-soft)] shrink-0 pr-3">
+              <div className="flex flex-1 sm:flex-none min-w-0">
+                <button 
+                  className={`flex-1 sm:flex-none px-6 py-2.5 font-bold text-[12px] sm:text-[14px] ${activeTabRight === 'Admin' ? 'bg-[var(--bg-tab-purple-strong)] text-white' : 'text-[var(--text-subtle)] hover:bg-[var(--bg-card-soft-hover)]'}`}
+                  onClick={() => setActiveTabRight('Admin')}
+                >
+                  Admin
+                </button>
+                <button 
+                  className={`flex-1 sm:flex-none px-6 py-2.5 font-bold text-[12px] sm:text-[14px] ${activeTabRight === 'Student' ? 'bg-[var(--bg-tab-purple-strong)] text-white' : 'text-[var(--text-subtle)] hover:bg-[var(--bg-card-soft-hover)]'}`}
+                  onClick={() => setActiveTabRight('Student')}
+                >
+                  Student
+                </button>
+              </div>
+              <RefreshButton
+                loading={isRefreshing('notices')}
+                onRefresh={() => refreshCard('notices')}
+                ariaLabel="Refresh Notices"
+              />
             </div>
             <div className="p-4 sm:p-5 flex-1 min-h-0 flex flex-col space-y-4 overflow-y-auto overflow-x-hidden">
                {notices.filter(n => activeTabRight === 'Admin' ? (n.target === 'teacher' || n.target === 'all' || !n.target) : (n.target === 'student')).map((notice, i) => (

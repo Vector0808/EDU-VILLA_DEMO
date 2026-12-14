@@ -5,6 +5,8 @@ import { FaRegCheckCircle } from "react-icons/fa";
 import { X } from "lucide-react";
 import TSidemenu from "./TSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 
 const TeacherSelfat = () => {
   const [selectedMonth, setSelectedMonth] = useState("Select Month");
@@ -53,6 +55,10 @@ const TeacherSelfat = () => {
       setAttendancePercentage(Math.round((presentCount / total) * 100));
     }
   };
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    attendance: fetchAttendance,
+  });
 
   // Run when month changes
   useEffect(() => {
@@ -110,11 +116,11 @@ const TeacherSelfat = () => {
           </div>
 
           {/* Month Select */}
-          <div className="mb-4">
+          <div className="mb-4 ml-[28px] mr-[30px] flex items-center justify-between gap-3">
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
-              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] ml-[28px] mb-[19.5px]  px-1 py-1 font-semibold font-['Poppins']"
+              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] px-1 py-1 font-semibold font-['Poppins']"
             >
               <option>Select Month</option>
               <option>January</option>
@@ -130,6 +136,11 @@ const TeacherSelfat = () => {
               <option>November</option>
               <option>December</option>
             </select>
+            <RefreshButton
+              loading={isRefreshing("attendance")}
+              onRefresh={() => refreshCard("attendance")}
+              ariaLabel="Refresh Attendance"
+            />
           </div>
 
           {/* Attendance Table */}
@@ -235,7 +246,7 @@ const TeacherSelfat = () => {
         </div>
 
         {/* Month Select */}
-        <div className="flex justify-start mb-5">
+        <div className="flex justify-between items-center gap-2 mb-5">
           <select
             value={selectedMonth}
             onChange={(e) => setSelectedMonth(e.target.value)}
@@ -255,6 +266,11 @@ const TeacherSelfat = () => {
             <option>November</option>
             <option>December</option>
           </select>
+          <RefreshButton
+            loading={isRefreshing("attendance")}
+            onRefresh={() => refreshCard("attendance")}
+            ariaLabel="Refresh Attendance"
+          />
         </div>
 
         {/* Attendance Table */}

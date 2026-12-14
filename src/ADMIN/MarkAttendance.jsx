@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useCallback, useState, useEffect } from "react";
 import { Check, X } from "lucide-react";
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 import API from "../API/axiosConfig";
 import { Loader2 } from "lucide-react";
  
@@ -15,41 +17,45 @@ const MarkAttendance = () => {
     new Date().toISOString().split("T")[0] 
   );
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        // Fetch all teachers (base)
-        const teacherRes = await API.get(`/api/admin/teachers`);
-        const teacherList = Array.isArray(teacherRes.data)
-          ? teacherRes.data
-          : teacherRes.data.teachers || [];
+  const fetchData = useCallback(async () => {
+    try {
+      // Fetch all teachers (base)
+      const teacherRes = await API.get(`/api/admin/teachers`);
+      const teacherList = Array.isArray(teacherRes.data)
+        ? teacherRes.data
+        : teacherRes.data.teachers || [];
 
-        // Fetch attendance records for selected month/date
-        const attendanceRes = await API.get(`/api/admin/get-attendance`, {
-           params: { date: selectedDate },
-        });
+      // Fetch attendance records for selected month/date
+      const attendanceRes = await API.get(`/api/admin/get-attendance`, {
+        params: { date: selectedDate },
+      });
 
-        const attendanceRecords = Array.isArray(attendanceRes.data)
-          ? attendanceRes.data
-          : [];
+      const attendanceRecords = Array.isArray(attendanceRes.data)
+        ? attendanceRes.data
+        : [];
 
-        // Merge both: add status if exists
-        const merged = teacherList.map((teacher) => {
-          const record = attendanceRecords.find((a) => a.id === teacher.id);
-          return {
-            ...teacher,
-            status: record ? record.status : "", // blank if not marked yet
-          };
-        });
+      // Merge both: add status if exists
+      const merged = teacherList.map((teacher) => {
+        const record = attendanceRecords.find((a) => a.id === teacher.id);
+        return {
+          ...teacher,
+          status: record ? record.status : "", // blank if not marked yet
+        };
+      });
 
-        setAttendanceData(merged);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-
-    fetchData();
+      setAttendanceData(merged);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
   }, [selectedDate]);
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    attendance: fetchData,
+  });
+
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
 
   {
     /*} const handleStatusChange = async (teacher_id, status) => {
@@ -147,12 +153,19 @@ const MarkAttendance = () => {
             </div>
             <div className="border-b -mx-0.25 mb-[30px] mt-[16px] border-[var(--border-brand)]"></div>
 
-            <input
-              type="date"
-              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] ml-[30px] rounded-md mb-[19.5px] px-2 py-1 font-semibold font-['Poppins']"
-              value={selectedDate}
-              onChange={(e) => setSelectedDate(e.target.value)}
-            />
+            <div className="flex items-center justify-between ml-[30px] mr-[30px] mb-[19.5px]">
+              <input
+                type="date"
+                className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] rounded-md px-2 py-1 font-semibold font-['Poppins']"
+                value={selectedDate}
+                onChange={(e) => setSelectedDate(e.target.value)}
+              />
+              <RefreshButton
+                loading={isRefreshing("attendance")}
+                onRefresh={() => refreshCard("attendance")}
+                ariaLabel="Refresh Teacher Attendance"
+              />
+            </div>
 
             {/* Attendance Table */}
             <div className=" ml-[30px] pb-[30px] mr-[30px] ">

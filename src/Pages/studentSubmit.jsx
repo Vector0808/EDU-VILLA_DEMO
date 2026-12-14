@@ -1,7 +1,9 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useCallback, useEffect, useState, useRef } from "react";
 import API from "../API/axiosConfig";
 import Sidemenu from "./Sidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 import {
   FaMicrophone,
   FaVideo,
@@ -57,39 +59,47 @@ const StudentSubmit = () => {
   const [teachers, setTeachers] = useState([]);
   const [selectedTeacher, setSelectedTeacher] = useState("");
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const assignmentsRes = await API.get("/api/student/homework", {
-          headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
-        });
+  const fetchStudentInfo = useCallback(async () => {
+    try {
+      setLoading(true);
+      const assignmentsRes = await API.get("/api/student/homework", {
+        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+      });
 
-        setStudent(assignmentsRes.data.student || {
-          id: "",
-          name: "",
-          phone: "",
-          class: "",
-          rollNo: "",
-        });
-      } catch (err) {
-        console.error("Error fetching:", err);
-      } finally {
-        setLoading(false);
-      }
-
-      try {
-        const teacherRes = await API.get("/api/teachers", {
-          headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
-        });
-        const fetchedTeachers = teacherRes.data.teachers || teacherRes.data || [];
-        setTeachers(fetchedTeachers);
-      } catch (err) {
-        console.error("Error fetching teachers:", err);
-      }
-    };
-    fetchData();
+      setStudent(assignmentsRes.data.student || {
+        id: "",
+        name: "",
+        phone: "",
+        class: "",
+        rollNo: "",
+      });
+    } catch (err) {
+      console.error("Error fetching:", err);
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  const fetchTeachersList = useCallback(async () => {
+    try {
+      const teacherRes = await API.get("/api/teachers", {
+        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+      });
+      const fetchedTeachers = teacherRes.data.teachers || teacherRes.data || [];
+      setTeachers(fetchedTeachers);
+    } catch (err) {
+      console.error("Error fetching teachers:", err);
+    }
+  }, []);
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    submission: fetchTeachersList,
+  });
+
+  useEffect(() => {
+    fetchStudentInfo();
+    fetchTeachersList();
+  }, [fetchStudentInfo, fetchTeachersList]);
 
   useEffect(() => {
     return () => {
@@ -321,10 +331,15 @@ const StudentSubmit = () => {
 
           {/* Submission Section */}
           <div className="bg-[var(--bg-card-neutral)] border border-[var(--border-card-strong)] rounded overflow-hidden shadow-sm lg:h-[450px] flex flex-col">
-            <div className="bg-[var(--bg-card-sage-header)] px-6 py-3 border-b border-[var(--border-card-strong)]">
+            <div className="bg-[var(--bg-card-sage-header)] px-6 py-3 border-b border-[var(--border-card-strong)] flex items-center justify-between gap-2">
               <h2 className="text-[18px] font-[poppins] font-semibold text-[var(--text-primary)] uppercase">
                 SUBMISSION
               </h2>
+              <RefreshButton
+                loading={isRefreshing("submission")}
+                onRefresh={() => refreshCard("submission")}
+                ariaLabel="Refresh Teachers List"
+              />
             </div>
 
             <div className="p-6 sm:p-8 flex flex-col items-center flex-1 overflow-y-auto">

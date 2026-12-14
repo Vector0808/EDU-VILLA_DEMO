@@ -1,9 +1,11 @@
-import React, { useState, useEffect } from "react";
+import React, { useCallback, useState, useEffect } from "react";
 import API from "../API/axiosConfig";
 import { FaRegCheckCircle } from "react-icons/fa";
 import { X } from "lucide-react";
 import Sidemenu from "./Sidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 
 const Attendance = () => {
   const [student, setstudent] = useState({
@@ -20,7 +22,7 @@ const Attendance = () => {
 
   const [attendancePercentage, setAttendancePercentage] = useState(0);
 
-  const fetchAttendance = async () => {
+  const fetchAttendance = useCallback(async () => {
     try {
       const Id = localStorage.getItem("student_Id");
       //console.log("Fetched from localStorage:", Id);
@@ -67,17 +69,22 @@ const Attendance = () => {
       }
     } catch (error) {
       console.error("Error fetching attendance", error);
-      const total = attendanceData.length;
-      const presentCount = attendanceData.filter(
-        (d) => d.status === "present"
-      ).length;
-      setAttendancePercentage(Math.round((presentCount / total) * 100));
+      setAttendanceData((prev) => {
+        const total = prev.length;
+        const presentCount = prev.filter((d) => d.status === "present").length;
+        setAttendancePercentage(total ? Math.round((presentCount / total) * 100) : 0);
+        return prev;
+      });
     }
-  };
+  }, [selectedMonth]);
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    attendance: fetchAttendance,
+  });
 
   useEffect(() => {
     fetchAttendance();
-  });
+  }, [fetchAttendance]);
 
   const handleStatusChange = (idx, newStatus) => {
     setAttendanceData((prevData) => {
@@ -140,11 +147,11 @@ const Attendance = () => {
           </div>
 
           {/* Month Select */}
-          <div className="mb-4">
+          <div className="mb-4 ml-[28px] mr-[30px] flex items-center justify-between gap-3">
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
-              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] ml-[28px] mb-[19.5px] px-1 py-1 font-semibold font-['Poppins']"
+              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] px-1 py-1 font-semibold font-['Poppins']"
             >
               {[
                 "Select Month",
@@ -164,6 +171,11 @@ const Attendance = () => {
                 <option key={month}>{month}</option>
               ))}
             </select>
+            <RefreshButton
+              loading={isRefreshing("attendance")}
+              onRefresh={() => refreshCard("attendance")}
+              ariaLabel="Refresh Attendance"
+            />
           </div>
 
           {/* Attendance Table */}
@@ -271,7 +283,7 @@ const Attendance = () => {
         </div>
 
         {/* Month Select */}
-        <div className="flex justify-start mb-5">
+        <div className="flex justify-between items-center gap-2 mb-5">
           <select
             value={selectedMonth}
             onChange={(e) => setSelectedMonth(e.target.value)}
@@ -295,6 +307,11 @@ const Attendance = () => {
               <option key={month}>{month}</option>
             ))}
           </select>
+          <RefreshButton
+            loading={isRefreshing("attendance")}
+            onRefresh={() => refreshCard("attendance")}
+            ariaLabel="Refresh Attendance"
+          />
         </div>
 
         {/* Attendance Table */}

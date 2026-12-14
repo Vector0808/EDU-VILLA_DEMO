@@ -1,9 +1,11 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useCallback, useEffect, useState, useRef } from "react";
 import API from "../API/axiosConfig";
 import { Link, useParams } from "react-router-dom";
 
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 
 
 
@@ -14,24 +16,25 @@ const CheckInfee = () => {
   const { classname, Id, section } = useParams();
   const printRef = useRef();
  
-  useEffect(() => {
+  const fetchFees = useCallback(async () => {
     if (!month || month === "Select Month") return;
-    const fetchFees = async () => {
-      //if (!classname || !month) return; // Wait for both to be set
-      //console.log(`Fetching fees for ${classname.replace(" ", "")} in ${month}`);
-
-      try {
-        const res = await API.get(
-          `/api/admin/payment-status/${classname.toLowerCase()}/${section}/${month.toLowerCase()}`
-        ); // <- Your backend API
-        //console.log(res.data);
-        setStudents(res.data); // Must return: [{ id, name, status, amount }]
-      } catch (err) {
-        console.error("Failed to fetch fee data:", err);
-      }
-    };
-    fetchFees();
+    try {
+      const res = await API.get(
+        `/api/admin/payment-status/${classname.toLowerCase()}/${section}/${month.toLowerCase()}`
+      );
+      setStudents(res.data); // Must return: [{ id, name, status, amount }]
+    } catch (err) {
+      console.error("Failed to fetch fee data:", err);
+    }
   }, [classname, month, section]);
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    fees: fetchFees,
+  });
+
+  useEffect(() => {
+    fetchFees();
+  }, [fetchFees]);
 
   const handlePrint = () => {
     const printContents = printRef.current.innerHTML;
@@ -101,25 +104,32 @@ const CheckInfee = () => {
             </button>
           </div>
 
-          <select
-            className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] ml-[28px] mb-[19.5px]  px-1 py-1 font-semibold font-['Poppins']"
-            value={month}
-            onChange={(e) => setMonth(e.target.value)}
-          >
-            <option>Select Month</option>
-            <option>January</option>
-            <option>February</option>
-            <option>March</option>
-            <option>April</option>
-            <option>May</option>
-            <option>June</option>
-            <option>July</option>
-            <option>August</option>
-            <option>September</option>
-            <option>October</option>
-            <option>November</option>
-            <option>December</option>
-          </select>
+          <div className="flex items-center justify-between ml-[28px] mr-[30px] mb-[19.5px] print:hidden">
+            <select
+              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] px-1 py-1 font-semibold font-['Poppins']"
+              value={month}
+              onChange={(e) => setMonth(e.target.value)}
+            >
+              <option>Select Month</option>
+              <option>January</option>
+              <option>February</option>
+              <option>March</option>
+              <option>April</option>
+              <option>May</option>
+              <option>June</option>
+              <option>July</option>
+              <option>August</option>
+              <option>September</option>
+              <option>October</option>
+              <option>November</option>
+              <option>December</option>
+            </select>
+            <RefreshButton
+              loading={isRefreshing("fees")}
+              onRefresh={() => refreshCard("fees")}
+              ariaLabel="Refresh Fee Lookup"
+            />
+          </div>
 
           {/* Table Header */}
           <div className="grid grid-cols-3 bg-[var(--bg-table-header)] text-[var(--text-table-header)] font-['Poppins'] text-lg font-bold ml-[30px] mr-[30px] px-4 py-2 rounded">

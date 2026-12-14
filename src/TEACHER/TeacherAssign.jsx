@@ -7,6 +7,8 @@ import Group from "../assets/Group.png";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import TSidemenu from "./TSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 import { Trash2, Download, ChevronDown, ChevronUp, Search, Loader2 } from "lucide-react";
 import { FaMicrophone, FaVideo, FaFilePdf, FaTrash } from "react-icons/fa";
 
@@ -74,6 +76,10 @@ const TeacherAssign = () => {
       setAssignments([]);
     }
   };
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    assignments: fetchAssignments,
+  });
 
   useEffect(() => {
     const fetchTeacherProfile = async () => {
@@ -503,14 +509,21 @@ const TeacherAssign = () => {
                           )}
                         </button>
 
-                        <div className="flex items-center gap-2 mt-4 mb-2 bg-[var(--bg-input-card)] rounded-md border border-[var(--border-input)] px-3 py-2 w-full">
-                          <Search className="text-[var(--text-subtle)] w-5 h-5" />
-                          <input
-                            type="text"
-                            placeholder="Search by subject..."
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            className="outline-none w-full text-[var(--text-body)] placeholder:text-[var(--placeholder-input)] font-medium bg-transparent"
+                        <div className="flex items-center gap-2 mt-4 mb-2 w-full">
+                          <div className="flex items-center gap-2 bg-[var(--bg-input-card)] rounded-md border border-[var(--border-input)] px-3 py-2 flex-1">
+                            <Search className="text-[var(--text-subtle)] w-5 h-5" />
+                            <input
+                              type="text"
+                              placeholder="Search by subject..."
+                              value={searchTerm}
+                              onChange={(e) => setSearchTerm(e.target.value)}
+                              className="outline-none w-full text-[var(--text-body)] placeholder:text-[var(--placeholder-input)] font-medium bg-transparent"
+                            />
+                          </div>
+                          <RefreshButton
+                            loading={isRefreshing("assignments")}
+                            onRefresh={() => refreshCard("assignments")}
+                            ariaLabel="Refresh Assignments List"
                           />
                         </div>
 
@@ -812,14 +825,21 @@ const TeacherAssign = () => {
                   </button>
 
                   {/* Search */}
-                  <div className="flex items-center gap-2 mt-1 bg-[var(--bg-input-card)] rounded-md border border-[var(--border-input)] px-3 py-1.5 w-full">
-                    <Search className="text-[var(--text-subtle)] w-4 h-4" />
-                    <input
-                      type="text"
-                      placeholder="Search by subject..."
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                      className="outline-none w-full text-[11px] text-[var(--text-body)] placeholder:text-[var(--placeholder-input)] font-medium bg-transparent"
+                  <div className="flex items-center gap-2 mt-1 w-full">
+                    <div className="flex items-center gap-2 bg-[var(--bg-input-card)] rounded-md border border-[var(--border-input)] px-3 py-1.5 flex-1">
+                      <Search className="text-[var(--text-subtle)] w-4 h-4" />
+                      <input
+                        type="text"
+                        placeholder="Search by subject..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        className="outline-none w-full text-[11px] text-[var(--text-body)] placeholder:text-[var(--placeholder-input)] font-medium bg-transparent"
+                      />
+                    </div>
+                    <RefreshButton
+                      loading={isRefreshing("assignments")}
+                      onRefresh={() => refreshCard("assignments")}
+                      ariaLabel="Refresh Assignments List"
                     />
                   </div>
 

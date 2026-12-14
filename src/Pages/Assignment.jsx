@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import API from "../API/axiosConfig";
 import Sidemenu from "./Sidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 import { FaDownload } from "react-icons/fa";
 
 const Assignment = () => {
@@ -15,30 +17,35 @@ const Assignment = () => {
   const [assignments, setAssignments] = useState([]);
   const [, setLoading] = useState(false);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const assignmentsRes = await API.get("/api/student/homework", {
-          headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
-        });
+  const fetchData = useCallback(async () => {
+    try {
+      setLoading(true);
+      const assignmentsRes = await API.get("/api/student/homework", {
+        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+      });
 
-        setStudent(assignmentsRes.data.student || {
-          id: "",
-          name: "",
-          phone: "",
-          class: "",
-          rollNo: "",
-        });
-        setAssignments(assignmentsRes.data.assignments || []);
-      } catch (err) {
-        console.error("Error fetching:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchData();
+      setStudent(assignmentsRes.data.student || {
+        id: "",
+        name: "",
+        phone: "",
+        class: "",
+        rollNo: "",
+      });
+      setAssignments(assignmentsRes.data.assignments || []);
+    } catch (err) {
+      console.error("Error fetching:", err);
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    assignments: fetchData,
+  });
+
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
 
 
 
@@ -119,10 +126,15 @@ const Assignment = () => {
 
           {/* Assignment Section */}
           <div className="bg-[var(--bg-card)] border border-[var(--border-card-strong)] rounded overflow-hidden mb-8 sm:w-auto shadow-sm flex flex-col">
-            <div className="bg-[var(--bg-card-sage-header)] px-6 py-3 border-b border-[var(--border-card-strong)]">
+            <div className="bg-[var(--bg-card-sage-header)] px-6 py-3 border-b border-[var(--border-card-strong)] flex items-center justify-between gap-2">
               <h2 className="text-[18px] font-[poppins] font-semibold text-[var(--text-primary)] uppercase">
                 ASSIGNMENT
               </h2>
+              <RefreshButton
+                loading={isRefreshing("assignments")}
+                onRefresh={() => refreshCard("assignments")}
+                ariaLabel="Refresh Assignments"
+              />
             </div>
 
            <div className="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">

@@ -1,9 +1,11 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useRef, useEffect, useState } from "react";
+import React, { useCallback, useRef, useEffect, useState } from "react";
 import API from "../API/axiosConfig"; //  Axios
 import { Link, useParams } from "react-router";
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 const CheckInattendance = () => {
   const [attendanceData, setAttendanceData] = useState([]);
   const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
@@ -11,21 +13,27 @@ const CheckInattendance = () => {
   const [studentData, setStudentData] = useState(null);
   const { classname, section } = useParams();
   const printRef = useRef();
-  const fetchAttendance = async () => {
-    // Replace with actual student ID retrieval
+  const fetchAttendance = useCallback(async () => {
+    try {
+      const res = await API.get(
+        `/api/admin/attendance/${classname.toLowerCase()}/${section.toLowerCase()}/${month}`
+      );
+      const data = res.data;
+      setStudentData(data);
+    } catch (err) {
+      console.error("Error fetching student attendance:", err);
+    }
+  }, [classname, month, section]);
 
-    const res = await API.get(
-      `/api/admin/attendance/${classname.toLowerCase()}/${section.toLowerCase()}/${month}`
-    );
-    const data = res.data;
-    setStudentData(data); 
-  }; 
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    studentAttendance: fetchAttendance,
+  });
 
   console.log("student ", studentData);
 
   useEffect(() => {
     fetchAttendance();
-  }, [classname, month, section]);
+  }, [fetchAttendance]);
   useEffect(() => {
     if (studentData) {
       setAttendanceData(studentData);
@@ -114,25 +122,32 @@ const CheckInattendance = () => {
               <span className="w-4 h-5 relative overflow-hidden">🖨️</span> Print
             </button>
           </div>
-          <select
-            className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] ml-[28px] mb-[19.5px]  px-1 py-1 font-semibold font-['Poppins']"
-            value={month}
-            onChange={(e) => setMonth(e.target.value)}
-          >
-            <option>Select Month</option>
-            <option>January</option>
-            <option>February</option>
-            <option>March</option>
-            <option>April</option>
-            <option>May</option>
-            <option>June</option>
-            <option>July</option>
-            <option>August</option>
-            <option>September</option>
-            <option>October</option>
-            <option>November</option>
-            <option>December</option>
-          </select>
+          <div className="flex items-center justify-between ml-[28px] mr-[30px] mb-[19.5px] print:hidden">
+            <select
+              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] px-1 py-1 font-semibold font-['Poppins']"
+              value={month}
+              onChange={(e) => setMonth(e.target.value)}
+            >
+              <option>Select Month</option>
+              <option>January</option>
+              <option>February</option>
+              <option>March</option>
+              <option>April</option>
+              <option>May</option>
+              <option>June</option>
+              <option>July</option>
+              <option>August</option>
+              <option>September</option>
+              <option>October</option>
+              <option>November</option>
+              <option>December</option>
+            </select>
+            <RefreshButton
+              loading={isRefreshing("studentAttendance")}
+              onRefresh={() => refreshCard("studentAttendance")}
+              ariaLabel="Refresh Student Attendance Lookup"
+            />
+          </div>
 
           {/* Table Header */}
           <div className="grid grid-cols-4 bg-[var(--bg-table-header)] text-[var(--text-table-header)]  text-lg font-bold font-['Poppins']   px-4 py-2 ml-[30px] mr-[30px] rounded">

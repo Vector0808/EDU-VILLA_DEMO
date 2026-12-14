@@ -3,6 +3,8 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import TSidemenu from "./TSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 import API from "../API/axiosConfig";
 import { set } from "react-hook-form";
 
@@ -48,6 +50,10 @@ const Salary = () => {
       console.error("Failed to fetch salary data:", err);
     }
   };
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    salary: fetchSalary,
+  });
 
   useEffect(() => {
     fetchSalary();
@@ -108,8 +114,13 @@ const Salary = () => {
           {/* Salary History Table */}
           <div className="rounded-t-md overflow-hidden ml-[30px] mr-[30px] w-auto border-r border-[var(--border-table)]">
             {/* Header */}
-            <div className="w-full h-12 flex items-center pl-[21px] bg-[var(--bg-card-sage-bar)] rounded-tl-[10px] rounded-tr-[10px] text-[var(--text-primary)] text-lg font-semibold font-['Poppins'] capitalize">
-              Salary History
+            <div className="w-full h-12 flex items-center justify-between px-[21px] bg-[var(--bg-card-sage-bar)] rounded-tl-[10px] rounded-tr-[10px] text-[var(--text-primary)] text-lg font-semibold font-['Poppins'] capitalize">
+              <span>Salary History</span>
+              <RefreshButton
+                loading={isRefreshing("salary")}
+                onRefresh={() => refreshCard("salary")}
+                ariaLabel="Refresh Salary History"
+              />
             </div>
 
             <table className="w-full border border-[var(--border-table)] border-collapse">
@@ -204,8 +215,13 @@ const Salary = () => {
         {/* Salary Table */}
         <div className="rounded-md overflow-x-auto">
           <div className="w-[400px]">
-            <div className="h-10 flex items-center pl-3  bg-[var(--bg-card-sage-bar)] text-[var(--text-primary)] text-base font-semibold rounded-t-md">
-              Salary History
+            <div className="h-10 flex items-center justify-between px-3 bg-[var(--bg-card-sage-bar)] text-[var(--text-primary)] text-base font-semibold rounded-t-md">
+              <span>Salary History</span>
+              <RefreshButton
+                loading={isRefreshing("salary")}
+                onRefresh={() => refreshCard("salary")}
+                ariaLabel="Refresh Salary History"
+              />
             </div>
             <table className="min-w-[400px] border border-[var(--border-table)] border-collapse text-sm">
               <thead>

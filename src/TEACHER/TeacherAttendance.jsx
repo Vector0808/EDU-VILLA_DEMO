@@ -1,12 +1,14 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-unused-vars */
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import API from "../API/axiosConfig";
 import { Check, X, Loader2 } from "lucide-react";
 import { FaRegCheckCircle } from "react-icons/fa";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import TSidemenu from "./TSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 import { useParams } from "react-router-dom";
 import { set } from "date-fns";
 
@@ -31,39 +33,40 @@ const TeacherAttendance = () => {
     new Date().toISOString().split("T")[0]
   );
 
-  useEffect(() => {
-    const fetchStudents = async () => {
-      //console.log("classname from params:", Class);
+  const fetchStudents = useCallback(async () => {
+    if (!Class || !section) return;
 
-      if (!Class || !section) return;
+    setLoading(true);
+    try {
+      const res = await API.get(
+        `/api/teachers/class-students?classname=${ClassName}&section=${section}`
+      );
 
-      setLoading(true);
-      try {
-        const res = await API.get(
-          `/api/teachers/class-students?classname=${ClassName}&section=${section}`
-        );
-
-        setStudents(res.data.students);
-        if (!teacher?.name) {
-          setTeacher(res.data.teacher);
-        }
-        //setTeacher(res.data.teacher); //commenting because of rerender issue
-
-        // Initialize attendance for fetched students
-        const initial = {};
-        res.data.students.forEach((student) => {
-          initial[student.id] = "none";
-        });
-        setAttendance(initial);
-      } catch (err) {
-        console.error("Error fetching students:", err);
-      } finally {
-        setLoading(false);
+      setStudents(res.data.students);
+      if (!teacher?.name) {
+        setTeacher(res.data.teacher);
       }
-    };
 
+      // Initialize attendance for fetched students
+      const initial = {};
+      res.data.students.forEach((student) => {
+        initial[student.id] = "none";
+      });
+      setAttendance(initial);
+    } catch (err) {
+      console.error("Error fetching students:", err);
+    } finally {
+      setLoading(false);
+    }
+  }, [Class, ClassName, section]);
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    students: fetchStudents,
+  });
+
+  useEffect(() => {
     fetchStudents();
-  }, [Class, section]);
+  }, [fetchStudents]);
 
   //added this line for rerender issue
   useEffect(() => {
@@ -215,6 +218,11 @@ const TeacherAttendance = () => {
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
             />
+            <RefreshButton
+              loading={isRefreshing("students")}
+              onRefresh={() => refreshCard("students")}
+              ariaLabel="Refresh Student Attendance List"
+            />
           </div>
 
           {/* Table */}
@@ -345,6 +353,11 @@ const TeacherAttendance = () => {
             className="border w-8 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] text-xs px-2 py-1 rounded font-semibold"
             value={selectedDate}
             onChange={(e) => setSelectedDate(e.target.value)}
+          />
+          <RefreshButton
+            loading={isRefreshing("students")}
+            onRefresh={() => refreshCard("students")}
+            ariaLabel="Refresh Student Attendance List"
           />
         </div>
 

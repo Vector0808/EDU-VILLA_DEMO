@@ -1,9 +1,11 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import API from "../API/axiosConfig";
 import { Navigate, Link, useParams } from "react-router-dom"; // Adjust path if needed
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 // teacher list component
 const CheckInTeacher = () => {
   const [teachers, setTeachers] = useState([]);
@@ -11,24 +13,27 @@ const CheckInTeacher = () => {
   const { teacher_id } = useParams();
   const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
 
-  useEffect(() => { 
-    const ID = teacher_id || localStorage.getItem("teacher_Id");
-    // Fetch teachers list from backend
-    API.get("/api/admin/teachers/list") // Replace with actual endpoint
-      .then((res) => {
-        if (res.data && res.data.length > 0) {
-          setTeachers(res.data);
-        } else {
-          // Fallback dummy data
-          setTeachers([]);
-        }
-      })
-      .catch((err) => {
-        console.error("Error loading teachers", err);
-        // In case of error, also load dummy data
+  const fetchTeachers = useCallback(async () => {
+    try {
+      const res = await API.get("/api/admin/teachers/list"); // Replace with actual endpoint
+      if (res.data && res.data.length > 0) {
+        setTeachers(res.data);
+      } else {
         setTeachers([]);
-      });
+      }
+    } catch (err) {
+      console.error("Error loading teachers", err);
+      setTeachers([]);
+    }
   }, []);
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    teachers: fetchTeachers,
+  });
+
+  useEffect(() => {
+    fetchTeachers();
+  }, [fetchTeachers]);
 
   //const handleCheckIn = (id) => {
   //API.get(`/api/admin/teacher/list`)
@@ -63,25 +68,32 @@ const CheckInTeacher = () => {
           <div className="border-b -mx-0.25 mb-[30px] border-[var(--border-brand)]"></div>
 
           {/* Top Buttons */}
-          <div className="flex pl-[30px] gap-3 mb-6">
-            <Link
-              to=""
-              className="text-[var(--text-pill-gold)] inline-flex justify-center items-center gap-2 h-[36px] w-auto px-3.5 py-2 bg-[var(--bg-pill-gold)] rounded-[5px] font-bold"
-            >
-              TEACHERS
-            </Link>
-            <Link
-              to={`/checkinsalary/${teacher_id}`}
-              className="border border-[var(--border-pill-gold)] text-[var(--text-primary)] h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
-            >
-              SALARY LOOKUP
-            </Link>
-            <Link
-              to={`/checkintattendance/${teacher_id}`}
-              className="border border-[var(--border-pill-gold)] text-[var(--text-primary)] h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
-            >
-              Attendance LOOKUP
-            </Link>
+          <div className="flex justify-between items-center px-[30px] gap-3 mb-6">
+            <div className="flex gap-3 items-center">
+              <Link
+                to=""
+                className="text-[var(--text-pill-gold)] inline-flex justify-center items-center gap-2 h-[36px] w-auto px-3.5 py-2 bg-[var(--bg-pill-gold)] rounded-[5px] font-bold"
+              >
+                TEACHERS
+              </Link>
+              <Link
+                to={`/checkinsalary/${teacher_id}`}
+                className="border border-[var(--border-pill-gold)] text-[var(--text-primary)] h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
+              >
+                SALARY LOOKUP
+              </Link>
+              <Link
+                to={`/checkintattendance/${teacher_id}`}
+                className="border border-[var(--border-pill-gold)] text-[var(--text-primary)] h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
+              >
+                Attendance LOOKUP
+              </Link>
+            </div>
+            <RefreshButton
+              loading={isRefreshing("teachers")}
+              onRefresh={() => refreshCard("teachers")}
+              ariaLabel="Refresh Teachers List"
+            />
           </div>
 
           {/* Check In Table (2 columns) */}

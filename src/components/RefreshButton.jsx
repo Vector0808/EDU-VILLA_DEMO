@@ -22,7 +22,7 @@ const RefreshButton = ({
       aria-label={ariaLabel}
       aria-busy={loading}
       title={tooltip}
-      className={`inline-flex items-center justify-center w-7 h-7 rounded-full border border-[var(--border-toggle)] bg-[var(--bg-toggle)] hover:bg-[var(--bg-toggle-hover)] text-[var(--text-toggle)] shadow-xs transition-all active:scale-95 shrink-0 ${
+      className={`print:hidden inline-flex items-center justify-center w-7 h-7 rounded-full border border-[var(--border-toggle)] bg-[var(--bg-toggle)] hover:bg-[var(--bg-toggle-hover)] text-[var(--text-toggle)] shadow-xs transition-all active:scale-95 shrink-0 ${
         loading ? "opacity-75 cursor-not-allowed" : "cursor-pointer"
       } ${className}`}
     >

@@ -1,8 +1,10 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useCallback, useEffect, useState, useRef } from "react";
 import API from "../API/axiosConfig";
 import { Link, useParams } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 const CheckInsalary = () => {
   const [teachers, setTeachers] = useState([]);
   const [month, setMonth] = useState("Select Month");
@@ -10,14 +12,22 @@ const CheckInsalary = () => {
   const printRef = useRef();
   const admininfo = JSON.parse(localStorage.getItem("adminInfo"));
  
-  useEffect(() => {
-    API.get(`/api/admin/teacher/salary-lookup?month=${month}`)
-      .then((res) => {
-        //console.log("salary Data:", res.data);
-        setTeachers(res.data.salary_details || []);
-      })
-      .catch((err) => console.error("Error fetching salary data:", err));
+  const fetchSalaryLookup = useCallback(async () => {
+    try {
+      const res = await API.get(`/api/admin/teacher/salary-lookup?month=${month}`);
+      setTeachers(res.data.salary_details || []);
+    } catch (err) {
+      console.error("Error fetching salary data:", err);
+    }
   }, [month]);
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    salaryLookup: fetchSalaryLookup,
+  });
+
+  useEffect(() => {
+    fetchSalaryLookup();
+  }, [fetchSalaryLookup]);
 
   const handlePrint = () => {
     const printContents = printRef.current.innerHTML;
@@ -84,25 +94,32 @@ const CheckInsalary = () => {
             </button>
           </div>
 
-          <select
-            className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] ml-[28px] mb-[19.5px] px-1 py-1 font-semibold font-['Poppins']"
-            value={month}
-            onChange={(e) => setMonth(e.target.value)}
-          >
-            <option>Select Month</option>
-            <option>January</option>
-            <option>February</option>
-            <option>March</option>
-            <option>April</option>
-            <option>May</option>
-            <option>June</option>
-            <option>July</option>
-            <option>August</option>
-            <option>September</option>
-            <option>October</option>
-            <option>November</option>
-            <option>December</option>
-          </select>
+          <div className="flex items-center justify-between ml-[28px] mr-[30px] mb-[19.5px] print:hidden">
+            <select
+              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] px-1 py-1 font-semibold font-['Poppins']"
+              value={month}
+              onChange={(e) => setMonth(e.target.value)}
+            >
+              <option>Select Month</option>
+              <option>January</option>
+              <option>February</option>
+              <option>March</option>
+              <option>April</option>
+              <option>May</option>
+              <option>June</option>
+              <option>July</option>
+              <option>August</option>
+              <option>September</option>
+              <option>October</option>
+              <option>November</option>
+              <option>December</option>
+            </select>
+            <RefreshButton
+              loading={isRefreshing("salaryLookup")}
+              onRefresh={() => refreshCard("salaryLookup")}
+              ariaLabel="Refresh Salary Lookup"
+            />
+          </div>
 
           {/* Table */}
           <div className="grid grid-cols-3 mr-[30px] bg-[var(--bg-table-header)] font-['Poppins'] text-lg text-[var(--text-table-header)] font-bold ml-[30px] px-4 py-2 rounded">

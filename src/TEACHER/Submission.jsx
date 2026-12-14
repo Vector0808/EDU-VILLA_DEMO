@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import TSidemenu from './TSidemenu';
 import ThemeToggle from '../components/ThemeToggle';
+import RefreshButton from '../components/RefreshButton';
+import { useCardRefresh } from '../hooks/useCardRefresh';
 import { FaEdit } from 'react-icons/fa';
 import { IoEyeOutline } from "react-icons/io5";
 import { Image as ImageIcon, Mic, Video, FileText } from 'lucide-react';
@@ -18,15 +20,16 @@ const Submission = () => {
         photo: "",
     });
 
-    useEffect(() => {
-    const fetchData = async () => {
+    const fetchProfile = useCallback(async () => {
         try {
             const resProfile = await API.get('/api/teachers/profile');
             setTeacher(resProfile.data);
         } catch (error) {
             console.error("Failed to fetch teacher profile:", error);
         }
+    }, []);
 
+    const fetchSubmissions = useCallback(async () => {
         try {
             const resSubmissions = await API.get('/api/teachers/student-submissions');
             const data = resSubmissions.data;
@@ -45,7 +48,7 @@ const Submission = () => {
             const uniqueClasses = [...new Set(subs.map(s => s.class))].filter(Boolean);
             if (uniqueClasses.length > 0) {
                 setTabs(uniqueClasses);
-                setActiveTab(uniqueClasses[0]);
+                setActiveTab(prev => (uniqueClasses.includes(prev) ? prev : uniqueClasses[0]));
             } else {
                 setTabs(['Class 1']);
                 setActiveTab('Class 1');
@@ -56,10 +59,16 @@ const Submission = () => {
             setTabs(['Class 1']);
             setActiveTab('Class 1');
         }
-    };
+    }, []);
 
-    fetchData();
-}, []);
+    const { refreshCard, isRefreshing } = useCardRefresh({
+        submissions: fetchSubmissions,
+    });
+
+    useEffect(() => {
+        fetchProfile();
+        fetchSubmissions();
+    }, [fetchProfile, fetchSubmissions]);
 
     const getFileIcon = (fileType) => {
         if (!fileType) return <FileText className="w-5 h-5 text-[#576238]" />;
@@ -119,20 +128,28 @@ const Submission = () => {
                             <div className="rounded-xl border border-[var(--border-card-strong)] bg-[var(--bg-card)] shadow-sm flex flex-col">
                                 
                                 {/* Tabs Row Container */}
-                                <div className="flex bg-[var(--bg-app-alt)] pt-3 pl-4 sm:pl-6 border-b border-[var(--border-card-strong)] rounded-t-xl relative z-10 overflow-x-auto no-scrollbar">
-                                    {tabs.map(tab => (
-                                        <button
-                                            key={tab}
-                                            onClick={() => setActiveTab(tab)}
-                                            className={`px-6 sm:px-8 py-2.5 font-bold text-[13px] sm:text-[14px] border border-[var(--border-card-strong)] border-b-0 rounded-t-md ml-1 sm:ml-2 first:ml-0 whitespace-nowrap transition-colors ${
-                                                activeTab === tab 
-                                                ? 'bg-[var(--bg-card)] text-[var(--text-primary)] translate-y-[1px] pb-[11px]' 
-                                                : 'bg-[var(--bg-card-sage-soft)] text-[var(--text-secondary)] hover:opacity-90'
-                                            }`}
-                                        >
-                                            {tab}
-                                        </button>
-                                    ))}
+                                <div className="flex items-center justify-between gap-2 bg-[var(--bg-app-alt)] pt-3 px-4 sm:px-6 border-b border-[var(--border-card-strong)] rounded-t-xl relative z-10">
+                                    <div className="flex flex-1 min-w-0 overflow-x-auto no-scrollbar">
+                                        {tabs.map(tab => (
+                                            <button
+                                                key={tab}
+                                                onClick={() => setActiveTab(tab)}
+                                                className={`px-6 sm:px-8 py-2.5 font-bold text-[13px] sm:text-[14px] border border-[var(--border-card-strong)] border-b-0 rounded-t-md ml-1 sm:ml-2 first:ml-0 whitespace-nowrap transition-colors ${
+                                                    activeTab === tab 
+                                                    ? 'bg-[var(--bg-card)] text-[var(--text-primary)] translate-y-[1px] pb-[11px]' 
+                                                    : 'bg-[var(--bg-card-sage-soft)] text-[var(--text-secondary)] hover:opacity-90'
+                                                }`}
+                                            >
+                                                {tab}
+                                            </button>
+                                        ))}
+                                    </div>
+                                    <RefreshButton
+                                        loading={isRefreshing('submissions')}
+                                        onRefresh={() => refreshCard('submissions')}
+                                        ariaLabel="Refresh Submissions"
+                                        className="mb-1.5"
+                                    />
                                 </div>
 
                                 {/* Student Grid Container */}
@@ -231,20 +248,28 @@ const Submission = () => {
                     <div className="rounded-xl border border-[var(--border-card-strong)] bg-[var(--bg-card)] shadow-sm flex flex-col">
                         
                         {/* Tabs Row Container */}
-                        <div className="flex bg-[var(--bg-app-alt)] pt-2 pl-2 sm:pl-6 border-b border-[var(--border-card-strong)] rounded-t-xl relative z-10 overflow-x-auto no-scrollbar">
-                            {tabs.map(tab => (
-                                <button
-                                    key={tab}
-                                    onClick={() => setActiveTab(tab)}
-                                    className={`px-4 sm:px-8 py-2 font-bold text-[12px] sm:text-[14px] border border-[var(--border-card-strong)] border-b-0 rounded-t-md ml-1 sm:ml-2 first:ml-0 whitespace-nowrap transition-colors ${
-                                        activeTab === tab 
-                                        ? 'bg-[var(--bg-card)] text-[var(--text-primary)] translate-y-[1px] pb-[9px]' 
-                                        : 'bg-[var(--bg-card-sage-soft)] text-[var(--text-secondary)] hover:opacity-90'
-                                    }`}
-                                >
-                                    {tab}
-                                </button>
-                            ))}
+                        <div className="flex items-center justify-between gap-2 bg-[var(--bg-app-alt)] pt-2 px-2 sm:px-6 border-b border-[var(--border-card-strong)] rounded-t-xl relative z-10">
+                            <div className="flex flex-1 min-w-0 overflow-x-auto no-scrollbar">
+                                {tabs.map(tab => (
+                                    <button
+                                        key={tab}
+                                        onClick={() => setActiveTab(tab)}
+                                        className={`px-4 sm:px-8 py-2 font-bold text-[12px] sm:text-[14px] border border-[var(--border-card-strong)] border-b-0 rounded-t-md ml-1 sm:ml-2 first:ml-0 whitespace-nowrap transition-colors ${
+                                            activeTab === tab 
+                                            ? 'bg-[var(--bg-card)] text-[var(--text-primary)] translate-y-[1px] pb-[9px]' 
+                                            : 'bg-[var(--bg-card-sage-soft)] text-[var(--text-secondary)] hover:opacity-90'
+                                        }`}
+                                    >
+                                        {tab}
+                                    </button>
+                                ))}
+                            </div>
+                            <RefreshButton
+                                loading={isRefreshing('submissions')}
+                                onRefresh={() => refreshCard('submissions')}
+                                ariaLabel="Refresh Submissions"
+                                className="mb-1"
+                            />
                         </div>
 
                         {/* Student Grid Container */}

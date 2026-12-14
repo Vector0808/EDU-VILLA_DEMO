@@ -1,10 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-unused-vars */
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import API from "../API/axiosConfig";
 import { Link, useParams } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 
 const MainCheckIn = () => {
   const [students, setStudents] = useState([]);
@@ -17,20 +19,25 @@ const MainCheckIn = () => {
     name: `STUDENT ${i + 1}`,
   }));
 
-  useEffect(() => {
-    const fetchStudents = async () => {
-      try {
-        const res = await API.get(
-          `/api/admin/class/${classname}/section/${section}/students`
-        );
-        setStudents(res.data.length > 0 ? res.data : fallbackStudents);
-      } catch (err) {
-        console.warn("API failed, using fallback");
-        setStudents(fallbackStudents);
-      }
-    };
-    fetchStudents();
+  const fetchStudents = useCallback(async () => {
+    try {
+      const res = await API.get(
+        `/api/admin/class/${classname}/section/${section}/students`
+      );
+      setStudents(res.data.length > 0 ? res.data : fallbackStudents);
+    } catch (err) {
+      console.warn("API failed, using fallback");
+      setStudents(fallbackStudents);
+    }
   }, [classname, section]);
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    students: fetchStudents,
+  });
+
+  useEffect(() => {
+    fetchStudents();
+  }, [fetchStudents]);
 
   const handleCheckIn = async (id) => {
     try {
@@ -72,30 +79,37 @@ const MainCheckIn = () => {
           </div>
           <div className="border-b -mx-0.25 mt-[10px] mb-[30px] border-[var(--border-brand)]"></div>
           {/* Top Buttons */}
-          <div className="flex pl-[30px] gap-3 mb-6 items-center">
-            <button className=" text-[var(--text-pill-gold)] inline-flex justify-center items-center gap-2 h-[36px] w-auto px-3.5 py-2 bg-[var(--bg-pill-gold)] rounded-[5px] font-bold">
-              {" "}
-              {classname}
-              {section}
-            </button>
-            <Link
-              to={`/checkinfee/${classname.replace(
-                " ",
-                ""
-              )}/section/${section}`}
-              className="border border-[var(--border-dark)] text-[var(--text-primary)] h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
-            >
-              FEE LOOKUP
-            </Link>
-            <Link
-              to={`/studentattendance/${classname.replace(
-                " ",
-                ""
-              )}/section/${section}`}
-              className="border border-[var(--border-dark)] text-[var(--text-primary)] h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
-            >
-              Attendance LOOKUP
-            </Link>
+          <div className="flex justify-between px-[30px] gap-3 mb-6 items-center">
+            <div className="flex gap-3 items-center">
+              <button className=" text-[var(--text-pill-gold)] inline-flex justify-center items-center gap-2 h-[36px] w-auto px-3.5 py-2 bg-[var(--bg-pill-gold)] rounded-[5px] font-bold">
+                {" "}
+                {classname}
+                {section}
+              </button>
+              <Link
+                to={`/checkinfee/${classname.replace(
+                  " ",
+                  ""
+                )}/section/${section}`}
+                className="border border-[var(--border-dark)] text-[var(--text-primary)] h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
+              >
+                FEE LOOKUP
+              </Link>
+              <Link
+                to={`/studentattendance/${classname.replace(
+                  " ",
+                  ""
+                )}/section/${section}`}
+                className="border border-[var(--border-dark)] text-[var(--text-primary)] h-[36px] flex justify-center items-center w-auto px-3.5 py-2 hover:cursor-pointer rounded font-bold"
+              >
+                Attendance LOOKUP
+              </Link>
+            </div>
+            <RefreshButton
+              loading={isRefreshing("students")}
+              onRefresh={() => refreshCard("students")}
+              ariaLabel="Refresh Students List"
+            />
           </div>
 
           {/* Student List in Two Columns */}

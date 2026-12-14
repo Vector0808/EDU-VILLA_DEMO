@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import API from "../API/axiosConfig.js";
 import { Check, Trash, Loader2 } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
@@ -9,6 +9,8 @@ import { MdDelete } from "react-icons/md";
 import Delete from "./Delete.jsx";
 import UpdateStudent from "./UpdateStudent.jsx";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 
 const CheckInClass = () => {
   const [student, setStudent] = useState("");
@@ -34,19 +36,19 @@ const CheckInClass = () => {
   });
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const fetchStudent = async () => {
-      const ID = localStorage.getItem("student_Id"); // Default to 1 if not set
-      try {
-        const res = await API.get(`/api/admin/student/checkin/${Id}/detail`);
-        setStudent(res.data);
-        setAttendance(res.data.attendance_percentage); // Use actual data if available
-      } catch (err) {
-        console.error("Error fetching student:", err);
-      }
-    };
-    fetchStudent();
+  const fetchStudent = useCallback(async () => {
+    try {
+      const res = await API.get(`/api/admin/student/checkin/${Id}/detail`);
+      setStudent(res.data);
+      setAttendance(res.data.attendance_percentage); // Use actual data if available
+    } catch (err) {
+      console.error("Error fetching student:", err);
+    }
   }, [Id]);
+
+  useEffect(() => {
+    fetchStudent();
+  }, [fetchStudent]);
 
   const handleRemarksSubmit = async (student_Id) => {
     try {
@@ -196,28 +198,33 @@ const CheckInClass = () => {
     }
   };
 
-  useEffect(() => {
-    const fetchFeeDetails = async () => {
-      if (!selectedMonth || !student?.id) return;
-      try {
-        const res = await API.get(
-          `/api/admin/collect-fee/${selectedMonth}?student_id=${student.id}`
-        );
-        const data = res.data.fee_structure;
+  const fetchFeeDetails = useCallback(async () => {
+    if (!selectedMonth || !student?.id) return;
+    try {
+      const res = await API.get(
+        `/api/admin/collect-fee/${selectedMonth}?student_id=${student.id}`
+      );
+      const data = res.data.fee_structure;
 
-        setFee({
-          monthly: data.school_fee,
-          sports: data.sports_fee,
-          others: data.other_fee,
-          total: data.total,
-        });
-      } catch (err) {
-        console.error("Fee fetch error:", err.response?.data || err);
-      }
-    };
- 
-    fetchFeeDetails();
+      setFee({
+        monthly: data.school_fee,
+        sports: data.sports_fee,
+        others: data.other_fee,
+        total: data.total,
+      });
+    } catch (err) {
+      console.error("Fee fetch error:", err.response?.data || err);
+    }
   }, [selectedMonth, student]);
+
+  useEffect(() => {
+    fetchFeeDetails();
+  }, [fetchFeeDetails]);
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    studentDetails: fetchStudent,
+    feeBreakdown: fetchFeeDetails,
+  });
  
   // if (!student) return <div>Loading...</div>;
 
@@ -248,19 +255,26 @@ const CheckInClass = () => {
           <div className="border-b mb-[30px] border-[var(--border-brand)]"></div>
 
           {/* Student Header */}
-          <div className="flex items-center gap-3 ml-[10px] mb-[30px]">
-            {/* Back Arrow */}
-            <button
-              onClick={() => navigate(-1)}
-              className="bg-[var(--bg-brand-strong)] hover:bg-[var(--bg-brand-hover-alt)] text-white rounded-full w-10 h-10 flex items-center justify-center shadow-md transition-all"
-            >
-              <ArrowLeft size={22} />
-            </button>
+          <div className="flex items-center justify-between gap-3 mx-[10px] mb-[30px]">
+            <div className="flex items-center gap-3">
+              {/* Back Arrow */}
+              <button
+                onClick={() => navigate(-1)}
+                className="bg-[var(--bg-brand-strong)] hover:bg-[var(--bg-brand-hover-alt)] text-white rounded-full w-10 h-10 flex items-center justify-center shadow-md transition-all"
+              >
+                <ArrowLeft size={22} />
+              </button>
 
-            {/* Student Button */}
-            <button className="text-[var(--text-pill-gold)] text-2xl font-semibold font-['Poppins'] capitalize flex justify-center items-center gap-2 h-[52px] w-auto px-3.5 py-2 bg-[var(--bg-pill-gold)] rounded-[5px]">
-              {student.name}
-            </button>
+              {/* Student Button */}
+              <button className="text-[var(--text-pill-gold)] text-2xl font-semibold font-['Poppins'] capitalize flex justify-center items-center gap-2 h-[52px] w-auto px-3.5 py-2 bg-[var(--bg-pill-gold)] rounded-[5px]">
+                {student.name}
+              </button>
+            </div>
+            <RefreshButton
+              loading={isRefreshing("studentDetails")}
+              onRefresh={() => refreshCard("studentDetails")}
+              ariaLabel="Refresh Student Details and Attendance"
+            />
           </div>
 
           {/* Personal Info */}
@@ -463,29 +477,36 @@ const CheckInClass = () => {
           {/* Collect Fee */}
           <div className="bg-transparent   ml-[30px]  ">
             {/* Header */}
-            <div className="flex mt-[30px] gap-[117px] items-center mb-6">
-              <h4 className="text-[var(--text-brand)]  text-4xl font-semibold font-['Poppins'] capitalize ">
-                COLLECT FEE
-              </h4>
-              <select
-                value={selectedMonth}
-                onChange={(e) => setSelectedMonth(e.target.value)}
-                className="border px-3 py-1 p-2 bg-[var(--bg-input-card)] text-[var(--text-primary)] outline outline-[var(--border-primary)] outline-offset-[-1px] inline-flex justify-center items-center gap-2 text-sm"
-              >
-                <option>Month</option>
-                <option>January</option>
-                <option>February</option>
-                <option>March</option>
-                <option>April</option>
-                <option>May</option>
-                <option>June</option>
-                <option>July</option>
-                <option>August</option>
-                <option>September</option>
-                <option>October</option>
-                <option>November</option>
-                <option>December</option>
-              </select>
+            <div className="flex mt-[30px] justify-between pr-[30px] items-center mb-6">
+              <div className="flex gap-[117px] items-center">
+                <h4 className="text-[var(--text-brand)]  text-4xl font-semibold font-['Poppins'] capitalize ">
+                  COLLECT FEE
+                </h4>
+                <select
+                  value={selectedMonth}
+                  onChange={(e) => setSelectedMonth(e.target.value)}
+                  className="border px-3 py-1 p-2 bg-[var(--bg-input-card)] text-[var(--text-primary)] outline outline-[var(--border-primary)] outline-offset-[-1px] inline-flex justify-center items-center gap-2 text-sm"
+                >
+                  <option>Month</option>
+                  <option>January</option>
+                  <option>February</option>
+                  <option>March</option>
+                  <option>April</option>
+                  <option>May</option>
+                  <option>June</option>
+                  <option>July</option>
+                  <option>August</option>
+                  <option>September</option>
+                  <option>October</option>
+                  <option>November</option>
+                  <option>December</option>
+                </select>
+              </div>
+              <RefreshButton
+                loading={isRefreshing("feeBreakdown")}
+                onRefresh={() => refreshCard("feeBreakdown")}
+                ariaLabel="Refresh Fee Breakdown"
+              />
             </div>
 
             {/* Two Column Layout */}

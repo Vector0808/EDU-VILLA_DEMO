@@ -1,8 +1,10 @@
 /* eslint-disable no-unused-vars */
-import React, { useState, useEffect } from "react";
+import React, { useCallback, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Sidemenu from "./Sidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 import API from "../API/axiosConfig";
 import { Download, CreditCard, Landmark, ReceiptText, ImagePlus } from "lucide-react";
 
@@ -22,33 +24,40 @@ const Payment1 = () => {
   const [preview, setPreview] = useState(null);
   const [uploading, setUploading] = useState(false);
 
-  useEffect(() => {
-  const studentId = localStorage.getItem("student_Id");
-  const token = localStorage.getItem("token");
+  const fetchPaymentData = useCallback(async () => {
+    const studentId = localStorage.getItem("student_Id");
+    const token = localStorage.getItem("token");
 
-  if (!token || !studentId) return;
+    if (!token || !studentId) return;
 
-  setLoading(true);
-
-  API.get(
-    `/api/student/payment/fee-structure/${month || "January"}`,
-    {
-      headers: { Authorization: `Bearer ${token}` },
-    }
-  )
-    .then((res) => {
+    setLoading(true);
+    try {
+      const res = await API.get(
+        `/api/student/payment/fee-structure/${month || "January"}`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
       setStudent(res.data.student || {});
 
       // only update fees if month selected
       if (month) {
         setFees(res.data.fee_structure || {});
       }
-    })
-    .catch((err) =>
-      console.error("Error fetching payment data:", err)
-    )
-    .finally(() => setLoading(false));
-}, [month]);
+    } catch (err) {
+      console.error("Error fetching payment data:", err);
+    } finally {
+      setLoading(false);
+    }
+  }, [month]);
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    feeBreakdown: fetchPaymentData,
+  });
+
+  useEffect(() => {
+    fetchPaymentData();
+  }, [fetchPaymentData]);
 
   const handlePayment = async (paymentFor) => {
   try {
@@ -291,8 +300,13 @@ const Payment1 = () => {
                   <tr>
                     <th colSpan={2}>
                       <div className="ml-[30px] mr-[40px] w-[85%] border-b border-[var(--border-divider-warm)] max-sm:ml-0 max-sm:mr-0 max-sm:w-full">
-                        <div className="pb-[10px] text-lg text-[var(--text-primary)] font-semibold max-sm:text-center">
-                          FEE BREAKDOWN
+                        <div className="pb-[10px] text-lg text-[var(--text-primary)] font-semibold flex items-center justify-between gap-2">
+                          <span>FEE BREAKDOWN</span>
+                          <RefreshButton
+                            loading={isRefreshing("feeBreakdown")}
+                            onRefresh={() => refreshCard("feeBreakdown")}
+                            ariaLabel="Refresh Fee Breakdown"
+                          />
                         </div>
                       </div>
                     </th>

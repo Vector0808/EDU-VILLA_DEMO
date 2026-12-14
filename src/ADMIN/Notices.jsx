@@ -1,6 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useState, useEffect } from 'react';
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 import { Loader2 } from "lucide-react";
 
 const API_BASE = "https://erp2-0-2.onrender.com";
@@ -46,15 +48,34 @@ const ImagePlusIcon = () => (
   </svg>
 );
 
-const CardHeader = ({ leftTitle, rightTitle, highlightSide }) => {
+const CardHeader = ({
+  leftTitle,
+  rightTitle,
+  highlightSide,
+  onRefresh,
+  loading,
+  refreshAriaLabel,
+}) => {
   return (
-    <div className="flex justify-between items-center bg-[var(--bg-card-lavender)] h-[45px] text-base">
-      <div className={`h-full flex items-center px-6 font-semibold ${highlightSide === 'left' ? 'bg-[var(--bg-tab-lavender)] opacity-75 text-[var(--text-primary)]' : 'text-[var(--text-primary)] opacity-60'}`}>
-        {leftTitle}
+    <div className="flex justify-between items-center bg-[var(--bg-card-lavender)] h-[45px] text-base pr-3 shrink-0">
+      <div className="flex justify-between items-center flex-1 min-w-0 h-full">
+        <div className={`h-full flex items-center px-6 font-semibold truncate ${highlightSide === 'left' ? 'bg-[var(--bg-tab-lavender)] opacity-75 text-[var(--text-primary)]' : 'text-[var(--text-primary)] opacity-60'}`}>
+          {leftTitle}
+        </div>
+        {rightTitle ? (
+          <div className={`h-full flex items-center px-6 font-semibold truncate ${highlightSide === 'right' ? 'bg-[var(--bg-tab-lavender)] opacity-75 text-[var(--text-primary)]' : 'text-[var(--text-primary)] opacity-60'}`}>
+            {rightTitle}
+          </div>
+        ) : null}
       </div>
-      <div className={`h-full flex items-center px-6 font-semibold ${highlightSide === 'right' ? 'bg-[var(--bg-tab-lavender)] opacity-75 text-[var(--text-primary)]' : 'text-[var(--text-primary)] opacity-60'}`}>
-        {rightTitle}
-      </div>
+      {onRefresh && (
+        <RefreshButton
+          loading={loading}
+          onRefresh={onRefresh}
+          ariaLabel={refreshAriaLabel}
+          className="ml-2"
+        />
+      )}
     </div>
   )
 }
@@ -150,7 +171,7 @@ const Notices = () => {
   const [isSendingStudent, setIsSendingStudent] = useState(false);
   const [isSendingTeacher, setIsSendingTeacher] = useState(false);
 
-  const fetchStudentIssues = async () => {
+  const fetchStudentIssues = useCallback(async () => {
     try {
       const res = await fetch(`${API_BASE}/api/admin/notices/view-student/issues`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
@@ -160,9 +181,9 @@ const Notices = () => {
     } catch (err) {
       console.error(err);
     }
-  };
+  }, []);
 
-  const fetchTeacherIssues = async () => {
+  const fetchTeacherIssues = useCallback(async () => {
     try {
       const res = await fetch(`${API_BASE}/api/admin/notices/view-teachers/issue`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
@@ -172,9 +193,9 @@ const Notices = () => {
     } catch (err) {
       console.error(err);
     }
-  };
+  }, []);
 
-  const fetchClasses = async () => {
+  const fetchClasses = useCallback(async () => {
     try {
       const res = await fetch(`${API_BASE}/api/admin/notices/classes`);
       const data = await res.json();
@@ -182,9 +203,9 @@ const Notices = () => {
     } catch (err) {
       console.error(err);
     }
-  };
+  }, []);
 
-  const fetchTeachers = async () => {
+  const fetchTeachers = useCallback(async () => {
     try {
       const res = await fetch(`${API_BASE}/api/admin/notices/teachers`);
       const data = await res.json();
@@ -192,9 +213,9 @@ const Notices = () => {
     } catch (err) {
       console.error(err);
     }
-  };
+  }, []);
 
-  const fetchStudentNotices = async () => {
+  const fetchStudentNotices = useCallback(async () => {
     try {
       const res = await fetch(`${API_BASE}/api/admin/notices/get-notices?target=student`);
       const data = await res.json();
@@ -202,9 +223,9 @@ const Notices = () => {
     } catch (err) {
       console.error(err);
     }
-  };
+  }, []);
 
-  const fetchTeacherNotices = async () => {
+  const fetchTeacherNotices = useCallback(async () => {
     try {
       const res = await fetch(`${API_BASE}/api/admin/notices/get-notices?target=teacher`);
       const data = await res.json();
@@ -212,7 +233,16 @@ const Notices = () => {
     } catch (err) {
       console.error(err);
     }
-  };
+  }, []);
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    studentIssues: fetchStudentIssues,
+    studentClasses: fetchClasses,
+    studentNotices: fetchStudentNotices,
+    teacherIssues: fetchTeacherIssues,
+    teacherList: fetchTeachers,
+    teacherNotices: fetchTeacherNotices,
+  });
 
   useEffect(() => {
     fetchStudentIssues();
@@ -221,7 +251,14 @@ const Notices = () => {
     fetchTeachers();
     fetchStudentNotices();
     fetchTeacherNotices();
-  }, []);
+  }, [
+    fetchStudentIssues,
+    fetchTeacherIssues,
+    fetchClasses,
+    fetchTeachers,
+    fetchStudentNotices,
+    fetchTeacherNotices,
+  ]);
 
   const handleDeleteNotice = async (noticeId, target) => {
     if (!window.confirm("Are you sure you want to delete this notice?")) return;
@@ -334,7 +371,14 @@ const Notices = () => {
             <div className="space-y-8">
               {/* Student Issues */}
               <div className="bg-[var(--bg-card)] rounded-md shadow-sm overflow-hidden h-[400px] flex flex-col">
-                <CardHeader leftTitle="Student Issues" rightTitle="" highlightSide="left" />
+                <CardHeader
+                  leftTitle="Student Issues"
+                  rightTitle=""
+                  highlightSide="left"
+                  loading={isRefreshing("studentIssues")}
+                  onRefresh={() => refreshCard("studentIssues")}
+                  refreshAriaLabel="Refresh Student Issues"
+                />
                 <div className="p-5 space-y-4 overflow-y-auto flex-1 custom-scrollbar">
                   {studentIssues.length > 0 ? studentIssues.map(issue => (
                     <IssueCard 
@@ -352,7 +396,14 @@ const Notices = () => {
 
               {/* Send Notice Student */}
               <div className="bg-[var(--bg-card)] rounded-md shadow-sm overflow-hidden">
-                <CardHeader leftTitle="Send Notice" rightTitle="Student" highlightSide="right" />
+                <CardHeader
+                  leftTitle="Send Notice"
+                  rightTitle="Student"
+                  highlightSide="right"
+                  loading={isRefreshing("studentClasses")}
+                  onRefresh={() => refreshCard("studentClasses")}
+                  refreshAriaLabel="Refresh Classes List"
+                />
                 <div className="p-5 space-y-5">
                   <div className="flex gap-4">
                     <input 
@@ -409,7 +460,14 @@ const Notices = () => {
 
               {/* Uploaded Notices Admin - Student */}
               <div className="bg-[var(--bg-card)] rounded-md shadow-sm overflow-hidden h-[400px] flex flex-col">
-                <CardHeader leftTitle="Student" rightTitle="Uploaded Notices by Admin" highlightSide="left" />
+                <CardHeader
+                  leftTitle="Student"
+                  rightTitle="Uploaded Notices by Admin"
+                  highlightSide="left"
+                  loading={isRefreshing("studentNotices")}
+                  onRefresh={() => refreshCard("studentNotices")}
+                  refreshAriaLabel="Refresh Student Notices"
+                />
                 <div className="p-5 space-y-4 overflow-y-auto flex-1 custom-scrollbar">
                   {studentNotices.length > 0 ? studentNotices.map(notice => (
                     <IssueCard 
@@ -432,7 +490,14 @@ const Notices = () => {
             <div className="space-y-8">
               {/* Teacher Issues */}
               <div className="bg-[var(--bg-card)] rounded-md shadow-sm overflow-hidden h-[400px] flex flex-col">
-                <CardHeader leftTitle="Teacher Issues" rightTitle="" highlightSide="left" />
+                <CardHeader
+                  leftTitle="Teacher Issues"
+                  rightTitle=""
+                  highlightSide="left"
+                  loading={isRefreshing("teacherIssues")}
+                  onRefresh={() => refreshCard("teacherIssues")}
+                  refreshAriaLabel="Refresh Teacher Issues"
+                />
                 <div className="p-5 space-y-4 overflow-y-auto flex-1 custom-scrollbar">
                   {teacherIssues.length > 0 ? teacherIssues.map(issue => (
                     <IssueCard 
@@ -450,7 +515,14 @@ const Notices = () => {
 
               {/* Send Notice Teacher */}
               <div className="bg-[var(--bg-card)] rounded-md shadow-sm overflow-hidden">
-                <CardHeader leftTitle="Send Notice" rightTitle="Teacher" highlightSide="right" />
+                <CardHeader
+                  leftTitle="Send Notice"
+                  rightTitle="Teacher"
+                  highlightSide="right"
+                  loading={isRefreshing("teacherList")}
+                  onRefresh={() => refreshCard("teacherList")}
+                  refreshAriaLabel="Refresh Teachers List"
+                />
                 <div className="p-5 space-y-5">
                   <div className="flex gap-4">
                     <input 
@@ -507,7 +579,14 @@ const Notices = () => {
 
               {/* Uploaded Notices Admin - Teacher */}
               <div className="bg-[var(--bg-card)] rounded-md shadow-sm overflow-hidden h-[400px] flex flex-col">
-                <CardHeader leftTitle="Teacher" rightTitle="Uploaded Notices by Admin" highlightSide="left" />
+                <CardHeader
+                  leftTitle="Teacher"
+                  rightTitle="Uploaded Notices by Admin"
+                  highlightSide="left"
+                  loading={isRefreshing("teacherNotices")}
+                  onRefresh={() => refreshCard("teacherNotices")}
+                  refreshAriaLabel="Refresh Teacher Notices"
+                />
                 <div className="p-5 space-y-4 overflow-y-auto flex-1 custom-scrollbar">
                   {teacherNotices.length > 0 ? teacherNotices.map(notice => (
                     <IssueCard 

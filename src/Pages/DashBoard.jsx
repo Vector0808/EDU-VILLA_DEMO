@@ -1,8 +1,10 @@
 // src/components/DashBoard.jsx
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import API from "../API/axiosConfig";
 import Sidemenu from "./Sidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 import { useAuth } from "../Context/AuthProvider";
 
 const DashBoard = () => {
@@ -35,19 +37,25 @@ const DashBoard = () => {
   // eslint-disable-next-line no-unused-vars
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    const fetchStudent = async () => {
-      const id = user?.student_Id ?? localStorage.getItem("student_Id");
-      if (!id) return;
-      try {
-        const res = await API.get(`/api/student/${id}`);
-        setStudent(res.data);
-      } catch (err) {
-        console.error("Failed to fetch student:", err);
-      }
-    };
-    fetchStudent();
+  const fetchStudent = useCallback(async () => {
+    const id = user?.student_Id ?? localStorage.getItem("student_Id");
+    if (!id) return;
+    try {
+      const res = await API.get(`/api/student/${id}`);
+      setStudent(res.data);
+    } catch (err) {
+      console.error("Failed to fetch student:", err);
+    }
   }, [user]);
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    personalInfo: fetchStudent,
+    address: fetchStudent,
+  });
+
+  useEffect(() => {
+    fetchStudent();
+  }, [fetchStudent]);
 
   // if (loading) return <p className="text-center py-10">Loading...</p>;
 
@@ -87,8 +95,13 @@ const DashBoard = () => {
 
           {/* Personal Info */}
           <section className="rounded-[10px] border border-[var(--border-brand)] mx-[30px] mb-6">
-            <h3 className="bg-[var(--bg-brand-strong)] px-4 py-2 rounded-t text-white text-xl font-semibold">
-              Personal Information
+            <h3 className="bg-[var(--bg-brand-strong)] px-4 py-2 rounded-t text-white text-xl font-semibold flex items-center justify-between gap-2">
+              <span>Personal Information</span>
+              <RefreshButton
+                loading={isRefreshing("personalInfo")}
+                onRefresh={() => refreshCard("personalInfo")}
+                ariaLabel="Refresh Personal Information"
+              />
             </h3>
             <dl className="divide-y divide-[var(--border-brand)]">
               {Object.entries(student.personalInfo).map(([k, v]) => (
@@ -110,8 +123,13 @@ const DashBoard = () => {
 
           {/* Address */}
           <section className="rounded-[10px] border border-[var(--border-brand)] mx-[30px]">
-            <h3 className="bg-[var(--bg-brand-strong)] px-4 py-2 rounded-t text-white text-xl font-semibold">
-              Address
+            <h3 className="bg-[var(--bg-brand-strong)] px-4 py-2 rounded-t text-white text-xl font-semibold flex items-center justify-between gap-2">
+              <span>Address</span>
+              <RefreshButton
+                loading={isRefreshing("address")}
+                onRefresh={() => refreshCard("address")}
+                ariaLabel="Refresh Address"
+              />
             </h3>
             <dl className="divide-y divide-[var(--border-brand)]">
               {Object.entries(student.address).map(([k, v]) => (
@@ -175,8 +193,13 @@ const DashBoard = () => {
         {/* Personal Info */}
      <div className="px-3">
          <section className="rounded-lg border border-[var(--border-brand)] mb-4 ">
-          <h3 className="bg-[var(--bg-brand-strong)] text-white text-lg font-semibold px-3 py-2 rounded-t">
-            Personal Information
+          <h3 className="bg-[var(--bg-brand-strong)] text-white text-lg font-semibold px-3 py-2 rounded-t flex items-center justify-between gap-2">
+            <span>Personal Information</span>
+            <RefreshButton
+              loading={isRefreshing("personalInfo")}
+              onRefresh={() => refreshCard("personalInfo")}
+              ariaLabel="Refresh Personal Information"
+            />
           </h3>
           <dl className="divide-y divide-[var(--border-brand)]">
             {Object.entries(student.personalInfo).map(([k, v]) => (
@@ -196,8 +219,13 @@ const DashBoard = () => {
         {/* Address */}
       <div className="px-3">
           <section className="rounded-lg border border-[var(--border-brand)]">
-          <h3 className="bg-[var(--bg-brand-strong)] text-white text-lg font-semibold px-3 py-2 rounded-t">
-            Address
+          <h3 className="bg-[var(--bg-brand-strong)] text-white text-lg font-semibold px-3 py-2 rounded-t flex items-center justify-between gap-2">
+            <span>Address</span>
+            <RefreshButton
+              loading={isRefreshing("address")}
+              onRefresh={() => refreshCard("address")}
+              ariaLabel="Refresh Address"
+            />
           </h3>
           <dl className="divide-y divide-[var(--border-brand)]">
             {Object.entries(student.address).map(([k, v]) => (

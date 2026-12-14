@@ -1,6 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React, { useCallback, useState, useEffect } from "react";
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import RefreshButton from "../components/RefreshButton";
+import { useCardRefresh } from "../hooks/useCardRefresh";
 import { useTheme } from "../Context/ThemeContext";
 import {
   Chart as ChartJS,
@@ -92,88 +94,91 @@ const Addashboard = () => {
   const [tabData, setTabData] = useState([]);
 
   // 🔥 Attendance API CALL
-  useEffect(() => {
-    const fetchAttendance = async () => {
-      try {
-        const res = await API.get("/api/admin/dashboard/attendance-overview");
-        const data = res.data;
-        if (data && data.students && data.teachers) {
-          const formatWeekly = (weeklyVals, days) =>
-            weeklyVals.map((val, idx) => ({
-              day: days[idx],
-              val: val,
-              label: val > 0 ? `${val}%` : "",
-            }));
+  const fetchAttendance = useCallback(async () => {
+    try {
+      const res = await API.get("/api/admin/dashboard/attendance-overview");
+      const data = res.data;
+      if (data && data.students && data.teachers) {
+        const formatWeekly = (weeklyVals, days) =>
+          weeklyVals.map((val, idx) => ({
+            day: days[idx],
+            val: val,
+            label: val > 0 ? `${val}%` : "",
+          }));
 
-          setAttendanceDataState({
-            students: {
-              present: data.students.present_percent,
-              absent: data.students.absent_percent,
-              weekly: formatWeekly(data.students.weekly, data.days),
-            },
-            teachers: {
-              present: data.teachers.present_percent,
-              absent: data.teachers.absent_percent,
-              weekly: formatWeekly(data.teachers.weekly, data.days),
-            },
-          });
-        }
-      } catch (err) {
-        console.log("Attendance API FAILED", err);
+        setAttendanceDataState({
+          students: {
+            present: data.students.present_percent,
+            absent: data.students.absent_percent,
+            weekly: formatWeekly(data.students.weekly, data.days),
+          },
+          teachers: {
+            present: data.teachers.present_percent,
+            absent: data.teachers.absent_percent,
+            weekly: formatWeekly(data.teachers.weekly, data.days),
+          },
+        });
       }
-    };
-    fetchAttendance();
+    } catch (err) {
+      console.log("Attendance API FAILED", err);
+    }
   }, []);
 
-  // 🔥 Tabs API CALL
   useEffect(() => {
-    const fetchTabData = async () => {
-      let endpoint = "";
-      if (activeTab === "Live Classes")
-        endpoint = "/api/admin/dashboard/live-classes";
-      else if (activeTab === "Notices")
-        endpoint = "/api/admin/dashboard/notices";
-      else if (activeTab === "Exam Links")
-        endpoint = "/api/admin/dashboard/exam-links";
-      else if (activeTab === "Competition")
-        endpoint = "/api/admin/dashboard/competitions";
+    fetchAttendance();
+  }, [fetchAttendance]);
 
-      if (!endpoint) return;
+  // 🔥 Tabs API CALL
+  const fetchTabData = useCallback(async () => {
+    let endpoint = "";
+    if (activeTab === "Live Classes")
+      endpoint = "/api/admin/dashboard/live-classes";
+    else if (activeTab === "Notices")
+      endpoint = "/api/admin/dashboard/notices";
+    else if (activeTab === "Exam Links")
+      endpoint = "/api/admin/dashboard/exam-links";
+    else if (activeTab === "Competition")
+      endpoint = "/api/admin/dashboard/competitions";
 
-      try {
-        const res = await API.get(endpoint);
-        setTabData(res.data.data || []);
-      } catch (err) {
-        console.log(`${activeTab} API FAILED`, err);
-        setTabData([]);
-      }
-    };
-    fetchTabData();
+    if (!endpoint) return;
+
+    try {
+      const res = await API.get(endpoint);
+      setTabData(res.data.data || []);
+    } catch (err) {
+      console.log(`${activeTab} API FAILED`, err);
+      setTabData([]);
+    }
   }, [activeTab]);
+
+  useEffect(() => {
+    fetchTabData();
+  }, [fetchTabData]);
 
   // 🔥 Salary State
   const [salaryStats, setSalaryStats] = useState({ paid: 65, dues: 35 });
   const [unpaidTeachers, setUnpaidTeachers] = useState([]);
 
   // 🔥 Salary API CALL
-  useEffect(() => {
-    const fetchSalaryData = async () => {
-      try {
-        const res = await API.get("/api/admin/dashboard/salary-overview");
-        const data = res.data;
-        if (data) {
-          setSalaryStats({
-            paid: data.paid_percent ?? 65,
-            dues: data.unpaid_percent ?? 35,
-          });
-          setUnpaidTeachers(data.unpaid_teachers || []);
-        }
-      } catch (err) {
-        console.log("Salary API FAILED", err);
+  const fetchSalaryData = useCallback(async () => {
+    try {
+      const res = await API.get("/api/admin/dashboard/salary-overview");
+      const data = res.data;
+      if (data) {
+        setSalaryStats({
+          paid: data.paid_percent ?? 65,
+          dues: data.unpaid_percent ?? 35,
+        });
+        setUnpaidTeachers(data.unpaid_teachers || []);
       }
-    };
-    fetchSalaryData();
+    } catch (err) {
+      console.log("Salary API FAILED", err);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchSalaryData();
+  }, [fetchSalaryData]);
 
   const handleMarkPaid = async (teacherId) => {
     // Optimistically update UI so it feels instant
@@ -187,78 +192,89 @@ const Addashboard = () => {
   };
 
   // 🔥 API CALL
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const res = await API.get("/api/admin/dashboard/total-enrolled");
-        const data = res.data;
-        console.log(data);
+  const fetchEnrolledData = useCallback(async () => {
+    try {
+      const res = await API.get("/api/admin/dashboard/total-enrolled");
+      const data = res.data;
+      console.log(data);
 
-        setTeacherCount(data?.total_teachers || 0);
-        setStudentCount(data?.total_students || 0);
+      setTeacherCount(data?.total_teachers || 0);
+      setStudentCount(data?.total_students || 0);
 
-        setTeacherData(data?.analytics?.teachers || new Array(12).fill(0));
-        setStudentData(data?.analytics?.students || new Array(12).fill(0));
-        if (data?.analytics?.months) {
-          setAllLabels(data.analytics.months);
-        }
-        console.log(data);
-      } catch (err) {
-        console.log("API FAILED", err);
-
-        // fallback
-        setTeacherCount(0);
-        setStudentCount(0);
-        setTeacherData(new Array(12).fill(0));
-        setStudentData(new Array(12).fill(0));
+      setTeacherData(data?.analytics?.teachers || new Array(12).fill(0));
+      setStudentData(data?.analytics?.students || new Array(12).fill(0));
+      if (data?.analytics?.months) {
+        setAllLabels(data.analytics.months);
       }
-    };
+      console.log(data);
+    } catch (err) {
+      console.log("API FAILED", err);
 
-    fetchData();
+      // fallback
+      setTeacherCount(0);
+      setStudentCount(0);
+      setTeacherData(new Array(12).fill(0));
+      setStudentData(new Array(12).fill(0));
+    }
   }, []);
+
+  useEffect(() => {
+    fetchEnrolledData();
+  }, [fetchEnrolledData]);
 
   // 🔥 Fee Analytics API CALL
-  useEffect(() => {
-    const fetchFeeAnalytics = async () => {
-      try {
-        let url = `/api/admin/dashboard/analytics?status=${feeStatus}`;
-        if (feeMonth && feeMonth !== "Month") {
-          url += `&month=${feeMonth}`;
-        }
-        const res = await API.get(url);
-        if (res.data.success) {
-          setFeeData(res.data.table_data || []);
-          setFeeTotalAmount(res.data.total_amount || 0);
-        }
-      } catch (err) {
-        console.log("Fee Analytics API FAILED", err);
+  const fetchFeeAnalytics = useCallback(async () => {
+    try {
+      let url = `/api/admin/dashboard/analytics?status=${feeStatus}`;
+      if (feeMonth && feeMonth !== "Month") {
+        url += `&month=${feeMonth}`;
       }
-    };
-    fetchFeeAnalytics();
+      const res = await API.get(url);
+      if (res.data.success) {
+        setFeeData(res.data.table_data || []);
+        setFeeTotalAmount(res.data.total_amount || 0);
+      }
+    } catch (err) {
+      console.log("Fee Analytics API FAILED", err);
+    }
   }, [feeStatus, feeMonth]);
 
-  // 🔥 Approvals API CALL
   useEffect(() => {
-    const fetchApprovals = async () => {
-      try {
-        const res = await API.get("/api/admin/dashboard/approvals");
-        if (
-          res.data &&
-          res.data.success &&
-          res.data.data &&
-          res.data.data.length > 0
-        ) {
-          setApprovalsData(res.data.data);
-        } else {
-          setApprovalsData([]);
-        }
-      } catch (err) {
-        console.log("Approvals API FAILED", err);
+    fetchFeeAnalytics();
+  }, [fetchFeeAnalytics]);
+
+  // 🔥 Approvals API CALL
+  const fetchApprovals = useCallback(async () => {
+    try {
+      const res = await API.get("/api/admin/dashboard/approvals");
+      if (
+        res.data &&
+        res.data.success &&
+        res.data.data &&
+        res.data.data.length > 0
+      ) {
+        setApprovalsData(res.data.data);
+      } else {
         setApprovalsData([]);
       }
-    };
-    fetchApprovals();
+    } catch (err) {
+      console.log("Approvals API FAILED", err);
+      setApprovalsData([]);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchApprovals();
+  }, [fetchApprovals]);
+
+  const { refreshCard, isRefreshing } = useCardRefresh({
+    totalEnrolled: fetchEnrolledData,
+    attendance: fetchAttendance,
+    tabFeed: fetchTabData,
+    salaryOverview: fetchSalaryData,
+    feeAnalytics: fetchFeeAnalytics,
+    approvals: fetchApprovals,
+  });
 
   const handleApprovalAction = async (action) => {
     if (!selectedApproval) return;
@@ -392,9 +408,16 @@ const Addashboard = () => {
             {/* TOTAL ENROLLED */}
             <div className="w-[58%] bg-[var(--bg-card)] rounded-xl shadow-[var(--shadow-card)] border border-[var(--border-card-subtle)] flex flex-col h-[340px]">
               <div className="bg-[var(--bg-card-muted)] p-4 flex flex-col gap-3 rounded-t-xl">
-                <h2 className="text-sm font-bold text-[var(--text-muted)]">
-                  Total Enrolled
-                </h2>
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-sm font-bold text-[var(--text-muted)]">
+                    Total Enrolled
+                  </h2>
+                  <RefreshButton
+                    loading={isRefreshing("totalEnrolled")}
+                    onRefresh={() => refreshCard("totalEnrolled")}
+                    ariaLabel="Refresh Total Enrolled and Analytics"
+                  />
+                </div>
 
                 <div className="flex gap-4">
                   {/* TEACHERS */}
@@ -493,8 +516,13 @@ const Addashboard = () => {
 
             {/* ATTENDANCE */}
             <div className="w-[42%] bg-[var(--bg-card)] rounded-xl shadow-[var(--shadow-card)] border border-[var(--border-card-subtle)] flex flex-col h-[340px]">
-              <div className="bg-[var(--bg-card-muted)] px-5 py-3 rounded-t-xl border-b border-[var(--border-card-subtle)]">
+              <div className="bg-[var(--bg-card-muted)] px-5 py-3 rounded-t-xl border-b border-[var(--border-card-subtle)] flex items-center justify-between gap-2">
                 <h2 className="text-sm font-bold text-[var(--text-muted)]">Attendance</h2>
+                <RefreshButton
+                  loading={isRefreshing("attendance")}
+                  onRefresh={() => refreshCard("attendance")}
+                  ariaLabel="Refresh Attendance Overview"
+                />
               </div>
               <div className="p-4 flex flex-col gap-4 flex-1">
                 {/* STUDENTS */}
@@ -623,18 +651,25 @@ const Addashboard = () => {
           <div className="flex gap-5">
             {/* LIVE CLASSES */}
             <div className="w-[58%] bg-[var(--bg-card)] rounded-xl shadow-[var(--shadow-card)] border border-[var(--border-card-subtle)] flex flex-col h-[300px] overflow-hidden">
-              <div className="flex bg-[var(--bg-card-muted)] rounded-t-xl text-[12px] font-bold text-[var(--text-subtle)] overflow-x-auto no-scrollbar shrink-0">
-                {["Live Classes", "Notices", "Exam Links", "Competition"].map(
-                  (tab, idx, arr) => (
-                    <div
-                      key={tab}
-                      onClick={() => setActiveTab(tab)}
-                      className={`px-6 py-3.5 cursor-pointer text-center w-1/4 transition-colors ${activeTab === tab ? "bg-[var(--bg-tab-violet)] text-[var(--text-secondary)]" : "hover:bg-[var(--bg-table-row-hover)]"} ${idx !== arr.length - 1 ? "border-r-[2px] border-[var(--border-input)]" : ""}`}
-                    >
-                      {tab}
-                    </div>
-                  ),
-                )}
+              <div className="flex items-center justify-between gap-2 bg-[var(--bg-card-muted)] rounded-t-xl pr-3 shrink-0">
+                <div className="flex flex-1 min-w-0 text-[12px] font-bold text-[var(--text-subtle)] overflow-x-auto no-scrollbar">
+                  {["Live Classes", "Notices", "Exam Links", "Competition"].map(
+                    (tab, idx, arr) => (
+                      <div
+                        key={tab}
+                        onClick={() => setActiveTab(tab)}
+                        className={`px-6 py-3.5 cursor-pointer text-center w-1/4 transition-colors ${activeTab === tab ? "bg-[var(--bg-tab-violet)] text-[var(--text-secondary)]" : "hover:bg-[var(--bg-table-row-hover)]"} ${idx !== arr.length - 1 ? "border-r-[2px] border-[var(--border-input)]" : ""}`}
+                      >
+                        {tab}
+                      </div>
+                    ),
+                  )}
+                </div>
+                <RefreshButton
+                  loading={isRefreshing("tabFeed")}
+                  onRefresh={() => refreshCard("tabFeed")}
+                  ariaLabel={`Refresh ${activeTab}`}
+                />
               </div>
               <div className="flex flex-col flex-1 overflow-y-auto p-4 py-2">
                 {tabData.length > 0 ? (
@@ -674,13 +709,20 @@ const Addashboard = () => {
 
             {/* SALARY OVERVIEW & UNPAID */}
             <div className="w-[42%] bg-[var(--bg-card)] rounded-xl shadow-[var(--shadow-card)] border border-[var(--border-card-subtle)] flex flex-col h-[300px] overflow-hidden">
-              <div className="flex bg-[var(--bg-card-muted)] rounded-t-xl border-b border-[var(--border-card-subtle)] shrink-0">
-                <div className="w-1/2 px-5 py-3.5 text-sm font-bold text-[var(--text-muted)] border-r border-[var(--border-lavender)]">
-                  Salary Overview
+              <div className="flex items-center justify-between gap-2 bg-[var(--bg-card-muted)] rounded-t-xl border-b border-[var(--border-card-subtle)] shrink-0 pr-3">
+                <div className="flex flex-1 min-w-0">
+                  <div className="w-1/2 px-5 py-3.5 text-sm font-bold text-[var(--text-muted)] border-r border-[var(--border-lavender)]">
+                    Salary Overview
+                  </div>
+                  <div className="w-1/2 px-5 py-3.5 text-sm font-bold text-[var(--text-muted)]">
+                    Unpaid Teachers
+                  </div>
                 </div>
-                <div className="w-1/2 px-5 py-3.5 text-sm font-bold text-[var(--text-muted)]">
-                  Unpaid Teachers
-                </div>
+                <RefreshButton
+                  loading={isRefreshing("salaryOverview")}
+                  onRefresh={() => refreshCard("salaryOverview")}
+                  ariaLabel="Refresh Salary Overview"
+                />
               </div>
               <div className="flex flex-1 p-5 overflow-hidden">
                 <div className="w-[45%] flex flex-col justify-between items-center border-r border-[var(--border-card-subtle)] pr-5 shrink-0">
@@ -779,9 +821,16 @@ const Addashboard = () => {
                     </select>
                   </div>
                 </div>
-                <span className="text-[var(--text-brand-alt)] font-bold text-[15px] tracking-wide">
-                  ₹{feeTotalAmount.toLocaleString()}
-                </span>
+                <div className="flex items-center gap-3">
+                  <span className="text-[var(--text-brand-alt)] font-bold text-[15px] tracking-wide">
+                    ₹{feeTotalAmount.toLocaleString()}
+                  </span>
+                  <RefreshButton
+                    loading={isRefreshing("feeAnalytics")}
+                    onRefresh={() => refreshCard("feeAnalytics")}
+                    ariaLabel="Refresh Fee Analytics"
+                  />
+                </div>
               </div>
               <div className="flex flex-col flex-1 overflow-hidden">
                 <div className="bg-[var(--bg-table-header-soft)] flex items-center text-[9px] font-bold text-[var(--text-table-header-soft)] uppercase tracking-wider px-5 py-2.5 shrink-0">
@@ -832,8 +881,13 @@ const Addashboard = () => {
 
             {/* APPROVALS */}
             <div className="w-[34%] bg-[var(--bg-card)] rounded-xl shadow-[var(--shadow-card)] border border-[var(--border-card-subtle)] flex flex-col overflow-hidden h-[300px]">
-              <div className="bg-[var(--bg-card-muted)] px-5 border-b border-[var(--border-card-subtle)] h-[48px] flex items-center shrink-0">
+              <div className="bg-[var(--bg-card-muted)] px-5 border-b border-[var(--border-card-subtle)] h-[48px] flex items-center justify-between gap-2 shrink-0">
                 <h2 className="text-sm font-bold text-[var(--text-muted)]">Approvals</h2>
+                <RefreshButton
+                  loading={isRefreshing("approvals")}
+                  onRefresh={() => refreshCard("approvals")}
+                  ariaLabel="Refresh Approvals"
+                />
               </div>
               <div className="flex flex-col flex-1 overflow-hidden">
                 <div className="bg-[var(--bg-table-header-soft)] flex items-center text-[9px] font-bold text-[var(--text-table-header-soft)] uppercase tracking-wider px-5 py-2.5 shrink-0">
