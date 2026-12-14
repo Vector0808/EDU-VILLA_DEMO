@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import SelectDropdown from "../components/SelectDropdown";
 
 //------------------------------------date picker
 
@@ -258,8 +259,9 @@ const RegisterStudent = () => {
           {/* Select Class */}
 
           <div className="mb-6 flex  items-center  gap-4">
-            <select
-              className="border border-[var(--border-input)] bg-[var(--bg-input-card)] text-[var(--text-primary)] px-4 py-2 rounded outline-none w-full md:w-auto"
+            <SelectDropdown
+              size="md"
+              wrapperClassName="w-full md:w-auto md:min-w-[180px]"
               value={selectedClass}
               onChange={(e) => setSelectedClass(e.target.value)}
               required
@@ -280,7 +282,7 @@ const RegisterStudent = () => {
                   {cls.name}
                 </option>
               ))}
-            </select>
+            </SelectDropdown>
             <label className="w-44 h-10 relative rounded  outline-2 outline-dashed flex  justify-center  gap-2">
               <input
                 placeholder="Upload file"
@@ -597,12 +599,14 @@ const Select = ({
       {label}
       {required && <span className="text-red-500">*</span>}
     </label>
-    <select
+    <SelectDropdown
+      size="lg"
+      variant="form"
+      wrapperClassName="w-96 max-w-full"
       name={name}
       value={value}
       onChange={onChange}
       required={required}
-      className="w-96 h-12 px-3 py-2 border border-[var(--border-input)] rounded-[10px] bg-[var(--bg-input)] text-[var(--text-input)]"
     >
       <option value="">Select {label.toLowerCase()}</option>
 
@@ -611,7 +615,7 @@ const Select = ({
           {opt}
         </option>
       ))}
-    </select>
+    </SelectDropdown>
   </div>
 );
 

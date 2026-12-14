@@ -2,6 +2,7 @@ import React, { useCallback, useState, useEffect } from "react";
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
+import SelectDropdown from "../components/SelectDropdown";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import { useTheme } from "../Context/ThemeContext";
 import {
@@ -474,18 +475,18 @@ const Addashboard = () => {
                     </span>
 
                     {/* 🔥 TYPE SELECT */}
-                    <select
+                    <SelectDropdown
+                      size="xs"
                       value={selectedType}
                       onChange={(e) => setSelectedType(e.target.value)}
-                      className="border border-[var(--border-card)] bg-[var(--bg-input-card)] text-[var(--text-primary)] rounded px-2 py-0.5 outline-none shadow-sm cursor-pointer"
                     >
                       <option>Students</option>
                       <option>Teachers</option>
-                    </select>
+                    </SelectDropdown>
 
                     {/* MONTH SELECT */}
-                    <select
-                      className="border border-[var(--border-card)] bg-[var(--bg-input-card)] text-[var(--text-primary)] rounded px-2 py-0.5 outline-none shadow-sm cursor-pointer"
+                    <SelectDropdown
+                      size="xs"
                       value={selectedMonth}
                       onChange={(e) => setSelectedMonth(e.target.value)}
                     >
@@ -495,7 +496,7 @@ const Addashboard = () => {
                           {month}
                         </option>
                       ))}
-                    </select>
+                    </SelectDropdown>
                   </div>
                 </div>
 
@@ -799,18 +800,18 @@ const Addashboard = () => {
                     Fee Analytics
                   </h2>
                   <div className="flex items-center gap-2">
-                    <select
+                    <SelectDropdown
+                      size="xs"
                       value={feeStatus}
                       onChange={(e) => setFeeStatus(e.target.value)}
-                      className="border border-[var(--border-card)] rounded bg-[var(--bg-input-card)] text-[var(--text-subtle)] text-[10px] px-2 py-1 outline-none shadow-sm cursor-pointer"
                     >
                       <option value="paid">Paid</option>
                       <option value="unpaid">Unpaid</option>
-                    </select>
-                    <select
+                    </SelectDropdown>
+                    <SelectDropdown
+                      size="xs"
                       value={feeMonth}
                       onChange={(e) => setFeeMonth(e.target.value)}
-                      className="border border-[var(--border-card)] rounded bg-[var(--bg-input-card)] text-[var(--text-subtle)] text-[10px] px-2 py-1 outline-none shadow-sm cursor-pointer"
                     >
                       <option value="">Month</option>
                       {allLabels.map((m) => (
@@ -818,7 +819,7 @@ const Addashboard = () => {
                           {m}
                         </option>
                       ))}
-                    </select>
+                    </SelectDropdown>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">

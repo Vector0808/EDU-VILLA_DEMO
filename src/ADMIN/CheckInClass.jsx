@@ -10,6 +10,7 @@ import Delete from "./Delete.jsx";
 import UpdateStudent from "./UpdateStudent.jsx";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
+import SelectDropdown from "../components/SelectDropdown";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 
 const CheckInClass = () => {
@@ -368,17 +369,18 @@ const CheckInClass = () => {
                       Academic
                     </th>{" "}
                   </span>
-                  <th className="  ">
-                    <select
+                  <th className="text-left pb-2">
+                    <SelectDropdown
+                      size="sm"
+                      wrapperClassName="min-w-[140px]"
                       value={examName}
                       onChange={(e) => setExamName(e.target.value)}
-                      className="mr-[680px] ml-[3px] bg-transparent text-[var(--text-primary)]"
                     >
                       <option value="Select term">Select Term</option>
                       <option value="Term 1">Term 1</option>
                       <option value="Half Yearly">Half Yearly</option>
                       <option value="Final">Final</option>
-                    </select>
+                    </SelectDropdown>
                   </th>
                 </tr>
               </thead>
@@ -482,10 +484,11 @@ const CheckInClass = () => {
                 <h4 className="text-[var(--text-brand)]  text-4xl font-semibold font-['Poppins'] capitalize ">
                   COLLECT FEE
                 </h4>
-                <select
+                <SelectDropdown
+                  size="md"
+                  wrapperClassName="min-w-[155px]"
                   value={selectedMonth}
                   onChange={(e) => setSelectedMonth(e.target.value)}
-                  className="border px-3 py-1 p-2 bg-[var(--bg-input-card)] text-[var(--text-primary)] outline outline-[var(--border-primary)] outline-offset-[-1px] inline-flex justify-center items-center gap-2 text-sm"
                 >
                   <option>Month</option>
                   <option>January</option>
@@ -500,7 +503,7 @@ const CheckInClass = () => {
                   <option>October</option>
                   <option>November</option>
                   <option>December</option>
-                </select>
+                </SelectDropdown>
               </div>
               <RefreshButton
                 loading={isRefreshing("feeBreakdown")}

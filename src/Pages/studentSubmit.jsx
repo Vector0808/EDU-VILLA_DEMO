@@ -3,6 +3,7 @@ import API from "../API/axiosConfig";
 import Sidemenu from "./Sidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
+import SelectDropdown from "../components/SelectDropdown";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import {
   FaMicrophone,
@@ -434,8 +435,9 @@ const StudentSubmit = () => {
               </div>
 
               <div className="w-full sm:w-auto mb-4 flex justify-center">
-                <select
-                  className="w-full sm:min-w-[250px] border border-[var(--border-brand)] bg-[var(--bg-input-card)] text-[var(--text-primary)] p-2.5 rounded text-[14px] font-[poppins] outline-none "
+                <SelectDropdown
+                  size="md"
+                  wrapperClassName="w-full sm:min-w-[250px] sm:w-auto"
                   value={selectedTeacher}
                   onChange={(e) => setSelectedTeacher(e.target.value)}
                 >
@@ -446,7 +448,7 @@ const StudentSubmit = () => {
                         {t.name || t.fullName || t.teacher_name || `Teacher ${t.id}`}
                       </option>
                     ))}
-                </select>
+                </SelectDropdown>
               </div>
 
               <button

@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import TSidemenu from './TSidemenu';
 import ThemeToggle from '../components/ThemeToggle';
 import RefreshButton from '../components/RefreshButton';
+import SelectDropdown from '../components/SelectDropdown';
 import { useCardRefresh } from '../hooks/useCardRefresh';
 import { FaPlus, FaLink, FaPaperPlane, FaRegImage } from 'react-icons/fa';
 import { Loader2 } from 'lucide-react';
@@ -256,24 +257,36 @@ const Teacher = () => {
               <div className="grid grid-cols-1 gap-4">
                 <div>
                   <label className="block text-[12px] sm:text-[13px] font-bold text-[var(--text-muted)] mb-1.5">Class</label>
-                  <select name="class_id" value={liveClassData.class_id} onChange={handleLiveClassChange} className="w-full border border-[var(--border-input)] rounded p-2 text-[var(--text-input)] outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-[var(--bg-input-card)]">
+                  <SelectDropdown
+                    size="sm"
+                    wrapperClassName="w-full"
+                    name="class_id"
+                    value={liveClassData.class_id}
+                    onChange={handleLiveClassChange}
+                  >
                     <option value="">Select</option>
                     <option value="1">Class 1</option>
                     <option value="2">Class 2</option>
                     <option value="3">Class 3</option>
                     <option value="4">Class 4</option>
                     <option value="5">Class 5</option>
-                  </select>
+                  </SelectDropdown>
                 </div>
                 <div>
                   <label className="block text-[12px] sm:text-[13px] font-bold text-[var(--text-muted)] mb-1.5">Subject</label>
-                  <select name="subject" value={liveClassData.subject} onChange={handleLiveClassChange} className="w-full border border-[var(--border-input)] rounded p-2 text-[var(--text-input)] outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-[var(--bg-input-card)]">
+                  <SelectDropdown
+                    size="sm"
+                    wrapperClassName="w-full"
+                    name="subject"
+                    value={liveClassData.subject}
+                    onChange={handleLiveClassChange}
+                  >
                     <option value="">Select</option>
                     <option value="Math">Math</option>
                     <option value="Science">Science</option>
                     <option value="English">English</option>
                     <option value="History">History</option>
-                  </select>
+                  </SelectDropdown>
                 </div>
               </div>
 
@@ -355,24 +368,36 @@ const Teacher = () => {
               <div className="grid grid-cols-1 gap-4">
                 <div>
                   <label className="block text-[12px] sm:text-[13px] font-bold text-[var(--text-muted)] mb-1.5">Class</label>
-                  <select name="class_id" value={examLinkData.class_id} onChange={handleExamLinkChange} className="w-full border border-[var(--border-input)] rounded p-2 text-[var(--text-input)] outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-[var(--bg-input-card)]">
+                  <SelectDropdown
+                    size="sm"
+                    wrapperClassName="w-full"
+                    name="class_id"
+                    value={examLinkData.class_id}
+                    onChange={handleExamLinkChange}
+                  >
                     <option value="">Select</option>
                     <option value="1">Class 1</option>
                     <option value="2">Class 2</option> 
                     <option value="3">Class 3</option>
                     <option value="4">Class 4</option>
                     <option value="5">Class 5</option>
-                  </select>
+                  </SelectDropdown>
                 </div>
                 <div>
                   <label className="block text-[12px] sm:text-[13px] font-bold text-[var(--text-muted)] mb-1.5">Subject</label>
-                  <select name="subject" value={examLinkData.subject} onChange={handleExamLinkChange} className="w-full border border-[var(--border-input)] rounded p-2 text-[var(--text-input)] outline-none focus:border-purple-300 text-[12px] sm:text-sm appearance-none bg-[var(--bg-input-card)]">
+                  <SelectDropdown
+                    size="sm"
+                    wrapperClassName="w-full"
+                    name="subject"
+                    value={examLinkData.subject}
+                    onChange={handleExamLinkChange}
+                  >
                     <option value="">Select</option>
                     <option value="Math">Math</option>
                     <option value="Science">Science</option>
                     <option value="English">English</option>
                     <option value="History">History</option>
-                  </select>
+                  </SelectDropdown>
                 </div>
               </div>
 

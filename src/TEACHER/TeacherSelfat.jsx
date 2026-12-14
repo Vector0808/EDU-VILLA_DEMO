@@ -6,6 +6,7 @@ import { X } from "lucide-react";
 import TSidemenu from "./TSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
+import SelectDropdown from "../components/SelectDropdown";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 
 const TeacherSelfat = () => {
@@ -117,10 +118,11 @@ const TeacherSelfat = () => {
 
           {/* Month Select */}
           <div className="mb-4 ml-[28px] mr-[30px] flex items-center justify-between gap-3">
-            <select
+            <SelectDropdown
+              size="md"
+              wrapperClassName="min-w-[165px]"
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
-              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] px-1 py-1 font-semibold font-['Poppins']"
             >
               <option>Select Month</option>
               <option>January</option>
@@ -135,7 +137,7 @@ const TeacherSelfat = () => {
               <option>October</option>
               <option>November</option>
               <option>December</option>
-            </select>
+            </SelectDropdown>
             <RefreshButton
               loading={isRefreshing("attendance")}
               onRefresh={() => refreshCard("attendance")}
@@ -247,10 +249,11 @@ const TeacherSelfat = () => {
 
         {/* Month Select */}
         <div className="flex justify-between items-center gap-2 mb-5">
-          <select
+          <SelectDropdown
+            size="sm"
+            wrapperClassName="min-w-[150px]"
             value={selectedMonth}
             onChange={(e) => setSelectedMonth(e.target.value)}
-            className="border-1 border-[var(--border-brand)] bg-[var(--bg-input-card)] text-[var(--text-primary)] rounded-sm px-1 py-1 font-semibold font-['Poppins]"
           >
             <option>Select Month</option>
             <option>January</option>
@@ -265,7 +268,7 @@ const TeacherSelfat = () => {
             <option>October</option>
             <option>November</option>
             <option>December</option>
-          </select>
+          </SelectDropdown>
           <RefreshButton
             loading={isRefreshing("attendance")}
             onRefresh={() => refreshCard("attendance")}

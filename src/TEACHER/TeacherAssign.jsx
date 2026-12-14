@@ -8,6 +8,7 @@ import { IoIosCheckmarkCircle } from "react-icons/io";
 import TSidemenu from "./TSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
+import SelectDropdown from "../components/SelectDropdown";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import { Trash2, Download, ChevronDown, ChevronUp, Search, Loader2 } from "lucide-react";
 import { FaMicrophone, FaVideo, FaFilePdf, FaTrash } from "react-icons/fa";
@@ -392,17 +393,19 @@ const TeacherAssign = () => {
                      placeholder:text-center placeholder:align-middle placeholder:text-[var(--placeholder-input)]"
                           />
 
-                          <select
+                          <SelectDropdown
+                            size="md"
+                            variant="sage"
+                            wrapperClassName="w-[120px]"
                             value={sectionSelected}
                             onChange={(e) => setSectionSelected(e.target.value)}
-                            className="h-[40px] w-[120px] px-2 bg-[var(--bg-input-sage)] text-[var(--text-primary)] rounded-[10px]"
                           >
                             {sections.map((sec) => (
                               <option key={sec} value={sec}>
                                 {sec}
                               </option>
                             ))}
-                          </select>
+                          </SelectDropdown>
                         </div>
 
                         <div className="ml-[15px]">
@@ -713,10 +716,12 @@ const TeacherAssign = () => {
                       />
                     </div>
 
-                    <select
+                    <SelectDropdown
+                      size="sm"
+                      variant="sage"
+                      wrapperClassName="w-full"
                       value={sectionSelected}
                       onChange={(e) => setSectionSelected(e.target.value)}
-                      className="h-9 w-full px-2 bg-[var(--bg-input-sage)] text-[var(--text-primary)] rounded-[10px] text-xs"
                     >
                       {sections.map((sec) => (
                         <option
@@ -727,7 +732,7 @@ const TeacherAssign = () => {
                           {sec}
                         </option>
                       ))}
-                    </select>
+                    </SelectDropdown>
                   </div>
 
                   {/* Assignment box */}

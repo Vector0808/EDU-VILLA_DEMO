@@ -5,6 +5,7 @@ import { Link, useParams } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
+import SelectDropdown from "../components/SelectDropdown";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 
 const CheckInTattendance = () => {
@@ -105,8 +106,9 @@ const CheckInTattendance = () => {
             </button>
           </div>
           <div className="flex items-center justify-between ml-[28px] mr-[30px] mb-[19.5px] print:hidden">
-            <select
-              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] px-1 py-1 font-semibold font-['Poppins']"
+            <SelectDropdown
+              size="md"
+              wrapperClassName="min-w-[165px]"
               value={month}
               onChange={(e) => setMonth(e.target.value)}
             >
@@ -123,7 +125,7 @@ const CheckInTattendance = () => {
               <option>October</option>
               <option>November</option>
               <option>December</option>
-            </select>
+            </SelectDropdown>
             <RefreshButton
               loading={isRefreshing("teacherAttendance")}
               onRefresh={() => refreshCard("teacherAttendance")}

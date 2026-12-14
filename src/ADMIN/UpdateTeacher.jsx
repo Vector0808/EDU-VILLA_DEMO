@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import SelectDropdown from "../components/SelectDropdown";
 
 const UpdateTeacher = ({ teacherID, onClose }) => {
   console.log("UpdateTeacher component rendered");
@@ -249,10 +250,10 @@ const Input = ({ label, name, value, onChange, type="text", required=false }) =>
 const Select = ({ label, name, value, onChange, options, required=false }) => (
   <div className="mb-3">
     <label className="block text-sm font-medium mb-1">{label}{required && <span className="text-red-500">*</span>}</label>
-    <select name={name} value={value} onChange={onChange} required={required} className="w-full h-12 px-3 border border-[var(--border-input)] rounded-[10px] bg-[var(--bg-input)] text-[var(--text-input)]">
+    <SelectDropdown size="lg" variant="form" wrapperClassName="w-full" name={name} value={value} onChange={onChange} required={required}>
       <option value="">Select {label}</option>
       {options.map(opt => <option key={opt} value={opt}>{opt}</option>)}
-    </select>
+    </SelectDropdown>
   </div>
 );
 

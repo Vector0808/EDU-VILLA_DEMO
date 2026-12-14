@@ -4,6 +4,7 @@ import { Download } from "lucide-react";
 import Sidemenu from "./Sidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
+import SelectDropdown from "../components/SelectDropdown";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import API from "../API/axiosConfig";
 
@@ -148,21 +149,19 @@ const Academic = () => {
                   <span className="text-white text-lg font-semibold sm:ml-[30px] font-['Poppins']">
                     Result
                   </span>
-                  <select
+                  <SelectDropdown
+                    size="sm"
+                    variant="onBrand"
+                    wrapperClassName="min-w-[140px]"
                     value={selectedTerm}
                     onChange={handleTermChange}
-                    className="outline-none p-1 bg-transparent text-white text-lg font-semibold max-sm:text-base font-['Poppins'] text-right sm:text-left cursor-pointer"
                   >
                     {terms.map((term) => (
-                      <option
-                        key={term}
-                        value={term}
-                        className="text-white bg-[var(--bg-brand-strong)]"
-                      >
+                      <option key={term} value={term}>
                         {term}
                       </option>
                     ))}
-                  </select>
+                  </SelectDropdown>
                 </div>
                 <RefreshButton
                   loading={isRefreshing("academic")}

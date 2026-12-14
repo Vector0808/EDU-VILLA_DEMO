@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import Sidemenu from "./Sidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
+import SelectDropdown from "../components/SelectDropdown";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import API from "../API/axiosConfig";
 import { Download, CreditCard, Landmark, ReceiptText, ImagePlus } from "lucide-react";
@@ -274,11 +275,11 @@ const Payment1 = () => {
 
           {/* Month Selector - Mobile full width */}
           <div className="mb-[15px] max-sm:flex max-sm:justify-center">
-            <select
+            <SelectDropdown
+              size="md"
+              wrapperClassName="ml-[35px] min-w-[180px] max-sm:ml-0 max-sm:w-[90%]"
               value={month}
               onChange={(e) => setMonth(e.target.value)}
-              className="p-2 ml-[35px] text-center bg-[var(--bg-input-card)] text-[var(--text-primary)] text-lg font-semibold capitalize outline-1 rounded-[5px] outline-[var(--border-brand)]
-              max-sm:ml-0 max-sm:w-[90%]"
             >
               <option value="">Select Month</option>
               {[
@@ -287,7 +288,7 @@ const Payment1 = () => {
               ].map((m) => (
                  <option key={m}>{m}</option>
               ))}
-            </select>
+            </SelectDropdown>
           </div>
 
           {/*  TWO COLUMN LAYOUT */}

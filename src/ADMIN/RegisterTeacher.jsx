@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import API from "../API/axiosConfig";
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import SelectDropdown from "../components/SelectDropdown";
 const RegisterTeacher = () => {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
@@ -459,12 +460,14 @@ const Select = ({
       {label}
       {required && <span className="text-red-500">*</span>}
     </label>
-    <select
+    <SelectDropdown
+      size="lg"
+      variant="form"
+      wrapperClassName="w-96 max-w-full"
       name={name}
       value={value}
       onChange={onChange}
       required={required}
-      className="w-96 h-12 px-3 py-2 border border-[var(--border-input)] rounded-[10px] bg-[var(--bg-input)] text-[var(--text-input)]"
     >
       <option value="">Select {label.toLowerCase()}</option>
 
@@ -473,7 +476,7 @@ const Select = ({
           {opt}
         </option>
       ))}
-    </select>
+    </SelectDropdown>
   </div>
 );
 

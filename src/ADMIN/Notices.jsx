@@ -2,6 +2,7 @@ import React, { useCallback, useState, useEffect } from 'react';
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
+import SelectDropdown from "../components/SelectDropdown";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import { Loader2 } from "lucide-react";
 
@@ -413,17 +414,18 @@ const Notices = () => {
                       onChange={e => setStudentNoticeData({...studentNoticeData, title: e.target.value})}
                       className="border border-[var(--border-card)] bg-[var(--bg-input-card)] text-[var(--text-primary)] placeholder:text-[var(--placeholder-input)] rounded px-4 py-2.5 text-sm flex-1 outline-none focus:border-[#CBA4FF]" 
                     />
-                    <select 
+                    <SelectDropdown
+                      size="md"
+                      wrapperClassName="w-[175px] shrink-0"
                       value={studentNoticeData.classname}
                       onChange={e => setStudentNoticeData({...studentNoticeData, classname: e.target.value})}
-                      className="border border-[var(--border-card)] bg-[var(--bg-input-card)] rounded px-4 py-2.5 text-sm text-[var(--text-subtle)] w-[160px] outline-none"
                     >
                       <option value="">Select Class</option>
                       <option value="All">All Classes</option>
                       {classes.map((cls, idx) => (
                         <option key={idx} value={cls}>{cls}</option>
                       ))}
-                    </select>
+                    </SelectDropdown>
                   </div>
                   <textarea 
                     placeholder="Type here..." 
@@ -532,17 +534,18 @@ const Notices = () => {
                       onChange={e => setTeacherNoticeData({...teacherNoticeData, title: e.target.value})}
                       className="border border-[var(--border-card)] bg-[var(--bg-input-card)] text-[var(--text-primary)] placeholder:text-[var(--placeholder-input)] rounded px-4 py-2.5 text-sm flex-1 outline-none focus:border-[#CBA4FF]" 
                     />
-                    <select 
+                    <SelectDropdown
+                      size="md"
+                      wrapperClassName="w-[175px] shrink-0"
                       value={teacherNoticeData.teacher_id}
                       onChange={e => setTeacherNoticeData({...teacherNoticeData, teacher_id: e.target.value})}
-                      className="border border-[var(--border-card)] bg-[var(--bg-input-card)] rounded px-4 py-2.5 text-sm text-[var(--text-subtle)] w-[160px] outline-none"
                     >
                       <option value="">Select Teacher</option>
                       <option value="All">All Teachers</option>
                       {teachers.map((teacher) => (
                         <option key={teacher.id} value={teacher.id}>{teacher.name}</option>
                       ))}
-                    </select>
+                    </SelectDropdown>
                   </div>
                   <textarea 
                     placeholder="Type here..." 

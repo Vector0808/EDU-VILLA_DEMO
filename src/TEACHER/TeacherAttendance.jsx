@@ -8,6 +8,7 @@ import { IoIosCheckmarkCircle } from "react-icons/io";
 import TSidemenu from "./TSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
+import SelectDropdown from "../components/SelectDropdown";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import { useParams } from "react-router-dom";
 import { set } from "date-fns";
@@ -184,8 +185,9 @@ const TeacherAttendance = () => {
 
           {/* Filters */}
           <div className="ml-[32px] mb-[19.5px] flex gap-4 items-center">
-            <select
-              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] px-1 py-1 font-semibold font-['Poppins']"
+            <SelectDropdown
+              size="md"
+              wrapperClassName="min-w-[155px]"
               value={Class}
               onChange={(e) => {
                 const id = e.target.value;
@@ -199,10 +201,11 @@ const TeacherAttendance = () => {
                   Class {i + 1}
                 </option>
               ))}
-            </select>
+            </SelectDropdown>
 
-            <select
-              className="border-2 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] px-1 py-1 font-semibold font-['Poppins']"
+            <SelectDropdown
+              size="md"
+              wrapperClassName="min-w-[155px]"
               value={section}
               onChange={(e) => setSection(e.target.value)}
             >
@@ -210,7 +213,7 @@ const TeacherAttendance = () => {
               <option value="A">A</option>
               <option value="B">B</option>
               <option value="C">C</option>
-            </select>
+            </SelectDropdown>
 
             <input
               type="date"
@@ -321,9 +324,10 @@ const TeacherAttendance = () => {
         <div className="border border-[var(--border-divider)] -mx-4 mb-5"></div>
 
         {/* Filters */}
-        <div className="flex   justify-right ml-[12px] mt-2 gap-2">
-          <select
-            className="border w-30 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] text-xs px-2 py-1 rounded font-semibold"
+        <div className="flex items-center ml-[12px] mt-2 gap-2">
+          <SelectDropdown
+            size="sm"
+            wrapperClassName="min-w-[105px]"
             value={Class}
             onChange={(e) => {
               const id = e.target.value;
@@ -337,9 +341,10 @@ const TeacherAttendance = () => {
                 Class {i + 1}
               </option>
             ))}
-          </select> 
-          <select
-            className="border w-30 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] text-xs px-2 py-1 rounded font-semibold"
+          </SelectDropdown>
+          <SelectDropdown
+            size="sm"
+            wrapperClassName="min-w-[95px]"
             value={section}
             onChange={(e) => setSection(e.target.value)}
           >
@@ -347,7 +352,7 @@ const TeacherAttendance = () => {
             <option>A</option>
             <option>B</option>
             <option>C</option>
-          </select>
+          </SelectDropdown>
           <input
             type="date"
             className="border w-8 border-[var(--border-sage)] bg-[var(--bg-input-card)] text-[var(--text-primary)] text-xs px-2 py-1 rounded font-semibold"

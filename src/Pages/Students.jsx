@@ -1,8 +1,8 @@
-/* eslint-disable no-unused-vars */
 import React, { useCallback, useEffect, useState } from 'react';
 import Sidemenu from './Sidemenu';
 import ThemeToggle from '../components/ThemeToggle';
 import RefreshButton from '../components/RefreshButton';
+import SelectDropdown from '../components/SelectDropdown';
 import { FaPlus, FaPaperPlane, FaRegImage, FaTrophy } from 'react-icons/fa';
 import { Loader2 } from 'lucide-react';
 import API from '../API/axiosConfig';
@@ -364,16 +364,16 @@ const Students = () => {
             <div className="p-5 flex flex-col sm:flex-row gap-6 sm:gap-4">
                {/* Admin Form */}
                <div className="flex-1 flex flex-col gap-3">
-                 <div className="relative">
-                   <select value={selectedAdmin} onChange={(e) => setSelectedAdmin(e.target.value)} className="border border-[var(--border-input)] rounded p-2 text-[11px] font-semibold text-[var(--text-subtle)] w-full outline-none bg-[var(--bg-input-card)] appearance-none">
-                     <option value="">Select Admin</option>
-                     <option value="1">Admin 1</option>
-                     <option value="2">Admin 2</option>
-                   </select>
-                   <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-[var(--text-subtle)]">
-                     <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
-                   </div>
-                 </div>
+                 <SelectDropdown
+                   size="sm"
+                   wrapperClassName="w-full"
+                   value={selectedAdmin}
+                   onChange={(e) => setSelectedAdmin(e.target.value)}
+                 >
+                   <option value="">Select Admin</option>
+                   <option value="1">Admin 1</option>
+                   <option value="2">Admin 2</option>
+                 </SelectDropdown>
                  <input type="text" placeholder="Subject" value={adminIssueSubject} onChange={(e) => setAdminIssueSubject(e.target.value)} className="border border-[var(--border-input)] bg-[var(--bg-input-card)] text-[var(--text-input)] rounded p-2 text-[11px] font-semibold w-full outline-none placeholder:text-[var(--placeholder-input)]" />
                  <textarea placeholder="Type here..." value={adminIssueMsg} onChange={(e) => setAdminIssueMsg(e.target.value)} className="border border-[var(--border-input)] bg-[var(--bg-input-card)] text-[var(--text-input)] rounded p-2 text-[11px] font-semibold w-full h-[60px] outline-none resize-none placeholder:text-[var(--placeholder-input)]"></textarea>
                  
@@ -394,15 +394,15 @@ const Students = () => {
 
                {/* Teacher Form */}
                <div className="flex-1 flex flex-col gap-3">
-                 <div className="relative">
-                   <select value={selectedTeacher} onChange={(e) => setSelectedTeacher(e.target.value)} className="border border-[var(--border-input)] rounded p-2 text-[11px] font-semibold text-[var(--text-subtle)] w-full outline-none bg-[var(--bg-input-card)] appearance-none">
-                     <option value="">Select Teacher</option>
-                     {teachersList.map((t, i) => <option key={i} value={t.id}>{t.name}</option>)}
-                   </select>
-                   <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-[var(--text-subtle)]">
-                     <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
-                   </div>
-                 </div>
+                 <SelectDropdown
+                   size="sm"
+                   wrapperClassName="w-full"
+                   value={selectedTeacher}
+                   onChange={(e) => setSelectedTeacher(e.target.value)}
+                 >
+                   <option value="">Select Teacher</option>
+                   {teachersList.map((t, i) => <option key={i} value={t.id}>{t.name}</option>)}
+                 </SelectDropdown>
                  <input type="text" placeholder="Subject" value={teacherIssueSubject} onChange={(e) => setTeacherIssueSubject(e.target.value)} className="border border-[var(--border-input)] bg-[var(--bg-input-card)] text-[var(--text-input)] rounded p-2 text-[11px] font-semibold w-full outline-none placeholder:text-[var(--placeholder-input)]" />
                  <textarea placeholder="Type here..." value={teacherIssueMsg} onChange={(e) => setTeacherIssueMsg(e.target.value)} className="border border-[var(--border-input)] bg-[var(--bg-input-card)] text-[var(--text-input)] rounded p-2 text-[11px] font-semibold w-full h-[60px] outline-none resize-none placeholder:text-[var(--placeholder-input)]"></textarea>
                  

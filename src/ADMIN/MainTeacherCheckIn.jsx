@@ -12,6 +12,7 @@ import DeleteTeacher from "./DeleteTeacher.jsx";
 import UpdateTeacher from "./UpdateTeacher.jsx";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
+import SelectDropdown from "../components/SelectDropdown";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 
 const MainTeacherCheckIn = () => {
@@ -239,8 +240,9 @@ const MainTeacherCheckIn = () => {
             <h4 className=" justify-start text-[var(--text-brand)] text-4xl font-bold font-['Poppins'] capitalize">
               PAY SALARY
             </h4>
-            <select
-              className="border border-[var(--border-brand)] bg-[var(--bg-input-card)] text-center justify-start text-[var(--text-primary)] text-lg font-semibold font-['Poppins'] capitalize rounded  h-[43px] w-[107px]"
+            <SelectDropdown
+              size="md"
+              wrapperClassName="min-w-[140px]"
               value={salaryMonth}
               onChange={(e) => setSalaryMonth(e.target.value)}
             >
@@ -258,7 +260,7 @@ const MainTeacherCheckIn = () => {
               <option>November</option>
               <option>December</option>
               {/* Add all months */}
-            </select>
+            </SelectDropdown>
           </div>
 
           {/* Second Row: Input + Button */}

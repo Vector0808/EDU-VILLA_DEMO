@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
+import SelectDropdown from "../components/SelectDropdown";
 
 const UpdateStudent = ({ studentID, onClose }) => {
   const { id: paramId } = useParams();
@@ -472,12 +473,14 @@ const Select = ({
       {label}
       {required && <span className="text-red-500">*</span>}
     </label>
-    <select
+    <SelectDropdown
+      size="lg"
+      variant="form"
+      wrapperClassName="w-full"
       name={name}
       value={value}
       onChange={onChange}
       required={required}
-      className="w-full h-12 px-3 border border-[var(--border-input)] rounded-[10px] bg-[var(--bg-input)] text-[var(--text-input)]"
     >
       <option className="text-[var(--text-dropdown)]" value="">
         Select {label}
@@ -487,7 +490,7 @@ const Select = ({
           {opt}
         </option>
       ))}
-    </select>
+    </SelectDropdown>
   </div>
 );
 
