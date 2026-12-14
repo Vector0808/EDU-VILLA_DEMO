@@ -232,7 +232,7 @@ const Students = () => {
                         <span className="font-bold text-[var(--text-primary)] text-[13px] whitespace-nowrap shrink-0">Class {item.class_id} - {item.subject}</span>
                         <span className="text-[var(--text-link)] text-[13px] tracking-widest font-semibold truncate w-full sm:flex-1 sm:min-w-0">'{item.link}'</span>
                      </div>
-                     <button onClick={() => window.open(item.link, '_blank')} className="bg-[var(--bg-brand)] text-white px-5 py-1.5 h-[32px] text-[12px] font-semibold hover:bg-[var(--bg-brand-hover)] transition-colors w-full sm:w-[104px] inline-flex items-center justify-center whitespace-nowrap shrink-0 mt-2 sm:mt-0 cursor-pointer">
+                     <button onClick={() => window.open(item.link, '_blank')} className="bg-[var(--bg-brand)] text-white rounded-[10px] px-5 py-1.5 h-[32px] text-[12px] font-semibold hover:bg-[var(--bg-brand-hover)] transition-colors w-full sm:w-[104px] inline-flex items-center justify-center whitespace-nowrap shrink-0 mt-2 sm:mt-0 cursor-pointer">
                        Join Now
                      </button>
                   </div>
