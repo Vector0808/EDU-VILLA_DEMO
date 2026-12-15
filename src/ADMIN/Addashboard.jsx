@@ -3,7 +3,7 @@ import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
 import SelectDropdown from "../components/SelectDropdown";
-import ButtonLoader from "../components/ButtonLoader";
+import ActionButtonLoader from "../components/ActionButtonLoader";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import { useTheme } from "../Context/ThemeContext";
 import {
@@ -62,8 +62,8 @@ const Addashboard = () => {
   // 🔥 Approvals States
   const [approvalsData, setApprovalsData] = useState([]);
   const [selectedApproval, setSelectedApproval] = useState(null);
-  const [payingTeacherId, setPayingTeacherId] = useState(null);
-  const [approvalActionLoading, setApprovalActionLoading] = useState(null);
+  const [markingPaidId, setMarkingPaidId] = useState(null);
+  const [approvalLoadingAction, setApprovalLoadingAction] = useState(null);
 
   const [allLabels, setAllLabels] = useState([
     "JAN",
@@ -186,7 +186,7 @@ const Addashboard = () => {
   }, [fetchSalaryData]);
 
   const handleMarkPaid = async (teacherId) => {
-    setPayingTeacherId(teacherId);
+    setMarkingPaidId(teacherId);
     // Optimistically update UI so it feels instant
     setUnpaidTeachers((prev) => prev.filter((t) => t.id !== teacherId));
 
@@ -199,7 +199,7 @@ const Addashboard = () => {
       toast.error(err.response?.data?.error || "Failed to mark salary as paid");
       fetchSalaryData();
     } finally {
-      setPayingTeacherId(null);
+      setMarkingPaidId(null);
     }
   };
 
@@ -289,8 +289,8 @@ const Addashboard = () => {
   });
 
   const handleApprovalAction = async (action) => {
-    if (!selectedApproval) return;
-    setApprovalActionLoading(action);
+    if (!selectedApproval || approvalLoadingAction) return;
+    setApprovalLoadingAction(action);
     try {
       await API.post(`/api/admin/dashboard/approvals/${selectedApproval.id}`, {
         action,
@@ -306,7 +306,7 @@ const Addashboard = () => {
       console.log("Approval Action FAILED", err);
       toast.error(err.response?.data?.error || "Failed to process approval");
     } finally {
-      setApprovalActionLoading(null);
+      setApprovalLoadingAction(null);
     }
   };
 
@@ -791,11 +791,11 @@ const Addashboard = () => {
                           </button>
                           <button
                             onClick={() => handleMarkPaid(t.id)}
-                            disabled={payingTeacherId === t.id}
-                            className="bg-[var(--bg-success-soft)] text-[var(--text-success)] p-1.5 rounded-md hover:opacity-80 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                            disabled={markingPaidId === t.id}
+                            className="bg-[var(--bg-success-soft)] text-[var(--text-success)] p-1.5 rounded-md hover:opacity-80 transition-colors disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                           >
-                            {payingTeacherId === t.id ? (
-                              <ButtonLoader size={10} />
+                            {markingPaidId === t.id ? (
+                              <ActionButtonLoader variant="payment" compact />
                             ) : (
                               <FaMoneyBillWave size={10} />
                             )}
@@ -994,22 +994,22 @@ const Addashboard = () => {
             <div className="px-5 py-4 bg-[var(--bg-modal-footer)] border-t border-[var(--border-card-subtle)] flex gap-4">
               <button
                 onClick={() => handleApprovalAction("decline")}
-                disabled={approvalActionLoading !== null}
-                className="flex-1 bg-[var(--bg-card)] border border-red-500 text-red-500 font-bold py-2 rounded shadow-sm hover:bg-[var(--bg-danger-soft)] transition-colors inline-flex items-center justify-center disabled:opacity-60 disabled:cursor-not-allowed"
+                disabled={Boolean(approvalLoadingAction)}
+                className="flex-1 bg-[var(--bg-card)] border border-red-500 text-red-500 font-bold py-2 rounded shadow-sm hover:bg-[var(--bg-danger-soft)] transition-colors disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
               >
-                {approvalActionLoading === "decline" ? (
-                  <ButtonLoader size={15} label="DECLINING..." />
+                {approvalLoadingAction === "decline" ? (
+                  <ActionButtonLoader variant="save" label="Declining..." />
                 ) : (
                   "DECLINE"
                 )}
               </button>
               <button
                 onClick={() => handleApprovalAction("accept")}
-                disabled={approvalActionLoading !== null}
-                className="flex-1 bg-[#22C55E] text-white font-bold py-2 rounded shadow-sm hover:bg-[#1DA851] transition-colors inline-flex items-center justify-center disabled:opacity-60 disabled:cursor-not-allowed"
+                disabled={Boolean(approvalLoadingAction)}
+                className="flex-1 bg-[#22C55E] text-white font-bold py-2 rounded shadow-sm hover:bg-[#1DA851] transition-colors disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
               >
-                {approvalActionLoading === "accept" ? (
-                  <ButtonLoader size={15} label="ACCEPTING..." />
+                {approvalLoadingAction === "accept" ? (
+                  <ActionButtonLoader variant="attendance" label="Accepting..." />
                 ) : (
                   "ACCEPT"
                 )}

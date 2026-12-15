@@ -2,14 +2,14 @@
 /* eslint-disable no-unused-vars */
 import React, { useCallback, useEffect, useState } from "react";
 import API from "../API/axiosConfig";
-import { Check, X } from "lucide-react";
-import ButtonLoader from "../components/ButtonLoader";
+import { Check, X, Loader2 } from "lucide-react";
 import { FaRegCheckCircle } from "react-icons/fa";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import TSidemenu from "./TSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
 import SelectDropdown from "../components/SelectDropdown";
+import ActionButtonLoader from "../components/ActionButtonLoader";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import { useParams } from "react-router-dom";
 import { set } from "date-fns";
@@ -289,7 +289,7 @@ const TeacherAttendance = () => {
               className="h-10 px-4 bg-[var(--bg-btn-primary)] rounded-lg inline-flex items-center gap-2 hover:bg-[var(--bg-btn-primary-hover)] text-white text-lg font-semibold font-['Inter'] disabled:opacity-70 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (
-                <ButtonLoader size={18} label="Submitting..." />
+                <ActionButtonLoader variant="attendance" label="Submitting..." />
               ) : (
                 <>Submit <IoIosCheckmarkCircle /></>
               )}
@@ -421,7 +421,7 @@ const TeacherAttendance = () => {
             className="h-10 px-4 bg-[var(--bg-btn-primary)] rounded-lg flex items-center gap-2 hover:bg-[var(--bg-btn-primary-hover)] text-white text-sm font-semibold font-['Inter'] disabled:opacity-70 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
-              <ButtonLoader size={15} label="Submitting..." />
+              <ActionButtonLoader variant="attendance" label="Submitting..." />
             ) : (
               <>Submit <IoIosCheckmarkCircle /></>
             )}

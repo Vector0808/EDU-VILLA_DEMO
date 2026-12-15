@@ -4,8 +4,8 @@ import { motion } from "motion/react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "../API/axiosConfig";
+import ActionButtonLoader from "../components/ActionButtonLoader";
 import { toast } from "react-toastify";
-import ButtonLoader from "../components/ButtonLoader";
 
 const DeleteTeacher = ({ teacherId, onClose }) => {
   const [loading, setLoading] = useState(false);
@@ -54,10 +54,10 @@ const DeleteTeacher = ({ teacherId, onClose }) => {
           <button
             onClick={handleDelete}
             disabled={loading}
-            className="w-36 cursor-pointer h-10 px-2.5 py-2 bg-red-700 rounded-[100px]  outline-[1.50px] outline-offset-[-1.50px] outline-[#576238] inline-flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+            className="w-36 cursor-pointer h-10 px-2.5 py-2 bg-red-700 rounded-[100px]  outline-[1.50px] outline-offset-[-1.50px] outline-[#576238] inline-flex justify-center items-center gap-2"
           >
-            <span className='text-center justify-start text-white text-xl font-bold font-["Poppins"] inline-flex items-center justify-center'>
-              {loading ? <ButtonLoader size={16} label="Deleting..." /> : "Delete"}
+            <span className='text-center justify-start text-white text-xl font-bold font-["Poppins"] inline-flex items-center'>
+              {loading ? <ActionButtonLoader variant="delete" label="Deleting..." /> : "Delete"}
             </span>
           </button>
 

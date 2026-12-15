@@ -3,8 +3,9 @@ import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
 import SelectDropdown from "../components/SelectDropdown";
+import ActionButtonLoader from "../components/ActionButtonLoader";
 import { useCardRefresh } from "../hooks/useCardRefresh";
-import ButtonLoader from "../components/ButtonLoader";
+import { Loader2 } from "lucide-react";
 import { toast } from "react-toastify";
 
 const API_BASE = "https://erp2-0-2.onrender.com";
@@ -82,7 +83,7 @@ const CardHeader = ({
   )
 }
 
-const IssueCard = ({ title, time, desc, showDelete, attachmentUrl, onDelete, deleting }) => (
+const IssueCard = ({ title, time, desc, showDelete, attachmentUrl, onDelete }) => (
   <div className="flex border border-[var(--border-card)] rounded-md p-4 items-start bg-[var(--bg-card)]">
     <Avatar />
     <div className="flex-1 min-w-0 ml-4">
@@ -92,11 +93,10 @@ const IssueCard = ({ title, time, desc, showDelete, attachmentUrl, onDelete, del
           <span className="text-[11px] text-[var(--text-faint)] font-medium">{time}</span>
           {showDelete && (
             <button 
-              className="text-[var(--text-subtle)] hover:text-[var(--text-danger)] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              className="text-[var(--text-subtle)] hover:text-[var(--text-danger)] transition-colors"
               onClick={onDelete}
-              disabled={deleting}
             >
-              {deleting ? <ButtonLoader size={15} /> : <TrashIcon />}
+              <TrashIcon />
             </button>
           )}
         </div>
@@ -173,7 +173,6 @@ const Notices = () => {
 
   const [isSendingStudent, setIsSendingStudent] = useState(false);
   const [isSendingTeacher, setIsSendingTeacher] = useState(false);
-  const [deletingNoticeId, setDeletingNoticeId] = useState(null);
 
   const fetchStudentIssues = useCallback(async () => {
     try {
@@ -267,7 +266,6 @@ const Notices = () => {
   const handleDeleteNotice = async (noticeId, target) => {
     if (!window.confirm("Are you sure you want to delete this notice?")) return;
     
-    setDeletingNoticeId(noticeId);
     try {
       const res = await fetch(`${API_BASE}/api/admin/notices/delete-notice/${noticeId}`, {
         method: 'DELETE',
@@ -284,8 +282,6 @@ const Notices = () => {
     } catch (err) {
       console.error(err);
       toast.error("Error deleting notice");
-    } finally {
-      setDeletingNoticeId(null);
     }
   };
 
@@ -454,7 +450,7 @@ const Notices = () => {
                     className="w-full bg-[var(--bg-btn-primary)] text-white font-semibold py-3 rounded-md flex justify-center items-center gap-2 hover:bg-[var(--bg-btn-primary-hover)] transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {isSendingStudent ? (
-                      <ButtonLoader size={18} label="Sending..." />
+                      <ActionButtonLoader variant="send" label="Sending..." />
                     ) : (
                       <>
                         Send To Student <SendIcon />
@@ -483,7 +479,6 @@ const Notices = () => {
                       desc={notice.message} 
                       attachmentUrl={notice.attachment}
                       showDelete={true}
-                      deleting={deletingNoticeId === notice.id}
                       onDelete={() => handleDeleteNotice(notice.id, 'student')}
                     />
                   )) : (
@@ -573,7 +568,7 @@ const Notices = () => {
                     className="w-full bg-[var(--bg-btn-primary)] text-white font-semibold py-3 rounded-md flex justify-center items-center gap-2 hover:bg-[var(--bg-btn-primary-hover)] transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {isSendingTeacher ? (
-                      <ButtonLoader size={18} label="Sending..." />
+                      <ActionButtonLoader variant="send" label="Sending..." />
                     ) : (
                       <>
                         Send To Teacher <SendIcon />
@@ -602,7 +597,6 @@ const Notices = () => {
                       desc={notice.message} 
                       attachmentUrl={notice.attachment}
                       showDelete={true}
-                      deleting={deletingNoticeId === notice.id}
                       onDelete={() => handleDeleteNotice(notice.id, 'teacher')}
                     />
                   )) : (

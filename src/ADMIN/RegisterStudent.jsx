@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import SelectDropdown from "../components/SelectDropdown";
-import ButtonLoader from "../components/ButtonLoader";
+import ActionButtonLoader from "../components/ActionButtonLoader";
 import { toast } from "react-toastify";
 
 //------------------------------------date picker
@@ -547,7 +547,7 @@ const RegisterStudent = () => {
                   className="w-56 ml-40 mr-[124px] h-12 mb-2 p-2 bg-sky-800 rounded-[10px]  outline-[1.50px] outline-offset-[-1.50px] outline-sky-950 inline-flex justify-center items-center gap-2 text-white font-semibold px-6 py-2  hover:bg-sky-700 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isLoading ? (
-                    <ButtonLoader size={18} label="Registering..." />
+                    <ActionButtonLoader variant="save" label="Registering..." />
                   ) : (
                     "Register"
                   )}

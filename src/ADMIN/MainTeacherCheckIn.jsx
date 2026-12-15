@@ -13,7 +13,7 @@ import UpdateTeacher from "./UpdateTeacher.jsx";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
 import SelectDropdown from "../components/SelectDropdown";
-import ButtonLoader from "../components/ButtonLoader";
+import ActionButtonLoader from "../components/ActionButtonLoader";
 import { toast } from "react-toastify";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 
@@ -282,7 +282,7 @@ const MainTeacherCheckIn = () => {
     ${isPaying ? "opacity-70 cursor-not-allowed" : ""}`}
             >
               {isPaying ? (
-                <ButtonLoader size={16} label="Paying..." />
+                <ActionButtonLoader variant="payment" label="Paying ₹..." />
               ) : (
                 <>
                   PAID <FaCheckCircle className="text-base" />

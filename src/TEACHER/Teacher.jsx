@@ -4,9 +4,10 @@ import TSidemenu from './TSidemenu';
 import ThemeToggle from '../components/ThemeToggle';
 import RefreshButton from '../components/RefreshButton';
 import SelectDropdown from '../components/SelectDropdown';
-import ButtonLoader from '../components/ButtonLoader';
+import ActionButtonLoader from '../components/ActionButtonLoader';
 import { useCardRefresh } from '../hooks/useCardRefresh';
 import { FaPlus, FaLink, FaPaperPlane, FaRegImage } from 'react-icons/fa';
+import { Loader2 } from 'lucide-react';
 import API from '../API/axiosConfig';
 import { toast } from 'react-toastify';
 
@@ -316,9 +317,9 @@ const Teacher = () => {
                 </div>
               </div>
               <div className="mt-auto pt-2">
-                  <button onClick={handleGenerateLiveClass} disabled={isGeneratingLive} className="w-full bg-[var(--bg-tab-slate-active)] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[var(--bg-tab-slate-hover)] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed">
+                  <button onClick={handleGenerateLiveClass} disabled={isGeneratingLive} className="w-full bg-[var(--bg-tab-slate-active)] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[var(--bg-tab-slate-hover)] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer">
                     {isGeneratingLive ? (
-                      <ButtonLoader size={15} label="Generating..." />
+                      <ActionButtonLoader variant="link" label="Generating Link..." />
                     ) : (
                       <>Generate Link <FaLink className="ml-1" /></>
                     )}
@@ -350,9 +351,9 @@ const Teacher = () => {
               </label>
               
               <div className="mt-1">
-                 <button onClick={handleRaiseIssue} disabled={isRaisingIssue} className="w-full bg-[var(--bg-tab-slate-active)] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[var(--bg-tab-slate-hover)] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed">
+                 <button onClick={handleRaiseIssue} disabled={isRaisingIssue} className="w-full bg-[var(--bg-tab-slate-active)] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[var(--bg-tab-slate-hover)] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer">
                    {isRaisingIssue ? (
-                     <ButtonLoader size={15} label="Sending..." />
+                     <ActionButtonLoader variant="send" label="Sending..." />
                    ) : (
                      <>Send To Admin <FaPaperPlane className="text-sm shadow-sm" /></>
                    )}
@@ -427,9 +428,9 @@ const Teacher = () => {
                 </div>
               </div>
               <div className="mt-auto pt-2">
-                  <button onClick={handleGenerateExamLink} disabled={isGeneratingExam} className="w-full bg-[var(--bg-tab-slate-active)] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[var(--bg-tab-slate-hover)] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed">
+                  <button onClick={handleGenerateExamLink} disabled={isGeneratingExam} className="w-full bg-[var(--bg-tab-slate-active)] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[var(--bg-tab-slate-hover)] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer">
                     {isGeneratingExam ? (
-                      <ButtonLoader size={15} label="Generating..." />
+                      <ActionButtonLoader variant="link" label="Generating Link..." />
                     ) : (
                       <>Generate Link <FaLink className="ml-1" /></>
                     )}

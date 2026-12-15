@@ -5,7 +5,7 @@ import Sidemenu from "./Sidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
 import SelectDropdown from "../components/SelectDropdown";
-import ButtonLoader from "../components/ButtonLoader";
+import ActionButtonLoader from "../components/ActionButtonLoader";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import API from "../API/axiosConfig";
 import { toast } from "react-toastify";
@@ -26,7 +26,7 @@ const Payment1 = () => {
   const [receiptFile, setReceiptFile] = useState(null);
   const [preview, setPreview] = useState(null);
   const [uploading, setUploading] = useState(false);
-  const [payingRegion, setPayingRegion] = useState(null);
+  const [payingFor, setPayingFor] = useState(null);
 
   const fetchPaymentData = useCallback(async () => {
     const studentId = localStorage.getItem("student_Id");
@@ -70,7 +70,7 @@ const Payment1 = () => {
       return;
     }
 
-    setPayingRegion(paymentFor);
+    setPayingFor(paymentFor);
     const token = localStorage.getItem("token");
 
     const res = await API.post(
@@ -129,7 +129,7 @@ const Payment1 = () => {
     console.error("Payment Error:", err.response?.data || err);
     toast.error(err.response?.data?.error || err.message || "Payment Failed");
   } finally {
-    setPayingRegion(null);
+    setPayingFor(null);
   }
 };
   
@@ -361,11 +361,11 @@ const Payment1 = () => {
 
 <button
   onClick={() => handlePayment("india")}
-  disabled={payingRegion !== null}
-  className="w-[539px] h-11 bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] rounded-[10px] flex justify-center items-center text-white font-semibold max-sm:w-full max-sm:h-12 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+  disabled={Boolean(payingFor)}
+  className="w-[539px] h-11 bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] rounded-[10px] flex justify-center items-center text-white font-semibold max-sm:w-full max-sm:h-12 transition-colors disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
 >
-  {payingRegion === "india" ? (
-    <ButtonLoader size={18} label="Processing..." />
+  {payingFor === "india" ? (
+    <ActionButtonLoader variant="payment" label="Sending ₹..." />
   ) : (
     "Pay to Indian Account"
   )}
@@ -373,11 +373,11 @@ const Payment1 = () => {
 
 <button
   onClick={() => handlePayment("uae")}
-  disabled={payingRegion !== null}
-  className="w-[539px] h-11 bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] rounded-[10px] flex justify-center items-center text-white font-semibold max-sm:w-full max-sm:h-12 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+  disabled={Boolean(payingFor)}
+  className="w-[539px] h-11 bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] rounded-[10px] flex justify-center items-center text-white font-semibold max-sm:w-full max-sm:h-12 transition-colors disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
 >
-  {payingRegion === "uae" ? (
-    <ButtonLoader size={18} label="Processing..." />
+  {payingFor === "uae" ? (
+    <ActionButtonLoader variant="payment" label="Sending ₹..." />
   ) : (
     "Pay to UAE Account"
   )}
@@ -408,11 +408,11 @@ const Payment1 = () => {
                         </button>
                         <button 
                           onClick={handleUploadReceipt} 
-                          className="bg-green-600 text-white px-6 py-2 rounded-md font-semibold hover:bg-green-700 transition-colors flex items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                          className="bg-green-600 text-white px-6 py-2 rounded-md font-semibold hover:bg-green-700 transition-colors flex items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                           disabled={uploading}
                         >
                           {uploading ? (
-                            <ButtonLoader size={16} label="Uploading..." />
+                            <ActionButtonLoader variant="upload" label="Uploading Receipt..." />
                           ) : (
                             "Submit Receipt"
                           )}

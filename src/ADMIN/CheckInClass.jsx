@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import API from "../API/axiosConfig.js";
-import { Check, Trash } from "lucide-react";
-import ButtonLoader from "../components/ButtonLoader";
+import { Check, Trash, Loader2 } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
 import { ArrowLeft } from "lucide-react";
@@ -12,6 +11,7 @@ import UpdateStudent from "./UpdateStudent.jsx";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
 import SelectDropdown from "../components/SelectDropdown";
+import ActionButtonLoader from "../components/ActionButtonLoader";
 import { toast } from "react-toastify";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 
@@ -29,7 +29,7 @@ const CheckInClass = () => {
   const [resultUploading, setResultUploading] = useState(false);
   const [admitUploading, setAdmitUploading] = useState(false);
   const [paidLoading, setPaidLoading] = useState(false);
-  const [feePaymentLoading, setFeePaymentLoading] = useState(false);
+  const [feePayLoading, setFeePayLoading] = useState(false);
   const [fileNames, setFileNames] = useState({ result: "", admit: "" });
   const [attendance, setAttendance] = useState(0); // dummy percentage
   const [fee, setFee] = useState({
@@ -144,7 +144,7 @@ const CheckInClass = () => {
       return;
     }
 
-    setFeePaymentLoading(true);
+    setFeePayLoading(true);
     try {
       // Step 1: Create order from backend
       const res = await API.post("/api/admin/proceedToPay/forStudent", {
@@ -201,7 +201,7 @@ const CheckInClass = () => {
       console.error("Fee payment error:", err.response?.data || err);
       toast.error("Failed to create order. Please try again.");
     } finally {
-      setFeePaymentLoading(false);
+      setFeePayLoading(false);
     }
   };
 
@@ -410,7 +410,7 @@ const CheckInClass = () => {
                       className="bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] cursor-pointer w-10 h-10 text-white p-2 rounded-[10px] inline-flex justify-center items-center gap-3.5 disabled:opacity-70 disabled:cursor-not-allowed"
                     >
                       {remarksLoading ? (
-                        <ButtonLoader size={18} />
+                        <ActionButtonLoader variant="attendance" compact />
                       ) : (
                         <img src="/done-ring-round_svgrepo.com.png" alt="" />
                       )}
@@ -435,10 +435,11 @@ const CheckInClass = () => {
                       style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}
                     >
                       {resultUploading ? (
-                        <>
-                          <ButtonLoader size={16} />
-                          <span className="truncate max-w-[100px]">{fileNames.result}</span>
-                        </>
+                        <ActionButtonLoader
+                          variant="upload"
+                          label={fileNames.result || "Uploading..."}
+                          className="max-w-full [&>span:last-child]:truncate [&>span:last-child]:max-w-[110px]"
+                        />
                       ) : (
                         <>
                           Upload <img src="/Upload.png" alt="" className="w-5 h-5" />
@@ -465,10 +466,11 @@ const CheckInClass = () => {
                       style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}
                     >
                       {admitUploading ? (
-                        <>
-                          <ButtonLoader size={16} />
-                          <span className="truncate max-w-[100px]">{fileNames.admit}</span>
-                        </>
+                        <ActionButtonLoader
+                          variant="upload"
+                          label={fileNames.admit || "Uploading..."}
+                          className="max-w-full [&>span:last-child]:truncate [&>span:last-child]:max-w-[110px]"
+                        />
                       ) : (
                         <>
                           Upload <img src="/Upload.png" alt="" className="w-5 h-5" />
@@ -548,11 +550,11 @@ const CheckInClass = () => {
 
                 <button
                   onClick={handleFeePayment}
-                  disabled={feePaymentLoading}
-                  className="w-[539px] ml-[80px] mt-[10px] text-white font-semibold font-['Poppins'] h-11 bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] rounded-[10px] flex justify-center items-center disabled:opacity-70 disabled:cursor-not-allowed"
+                  disabled={feePayLoading}
+                  className="w-[539px] ml-[80px] mt-[10px] text-white font-semibold font-['Poppins']  h-11  bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] rounded-[10px] flex  justify-center items-center disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                 >
-                  {feePaymentLoading ? (
-                    <ButtonLoader size={18} label="Processing..." />
+                  {feePayLoading ? (
+                    <ActionButtonLoader variant="payment" label="Sending ₹..." />
                   ) : (
                     <span className="m-[137px]">
                       Proceed to Pay - {fee.total}$
@@ -576,7 +578,7 @@ const CheckInClass = () => {
                   className=" rounded-[10px] w-96 h-11 bg-[#59BE4C] text-white font-semibold py-3 flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {paidLoading ? (
-                    <ButtonLoader size={18} label="Processing..." />
+                    <ActionButtonLoader variant="payment" label="Processing ₹..." />
                   ) : (
                     "PAID ✓"
                   )}
