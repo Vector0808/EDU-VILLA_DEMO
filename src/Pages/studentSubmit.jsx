@@ -4,6 +4,7 @@ import Sidemenu from "./Sidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
 import SelectDropdown from "../components/SelectDropdown";
+import ButtonLoader from "../components/ButtonLoader";
 import { toast } from "react-toastify";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import {
@@ -457,8 +458,13 @@ const StudentSubmit = () => {
                 disabled={submitting || isRecording || !file}
                 className="bg-[var(--bg-btn-blue)] text-white px-10 py-2.5 rounded text-[14px] font-semibold flex items-center gap-2 hover:bg-[var(--bg-btn-blue-hover)] disabled:opacity-50 transition-colors shadow-sm w-full sm:w-auto justify-center sm:min-w-[250px]"
               >
-                {submitting ? "Submitting..." : "Send To Homework"}{" "}
-                <FaPaperPlane />
+                {submitting ? (
+                  <ButtonLoader size={16} label="Submitting..." />
+                ) : (
+                  <>
+                    Send To Homework <FaPaperPlane />
+                  </>
+                )}
               </button>
             </div>
           </div>

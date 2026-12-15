@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import API from "../API/axiosConfig.js";
-import { Check, Trash, Loader2 } from "lucide-react";
+import { Check, Trash } from "lucide-react";
+import ButtonLoader from "../components/ButtonLoader";
 import { Link, useParams } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
 import { ArrowLeft } from "lucide-react";
@@ -28,6 +29,7 @@ const CheckInClass = () => {
   const [resultUploading, setResultUploading] = useState(false);
   const [admitUploading, setAdmitUploading] = useState(false);
   const [paidLoading, setPaidLoading] = useState(false);
+  const [feePaymentLoading, setFeePaymentLoading] = useState(false);
   const [fileNames, setFileNames] = useState({ result: "", admit: "" });
   const [attendance, setAttendance] = useState(0); // dummy percentage
   const [fee, setFee] = useState({
@@ -142,6 +144,7 @@ const CheckInClass = () => {
       return;
     }
 
+    setFeePaymentLoading(true);
     try {
       // Step 1: Create order from backend
       const res = await API.post("/api/admin/proceedToPay/forStudent", {
@@ -197,6 +200,8 @@ const CheckInClass = () => {
     } catch (err) {
       console.error("Fee payment error:", err.response?.data || err);
       toast.error("Failed to create order. Please try again.");
+    } finally {
+      setFeePaymentLoading(false);
     }
   };
 
@@ -405,7 +410,7 @@ const CheckInClass = () => {
                       className="bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] cursor-pointer w-10 h-10 text-white p-2 rounded-[10px] inline-flex justify-center items-center gap-3.5 disabled:opacity-70 disabled:cursor-not-allowed"
                     >
                       {remarksLoading ? (
-                        <Loader2 className="w-5 h-5 animate-spin text-white" />
+                        <ButtonLoader size={18} />
                       ) : (
                         <img src="/done-ring-round_svgrepo.com.png" alt="" />
                       )}
@@ -431,7 +436,7 @@ const CheckInClass = () => {
                     >
                       {resultUploading ? (
                         <>
-                          <Loader2 className="w-5 h-5 animate-spin flex-shrink-0" />
+                          <ButtonLoader size={16} />
                           <span className="truncate max-w-[100px]">{fileNames.result}</span>
                         </>
                       ) : (
@@ -461,7 +466,7 @@ const CheckInClass = () => {
                     >
                       {admitUploading ? (
                         <>
-                          <Loader2 className="w-5 h-5 animate-spin flex-shrink-0" />
+                          <ButtonLoader size={16} />
                           <span className="truncate max-w-[100px]">{fileNames.admit}</span>
                         </>
                       ) : (
@@ -543,11 +548,16 @@ const CheckInClass = () => {
 
                 <button
                   onClick={handleFeePayment}
-                  className="w-[539px] ml-[80px] mt-[10px] text-white font-semibold font-['Poppins']  h-11  bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] rounded-[10px] flex  justify-center items-center "
+                  disabled={feePaymentLoading}
+                  className="w-[539px] ml-[80px] mt-[10px] text-white font-semibold font-['Poppins'] h-11 bg-[var(--bg-btn-primary)] hover:bg-[var(--bg-btn-primary-hover)] rounded-[10px] flex justify-center items-center disabled:opacity-70 disabled:cursor-not-allowed"
                 >
-                  <span className="m-[137px]">
-                    Proceed to Pay - {fee.total}$
-                  </span>
+                  {feePaymentLoading ? (
+                    <ButtonLoader size={18} label="Processing..." />
+                  ) : (
+                    <span className="m-[137px]">
+                      Proceed to Pay - {fee.total}$
+                    </span>
+                  )}
                 </button>
               </div>
 
@@ -566,9 +576,7 @@ const CheckInClass = () => {
                   className=" rounded-[10px] w-96 h-11 bg-[#59BE4C] text-white font-semibold py-3 flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {paidLoading ? (
-                    <>
-                      <Loader2 className="w-5 h-5 animate-spin" /> Processing...
-                    </>
+                    <ButtonLoader size={18} label="Processing..." />
                   ) : (
                     "PAID ✓"
                   )}

@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import ADSidemenu from "./ADSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import SelectDropdown from "../components/SelectDropdown";
+import ButtonLoader from "../components/ButtonLoader";
 import { toast } from "react-toastify";
 
 const UpdateStudent = ({ studentID, onClose }) => {
@@ -408,7 +409,11 @@ const UpdateStudent = ({ studentID, onClose }) => {
                 disabled={isLoading}
                 className="w-56 ml-[265px] mr-[12px] h-12 mb-2 p-2 bg-sky-800 rounded-[10px]  outline-[1.50px] outline-offset-[-1.50px] outline-sky-950 inline-flex justify-center items-center gap-2 text-white font-semibold px-6 py-2  hover:bg-sky-700 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isLoading ? "Updating..." : "Update"}
+                {isLoading ? (
+                  <ButtonLoader size={18} label="Updating..." />
+                ) : (
+                  "Update"
+                )}
               </button>
             </div>
           </div>

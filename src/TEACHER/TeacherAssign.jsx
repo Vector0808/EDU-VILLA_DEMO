@@ -9,8 +9,9 @@ import TSidemenu from "./TSidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
 import SelectDropdown from "../components/SelectDropdown";
+import ButtonLoader from "../components/ButtonLoader";
 import { useCardRefresh } from "../hooks/useCardRefresh";
-import { Trash2, Download, ChevronDown, ChevronUp, Search, Loader2 } from "lucide-react";
+import { Trash2, Download, ChevronDown, ChevronUp, Search } from "lucide-react";
 import { toast } from "react-toastify";
 import { FaMicrophone, FaVideo, FaFilePdf, FaTrash } from "react-icons/fa";
 
@@ -56,6 +57,7 @@ const TeacherAssign = () => {
 
   const [assignments, setAssignments] = useState([]);
   const [editingId, setEditingId] = useState(null);
+  const [deletingId, setDeletingId] = useState(null);
 
   const [editText, setEditText] = useState("");
   const [teacher, setteacher] = useState(null);
@@ -132,12 +134,15 @@ const TeacherAssign = () => {
 
   const handleDelete = async (id) => {
     try {
+      setDeletingId(id);
       await API.delete(`/api/teachers/delete/assignment/${id}`);
       toast.success("Assignment deleted!");
       fetchAssignments();
     } catch (error) {
       console.error("Delete error:", error);
       toast.error(error.response?.data?.error || "Failed to delete assignment");
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -443,7 +448,7 @@ const TeacherAssign = () => {
                         >
                           <span className="justify-center flex items-center gap-[8px] text-white text-xl font-semibold font-['Inter'] leading-loose">
                             {uploading && !file ? (
-                              <><Loader2 className="w-5 h-5 animate-spin" /> Submitting...</>
+                              <ButtonLoader size={18} label="Submitting..." />
                             ) : (
                               <>Submit <IoIosCheckmarkCircle /></>
                             )}
@@ -520,7 +525,7 @@ const TeacherAssign = () => {
                           disabled={uploading}
                         >
                           {uploading && file ? (
-                            <><Loader2 className="w-5 h-5 animate-spin" /> Uploading...</>
+                            <ButtonLoader size={18} label="Uploading..." />
                           ) : (
                             <>Upload <img src="/Upload.png" alt="upload" className="w-5 h-5" /></>
                           )}
@@ -593,9 +598,14 @@ const TeacherAssign = () => {
                                         e.stopPropagation();
                                         handleDelete(a.id);
                                       }}
-                                      className="hover:text-red-500 text-[var(--text-primary)]"
+                                      disabled={deletingId === a.id}
+                                      className="hover:text-red-500 text-[var(--text-primary)] disabled:opacity-60 disabled:cursor-not-allowed"
                                     >
-                                      <Trash2 className="w-5 h-5" />
+                                      {deletingId === a.id ? (
+                                        <ButtonLoader size={16} />
+                                      ) : (
+                                        <Trash2 className="w-5 h-5" />
+                                      )}
                                     </button>
 
                                     {/* ⬇️ Expand / Collapse */}
@@ -765,7 +775,7 @@ const TeacherAssign = () => {
                     disabled={uploading}
                   >
                     {uploading && !file ? (
-                      <><Loader2 className="w-4 h-4 animate-spin" /> Submitting...</>
+                      <ButtonLoader size={15} label="Submitting..." />
                     ) : (
                       <>Submit <IoIosCheckmarkCircle /></>
                     )}
@@ -837,7 +847,7 @@ const TeacherAssign = () => {
                     disabled={uploading}
                   >
                     {uploading && file ? (
-                      <><Loader2 className="w-4 h-4 animate-spin" /> Uploading...</>
+                      <ButtonLoader size={15} label="Uploading..." />
                     ) : (
                       <>Upload <img src="/Upload.png" alt="upload" className="w-4 h-4" /></>
                     )}
@@ -905,9 +915,14 @@ const TeacherAssign = () => {
                                   e.stopPropagation();
                                   handleDelete(a.id);
                                 }}
-                                className="hover:text-red-500 text-[var(--text-primary)]"
+                                disabled={deletingId === a.id}
+                                className="hover:text-red-500 text-[var(--text-primary)] disabled:opacity-60 disabled:cursor-not-allowed"
                               >
-                                <Trash2 className="w-4 h-4" />
+                                {deletingId === a.id ? (
+                                  <ButtonLoader size={14} />
+                                ) : (
+                                  <Trash2 className="w-4 h-4" />
+                                )}
                               </button>
                               {expandedId === a.id ? (
                                 <ChevronUp className="text-[var(--text-subtle)] w-4 h-4" />

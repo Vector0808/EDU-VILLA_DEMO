@@ -4,9 +4,9 @@ import TSidemenu from './TSidemenu';
 import ThemeToggle from '../components/ThemeToggle';
 import RefreshButton from '../components/RefreshButton';
 import SelectDropdown from '../components/SelectDropdown';
+import ButtonLoader from '../components/ButtonLoader';
 import { useCardRefresh } from '../hooks/useCardRefresh';
 import { FaPlus, FaLink, FaPaperPlane, FaRegImage } from 'react-icons/fa';
-import { Loader2 } from 'lucide-react';
 import API from '../API/axiosConfig';
 import { toast } from 'react-toastify';
 
@@ -318,7 +318,7 @@ const Teacher = () => {
               <div className="mt-auto pt-2">
                   <button onClick={handleGenerateLiveClass} disabled={isGeneratingLive} className="w-full bg-[var(--bg-tab-slate-active)] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[var(--bg-tab-slate-hover)] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed">
                     {isGeneratingLive ? (
-                      <><Loader2 className="w-4 h-4 animate-spin" /> Generating...</>
+                      <ButtonLoader size={15} label="Generating..." />
                     ) : (
                       <>Generate Link <FaLink className="ml-1" /></>
                     )}
@@ -352,7 +352,7 @@ const Teacher = () => {
               <div className="mt-1">
                  <button onClick={handleRaiseIssue} disabled={isRaisingIssue} className="w-full bg-[var(--bg-tab-slate-active)] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[var(--bg-tab-slate-hover)] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed">
                    {isRaisingIssue ? (
-                     <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</>
+                     <ButtonLoader size={15} label="Sending..." />
                    ) : (
                      <>Send To Admin <FaPaperPlane className="text-sm shadow-sm" /></>
                    )}
@@ -429,7 +429,7 @@ const Teacher = () => {
               <div className="mt-auto pt-2">
                   <button onClick={handleGenerateExamLink} disabled={isGeneratingExam} className="w-full bg-[var(--bg-tab-slate-active)] text-white font-semibold flex items-center justify-center gap-2 py-2.5 rounded hover:bg-[var(--bg-tab-slate-hover)] transition-colors text-[13px] sm:text-sm disabled:opacity-70 disabled:cursor-not-allowed">
                     {isGeneratingExam ? (
-                      <><Loader2 className="w-4 h-4 animate-spin" /> Generating...</>
+                      <ButtonLoader size={15} label="Generating..." />
                     ) : (
                       <>Generate Link <FaLink className="ml-1" /></>
                     )}

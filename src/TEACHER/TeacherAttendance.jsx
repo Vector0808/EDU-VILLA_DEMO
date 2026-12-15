@@ -2,7 +2,8 @@
 /* eslint-disable no-unused-vars */
 import React, { useCallback, useEffect, useState } from "react";
 import API from "../API/axiosConfig";
-import { Check, X, Loader2 } from "lucide-react";
+import { Check, X } from "lucide-react";
+import ButtonLoader from "../components/ButtonLoader";
 import { FaRegCheckCircle } from "react-icons/fa";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import TSidemenu from "./TSidemenu";
@@ -288,7 +289,7 @@ const TeacherAttendance = () => {
               className="h-10 px-4 bg-[var(--bg-btn-primary)] rounded-lg inline-flex items-center gap-2 hover:bg-[var(--bg-btn-primary-hover)] text-white text-lg font-semibold font-['Inter'] disabled:opacity-70 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (
-                <><Loader2 className="w-5 h-5 animate-spin" /> Submitting...</>
+                <ButtonLoader size={18} label="Submitting..." />
               ) : (
                 <>Submit <IoIosCheckmarkCircle /></>
               )}
@@ -420,7 +421,7 @@ const TeacherAttendance = () => {
             className="h-10 px-4 bg-[var(--bg-btn-primary)] rounded-lg flex items-center gap-2 hover:bg-[var(--bg-btn-primary-hover)] text-white text-sm font-semibold font-['Inter'] disabled:opacity-70 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
-              <><Loader2 className="w-4 h-4 animate-spin" /> Submitting...</>
+              <ButtonLoader size={15} label="Submitting..." />
             ) : (
               <>Submit <IoIosCheckmarkCircle /></>
             )}

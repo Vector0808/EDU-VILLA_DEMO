@@ -3,9 +3,9 @@ import Sidemenu from './Sidemenu';
 import ThemeToggle from '../components/ThemeToggle';
 import RefreshButton from '../components/RefreshButton';
 import SelectDropdown from '../components/SelectDropdown';
+import ButtonLoader from '../components/ButtonLoader';
 import { FaPlus, FaPaperPlane, FaRegImage, FaTrophy } from 'react-icons/fa';
 import { toast } from 'react-toastify';
-import { Loader2 } from 'lucide-react';
 import API from '../API/axiosConfig';
 import { Download } from "lucide-react";
 const Students = () => {
@@ -386,7 +386,7 @@ const Students = () => {
                  
                  <button onClick={handleRaiseIssueAdmin} disabled={isSendingAdmin} className="bg-[var(--bg-tab-slate-active)] text-white py-2 rounded text-[12px] flex items-center justify-center gap-2 font-bold hover:bg-[var(--bg-tab-slate-hover)] transition-colors mt-1 disabled:opacity-70 disabled:cursor-not-allowed">
                     {isSendingAdmin ? (
-                      <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</>
+                      <ButtonLoader size={15} label="Sending..." />
                     ) : (
                       <>Send To Admin <FaPaperPlane className="text-[10px]" /></>
                     )}
@@ -415,7 +415,7 @@ const Students = () => {
                  
                  <button onClick={handleRaiseIssueTeacher} disabled={isSendingTeacher} className="bg-[var(--bg-tab-slate-active)] text-white py-2 rounded text-[12px] flex items-center justify-center gap-2 font-bold hover:bg-[var(--bg-tab-slate-hover)] transition-colors mt-1 disabled:opacity-70 disabled:cursor-not-allowed">
                     {isSendingTeacher ? (
-                      <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</>
+                      <ButtonLoader size={15} label="Sending..." />
                     ) : (
                       <>Send To Teacher <FaPaperPlane className="text-[10px]" /></>
                     )}

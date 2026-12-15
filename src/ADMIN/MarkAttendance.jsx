@@ -5,7 +5,7 @@ import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 import API from "../API/axiosConfig";
-import { Loader2 } from "lucide-react";
+import ButtonLoader from "../components/ButtonLoader";
 import { toast } from "react-toastify";
  
 
@@ -236,8 +236,7 @@ const MarkAttendance = () => {
   className={`h-10 px-6 bg-[var(--bg-btn-primary)] rounded-md text-white text-lg font-semibold hover:bg-[var(--bg-btn-primary-hover)] transition flex items-center justify-center gap-2
     ${isSubmitting ? "opacity-70 cursor-not-allowed" : ""}`}
 >
-  {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
-  {isSubmitting ? "Submitting..." : "Submit"}
+  {isSubmitting ? <ButtonLoader size={16} label="Submitting..." /> : "Submit"}
 </button>
 
               </div>
