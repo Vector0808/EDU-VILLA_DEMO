@@ -52,6 +52,7 @@ const Payments2 = lazy(() => import("./Pages/Payments2"));
 const Sidemenu = lazy(() => import("./Pages/Sidemenu"));
 const Students = lazy(() => import("./Pages/Students"));
 const StudentSubmit = lazy(() => import("./Pages/studentSubmit"));
+const StudentCompetition = lazy(() => import("./Pages/Competition"));
 
 function App() {
   const { theme } = useTheme();
@@ -390,6 +391,14 @@ function App() {
           element={
             <ProtectedRoutes allowedRoles={["student"]}>
               <StudentSubmit />
+            </ProtectedRoutes>
+          }
+        />
+        <Route
+          path="/student/competition"
+          element={
+            <ProtectedRoutes allowedRoles={["student"]}>
+              <StudentCompetition />
             </ProtectedRoutes>
           }
         />
