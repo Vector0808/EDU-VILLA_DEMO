@@ -40,6 +40,7 @@ const TeacherSelfat = lazy(() => import("./TEACHER/TeacherSelfat"));
 const Tsidemenu = lazy(() => import("./TEACHER/TSidemenu"));
 const Teacher = lazy(() => import("./TEACHER/Teacher"));
 const Submission = lazy(() => import("./TEACHER/Submission"));
+const TeacherCompetition = lazy(() => import("./TEACHER/Competition"));
 
 // Student routes
 const Academic = lazy(() => import("./Pages/Academic"));
@@ -308,6 +309,14 @@ function App() {
           element={
             <ProtectedRoutes allowedRoles={["staff"]}>
               <Submission />
+            </ProtectedRoutes>
+          }
+        />
+        <Route
+          path="/teacher/competition"
+          element={
+            <ProtectedRoutes allowedRoles={["staff"]}>
+              <TeacherCompetition />
             </ProtectedRoutes>
           }
         />

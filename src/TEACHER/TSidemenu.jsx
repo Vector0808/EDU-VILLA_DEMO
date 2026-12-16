@@ -1,6 +1,6 @@
 /* eslint-disable no-unused-vars */
 import React, { useState } from "react";
-import { FaSignOutAlt } from "react-icons/fa";
+import { FaSignOutAlt, FaTrophy } from "react-icons/fa";
 import { Link, useNavigate, useParams, useLocation } from "react-router-dom";
 
 import Teacher from "../assets/Teacher.png";
@@ -51,6 +51,11 @@ const TSidemenu = () => {
           />
           <NavItem img="/money-transfer-78 1.svg" label="Salary" to="/salary" />
           <NavItem img={<img src="/Bug 2 1.svg" alt="" className=" mr- ml-1.5" />} label="Student Submission" to="/submission" />
+          <NavItem
+            img={<FaTrophy className="h-7 w-7 text-[var(--bg-brand)] mx-1 bg-[var(--bg-card)] p-1 rounded-full" />}
+            label="Competition"
+            to="/teacher/competition"
+          />
         </div>
 
         <div className="space-y-2 p-3">
@@ -83,6 +88,11 @@ const TSidemenu = () => {
           <MobileIcon to="/teacherselfat" img={<img src ="/calendar-55 1.svg" alt=""  className="h-[50px] w-[50px] " />  } label="Self Attendance" />
           <MobileIcon to="/salary" img={<img src ="/money-transfer-78 1.svg" alt=""  className="h-[50px] w-[50px] " />  } label="Salary" />
           <MobileIcon to="/submission" img={<img src ="/Bug 2 1.svg" alt=""  className="h-[50px] w-[50px] " />  } label="Submission" />
+          <MobileIcon
+            to="/teacher/competition"
+            img={<FaTrophy className="w-[24px] h-[24px] text-white mb-1" />}
+            label="Competition"
+          />
         </div>
 
         <div className="flex flex-col gap-3 items-center">
