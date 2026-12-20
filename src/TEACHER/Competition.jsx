@@ -12,33 +12,6 @@ import { useCardRefresh } from "../hooks/useCardRefresh";
 
 const CLASS_OPTIONS = Array.from({ length: 12 }, (_, i) => `Class ${i + 1}`);
 
-const DEFAULT_TASKS = [
-  {
-    id: 1,
-    className: "Class 1",
-    header: "Brush",
-    description: "Brush your teeth atleast 5 minutes.",
-  },
-  {
-    id: 2,
-    className: "Class 1",
-    header: "Tidy up",
-    description: "Put your toys back in their places.",
-  },
-  {
-    id: 3,
-    className: "Class 1",
-    header: "Wash hands",
-    description: "Use soap and water before you eat.",
-  },
-  {
-    id: 4,
-    className: "Class 1",
-    header: "Pack",
-    description: "Pack your school bag for tomorrow.",
-  },
-];
-
 const FALLBACK_STUDENTS = [
   { id: 1, name: "Sakhawat", classLabel: "1 A", mark: 71, percentage: 25, remarkPercentage: 70 },
   { id: 2, name: "Alice Smith", classLabel: "1 A", mark: 84, percentage: 65, remarkPercentage: 84 },
@@ -54,13 +27,14 @@ const Competition = () => {
   });
 
   // Add Tasks state
+  const [taskClasses, setTaskClasses] = useState([]);
   const [taskClass, setTaskClass] = useState("");
   const [taskHeader, setTaskHeader] = useState("");
   const [taskDescription, setTaskDescription] = useState("");
   const [isAddingTask, setIsAddingTask] = useState(false);
 
   // Review Tasks state
-  const [tasks, setTasks] = useState(DEFAULT_TASKS);
+  const [tasks, setTasks] = useState([]);
   const [deletingTaskId, setDeletingTaskId] = useState(null);
 
   // Marking (Behavioral mark) state
@@ -117,9 +91,32 @@ const Competition = () => {
     }
   }, []);
 
-  const refreshTasks = useCallback(async () => {
-    await new Promise((resolve) => setTimeout(resolve, 250));
-    setTasks((prev) => [...prev]);
+  const fetchTaskClasses = useCallback(async () => {
+    try {
+      const res = await API.post("/api/teacher/tasks", {
+        action: "get_classes",
+      });
+      if (res.data?.success && Array.isArray(res.data.classes)) {
+        setTaskClasses(res.data.classes);
+      }
+    } catch (error) {
+      console.error("Error fetching classes:", error);
+      toast.error(error.response?.data?.message || "Unable to fetch classes");
+    }
+  }, []);
+
+  const fetchTasks = useCallback(async () => {
+    try {
+      const res = await API.get("/api/teacher/showtask");
+      if (res.data?.success && Array.isArray(res.data.tasks)) {
+        setTasks(res.data.tasks);
+      } else {
+        setTasks([]);
+      }
+    } catch (error) {
+      console.error("Error fetching tasks:", error);
+      toast.error(error.response?.data?.message || "Unable to fetch tasks");
+    }
   }, []);
 
   const refreshProgress = useCallback(async () => {
@@ -132,13 +129,15 @@ const Competition = () => {
   }, [loadStudentsForClass, progressClass, progressStudentId]);
 
   const { refreshCard, isRefreshing } = useCardRefresh({
-    tasks: refreshTasks,
+    tasks: fetchTasks,
     progress: refreshProgress,
   });
 
   useEffect(() => {
     fetchProfile();
-  }, [fetchProfile]);
+    fetchTaskClasses();
+    fetchTasks();
+  }, [fetchProfile, fetchTaskClasses, fetchTasks]);
 
   useEffect(() => {
     let active = true;
@@ -193,25 +192,34 @@ const Competition = () => {
 
   const handleAddTask = async () => {
     if (!taskClass || !taskHeader.trim() || !taskDescription.trim()) {
-      toast.warning("Please select a class and enter task header and description.");
+      toast.warning("Class, header and description are required");
       return;
     }
 
     setIsAddingTask(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 300));
-      const newTask = {
-        id: Date.now(),
-        className: taskClass,
+      const res = await API.post("/api/teacher/tasks", {
+        action: "add",
+        class_id: Number(taskClass),
         header: taskHeader.trim(),
         description: taskDescription.trim(),
-      };
-      setTasks((prev) => [...prev, newTask]);
-      setTaskHeader("");
-      setTaskDescription("");
-      toast.success("Task added successfully!");
-    } catch {
-      toast.error("Failed to add task.");
+      });
+
+      if (res.data?.success) {
+        if (res.data.task) {
+          setTasks((prev) => [res.data.task, ...prev]);
+        } else {
+          await fetchTasks();
+        }
+        setTaskHeader("");
+        setTaskDescription("");
+        toast.success(res.data.message || "Task added successfully");
+      } else {
+        toast.error(res.data?.message || "Failed to add task.");
+      }
+    } catch (error) {
+      console.error("Add task error:", error);
+      toast.error(error.response?.data?.message || "Failed to add task.");
     } finally {
       setIsAddingTask(false);
     }
@@ -220,9 +228,16 @@ const Competition = () => {
   const handleDeleteTask = async (id) => {
     setDeletingTaskId(id);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 200));
-      setTasks((prev) => prev.filter((t) => t.id !== id));
-      toast.success("Task deleted!");
+      const res = await API.delete(`/api/teacher/deletetasks/${id}`);
+      if (res.data?.success) {
+        setTasks((prev) => prev.filter((t) => t.id !== id));
+        toast.success(res.data.message || "Task deleted successfully");
+      } else {
+        toast.error(res.data?.message || "Unable to delete task");
+      }
+    } catch (error) {
+      console.error("Delete task error:", error);
+      toast.error(error.response?.data?.message || "Unable to delete task");
     } finally {
       setDeletingTaskId(null);
     }
@@ -280,7 +295,7 @@ const Competition = () => {
   };
 
   const visibleTasks = taskClass
-    ? tasks.filter((t) => t.className === taskClass)
+    ? tasks.filter((t) => String(t.class_id) === String(taskClass))
     : tasks;
 
   const radius = 50;
@@ -378,9 +393,9 @@ const Competition = () => {
                   onChange={(e) => setTaskClass(e.target.value)}
                 >
                   <option value="">Select Class</option>
-                  {CLASS_OPTIONS.map((cls) => (
-                    <option key={cls} value={cls}>
-                      {cls}
+                  {taskClasses.map((cls) => (
+                    <option key={cls.id} value={cls.id}>
+                      {cls.name}
                     </option>
                   ))}
                 </SelectDropdown>
