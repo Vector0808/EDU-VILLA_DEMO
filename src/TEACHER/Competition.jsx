@@ -92,18 +92,32 @@ const Competition = () => {
   }, []);
 
   const fetchTaskClasses = useCallback(async () => {
-    try {
-      const res = await API.post("/api/teacher/tasks", {
-        action: "get_classes",
-      });
-      if (res.data?.success && Array.isArray(res.data.classes)) {
-        setTaskClasses(res.data.classes);
-      }
-    } catch (error) {
-      console.error("Error fetching classes:", error);
-      toast.error(error.response?.data?.message || "Unable to fetch classes");
+  try {
+    const res = await API.post("/api/teacher/tasks", {
+      action: "get_classes",
+    });
+
+    console.log("TASK CLASSES RESPONSE:", res.data);
+
+    if (res.data?.success && Array.isArray(res.data.classes)) {
+      setTaskClasses(res.data.classes);
+    } else {
+      setTaskClasses([]);
+      toast.error("No classes found");
     }
-  }, []);
+  } catch (error) {
+    console.error(
+      "FETCH CLASSES ERROR:",
+      error.response?.data || error.message
+    );
+
+    setTaskClasses([]);
+
+    toast.error(
+      error.response?.data?.message || "Unable to fetch classes"
+    );
+  }
+}, []);
 
   const fetchTasks = useCallback(async () => {
     try {
@@ -191,39 +205,51 @@ const Competition = () => {
   }, []);
 
   const handleAddTask = async () => {
-    if (!taskClass || !taskHeader.trim() || !taskDescription.trim()) {
-      toast.warning("Class, header and description are required");
-      return;
-    }
+  if (!taskClass || !taskHeader.trim() || !taskDescription.trim()) {
+    toast.warning("Class, header and description are required");
+    return;
+  }
 
-    setIsAddingTask(true);
-    try {
-      const res = await API.post("/api/teacher/tasks", {
-        action: "add",
-        class_id: Number(taskClass),
-        header: taskHeader.trim(),
-        description: taskDescription.trim(),
-      });
+  setIsAddingTask(true);
 
-      if (res.data?.success) {
-        if (res.data.task) {
-          setTasks((prev) => [res.data.task, ...prev]);
-        } else {
-          await fetchTasks();
-        }
-        setTaskHeader("");
-        setTaskDescription("");
-        toast.success(res.data.message || "Task added successfully");
-      } else {
-        toast.error(res.data?.message || "Failed to add task.");
-      }
-    } catch (error) {
-      console.error("Add task error:", error);
-      toast.error(error.response?.data?.message || "Failed to add task.");
-    } finally {
-      setIsAddingTask(false);
+  try {
+    const payload = {
+      action: "add",
+      classname: taskClass,
+      header: taskHeader.trim(),
+      description: taskDescription.trim(),
+    };
+
+    console.log("ADD TASK PAYLOAD:", payload);
+
+    const res = await API.post("/api/teacher/tasks", payload);
+
+    if (res.data?.success) {
+      setTasks((prev) => [
+        res.data.task,
+        ...prev,
+      ]);
+
+      setTaskHeader("");
+      setTaskDescription("");
+
+      toast.success(res.data.message || "Task added successfully");
+    } else {
+      toast.error(res.data?.message || "Failed to add task");
     }
-  };
+  } catch (error) {
+    console.error(
+      "ADD TASK ERROR:",
+      error.response?.data || error.message
+    );
+
+    toast.error(
+      error.response?.data?.message || "Failed to add task"
+    );
+  } finally {
+    setIsAddingTask(false);
+  }
+};
 
   const handleDeleteTask = async (id) => {
     setDeletingTaskId(id);
@@ -295,8 +321,10 @@ const Competition = () => {
   };
 
   const visibleTasks = taskClass
-    ? tasks.filter((t) => String(t.class_id) === String(taskClass))
-    : tasks;
+  ? tasks.filter(
+      (t) => String(t.classname).trim() === String(taskClass).trim()
+    )
+  : tasks;
 
   const radius = 50;
   const circumference = 2 * Math.PI * radius;
@@ -394,8 +422,8 @@ const Competition = () => {
                 >
                   <option value="">Select Class</option>
                   {taskClasses.map((cls) => (
-                    <option key={cls.id} value={cls.id}>
-                      {cls.name}
+                    <option key={cls} value={cls}>
+                      {cls}
                     </option>
                   ))}
                 </SelectDropdown>
