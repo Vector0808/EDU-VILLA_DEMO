@@ -41,6 +41,7 @@ const Competition = () => {
   const [markingClass, setMarkingClass] = useState("");
   const [markingStudents, setMarkingStudents] = useState(FALLBACK_STUDENTS);
   const [markingStudentId, setMarkingStudentId] = useState("");
+  const [behavioralMark, setBehavioralMark] = useState("");
   const [remarks, setRemarks] = useState("");
   const [isSubmittingMark, setIsSubmittingMark] = useState(false);
 
@@ -52,8 +53,10 @@ const Competition = () => {
     name: "Sakhawat",
     classLabel: "1 A",
     mark: 71,
+    remarks: "",
     percentage: 25,
-    remarkPercentage: 70,
+    completedTasks: 0,
+    totalTasks: 0,
   });
 
   const progressCircleRef = useRef(null);
@@ -133,14 +136,40 @@ const Competition = () => {
     }
   }, []);
 
+  const fetchStudentProgress = useCallback(async (cls, stuId) => {
+    if (!cls || !stuId) return;
+    try {
+      const res = await API.get("/api/teacher/progress", {
+        params: {
+          classname: String(cls).trim(),
+          student_id: Number(stuId),
+        },
+      });
+      if (res.data?.success) {
+        const { student: stuInfo, progress, behavioral_mark } = res.data;
+        setSelectedProgress({
+          name: stuInfo?.name || "Student",
+          classLabel: stuInfo?.classname || cls,
+          mark: behavioral_mark?.mark ?? "N/A",
+          remarks: behavioral_mark?.remarks || "",
+          percentage: progress?.percentage ?? 0,
+          completedTasks: progress?.completed_tasks ?? 0,
+          totalTasks: progress?.total_tasks ?? 0,
+        });
+      }
+    } catch (error) {
+      console.error("Error fetching progress:", error);
+      toast.error(error.response?.data?.message || "Unable to fetch student progress");
+    }
+  }, []);
+
   const refreshProgress = useCallback(async () => {
     const list = await loadStudentsForClass(progressClass);
     setProgressStudents(list);
-    if (progressStudentId) {
-      const found = list.find((s) => String(s.id) === String(progressStudentId));
-      if (found) setSelectedProgress(found);
+    if (progressClass && progressStudentId) {
+      await fetchStudentProgress(progressClass, progressStudentId);
     }
-  }, [loadStudentsForClass, progressClass, progressStudentId]);
+  }, [loadStudentsForClass, progressClass, progressStudentId, fetchStudentProgress]);
 
   const { refreshCard, isRefreshing } = useCardRefresh({
     tasks: fetchTasks,
@@ -270,38 +299,55 @@ const Competition = () => {
   };
 
   const handleSubmitBehavioralMark = async () => {
-    if (!markingClass || !markingStudentId || !remarks.trim()) {
-      toast.warning("Please select class, student, and enter remarks.");
+    if (!markingClass || !markingStudentId) {
+      toast.warning("Please select class and student.");
+      return;
+    }
+
+    const numericMark = Number(behavioralMark);
+    if (
+      behavioralMark === "" ||
+      Number.isNaN(numericMark) ||
+      numericMark < 0 ||
+      numericMark > 100
+    ) {
+      toast.warning("Mark must be between 0 and 100.");
       return;
     }
 
     setIsSubmittingMark(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 300));
-      const numericRemark = Number(remarks);
-      const stu = markingStudents.find((s) => String(s.id) === String(markingStudentId));
+      const res = await API.post("/api/teacher/behavior-mark", {
+        student_id: Number(markingStudentId),
+        classname: String(markingClass).trim(),
+        mark: numericMark,
+        remarks: remarks.trim(),
+      });
 
-      if (stu) {
-        const updatedProgress = {
-          name: stu.name,
-          classLabel: markingClass
-            ? `${markingClass.replace("Class ", "")} A`
-            : stu.classLabel,
-          mark: Number.isFinite(numericRemark) ? numericRemark : stu.mark,
-          percentage: Number.isFinite(numericRemark)
-            ? Math.max(0, Math.min(100, numericRemark))
-            : stu.percentage,
-          remarkPercentage: Number.isFinite(numericRemark)
-            ? Math.max(0, Math.min(100, numericRemark))
-            : stu.remarkPercentage,
-        };
-        setSelectedProgress(updatedProgress);
+      if (res.data?.success) {
+        toast.success(
+          res.data.message || "Behavioral mark submitted successfully"
+        );
+        setBehavioralMark("");
+        setRemarks("");
+
+        if (
+          String(progressClass).trim() === String(markingClass).trim() &&
+          String(progressStudentId) === String(markingStudentId)
+        ) {
+          await fetchStudentProgress(progressClass, progressStudentId);
+        }
+      } else {
+        toast.error(res.data?.message || "Failed to submit behavioral mark.");
       }
-
-      setRemarks("");
-      toast.success("Behavioral mark saved!");
-    } catch {
-      toast.error("Failed to submit behavioral mark.");
+    } catch (error) {
+      console.error(
+        "BEHAVIOR MARK ERROR:",
+        error.response?.data || error.message
+      );
+      toast.error(
+        error.response?.data?.message || "Failed to submit behavioral mark."
+      );
     } finally {
       setIsSubmittingMark(false);
     }
@@ -309,16 +355,12 @@ const Competition = () => {
 
   const handleProgressStudentChange = (studentId) => {
     setProgressStudentId(studentId);
-    const found = progressStudents.find((s) => String(s.id) === String(studentId));
-    if (found) {
-      setSelectedProgress({
-        ...found,
-        classLabel: progressClass
-          ? `${progressClass.replace("Class ", "")} A`
-          : found.classLabel,
-      });
+    if (progressClass && studentId) {
+      fetchStudentProgress(progressClass, studentId);
     }
   };
+
+  const availableClasses = taskClasses.length > 0 ? taskClasses : CLASS_OPTIONS;
 
   const visibleTasks = taskClass
   ? tasks.filter(
@@ -534,7 +576,7 @@ const Competition = () => {
                   }}
                 >
                   <option value="">Select Class</option>
-                  {CLASS_OPTIONS.map((cls) => (
+                  {availableClasses.map((cls) => (
                     <option key={cls} value={cls}>
                       {cls}
                     </option>
@@ -555,7 +597,17 @@ const Competition = () => {
                   ))}
                 </SelectDropdown>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="0.5"
+                    placeholder="Mark (0-100)"
+                    value={behavioralMark}
+                    onChange={(e) => setBehavioralMark(e.target.value)}
+                    className="h-10 px-3 w-32 rounded-[10px] border border-[var(--border-brand)] bg-[var(--bg-input)] text-[var(--text-primary)] font-semibold text-sm text-center placeholder:text-[var(--placeholder-input)] outline-none focus:ring-2 focus:ring-[var(--border-brand)]/20"
+                  />
                   <input
                     type="text"
                     placeholder="Remarks"
@@ -607,7 +659,7 @@ const Competition = () => {
                     }}
                   >
                     <option value="">Select Class</option>
-                    {CLASS_OPTIONS.map((cls) => (
+                    {availableClasses.map((cls) => (
                       <option key={cls} value={cls}>
                         {cls}
                       </option>
@@ -663,7 +715,16 @@ const Competition = () => {
                   <p>Name: {selectedProgress.name}</p>
                   <p>Class: {selectedProgress.classLabel}</p>
                   <p>Mark: {selectedProgress.mark}</p>
-                  <p>Percentage: {selectedProgress.remarkPercentage}%</p>
+                  <p>Percentage: {selectedProgress.percentage}%</p>
+                  {selectedProgress.totalTasks > 0 && (
+                    <p>
+                      Tasks Completed: {selectedProgress.completedTasks}/
+                      {selectedProgress.totalTasks}
+                    </p>
+                  )}
+                  {selectedProgress.remarks && (
+                    <p>Remarks: {selectedProgress.remarks}</p>
+                  )}
                 </div>
               </div>
 
