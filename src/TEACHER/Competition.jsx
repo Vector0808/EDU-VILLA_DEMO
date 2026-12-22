@@ -41,7 +41,6 @@ const Competition = () => {
   const [markingClass, setMarkingClass] = useState("");
   const [markingStudents, setMarkingStudents] = useState(FALLBACK_STUDENTS);
   const [markingStudentId, setMarkingStudentId] = useState("");
-  const [behavioralMark, setBehavioralMark] = useState("");
   const [remarks, setRemarks] = useState("");
   const [isSubmittingMark, setIsSubmittingMark] = useState(false);
 
@@ -304,14 +303,14 @@ const Competition = () => {
       return;
     }
 
-    const numericMark = Number(behavioralMark);
+    const numericMark = Number(remarks.trim());
     if (
-      behavioralMark === "" ||
+      !remarks.trim() ||
       Number.isNaN(numericMark) ||
       numericMark < 0 ||
       numericMark > 100
     ) {
-      toast.warning("Mark must be between 0 and 100.");
+      toast.warning("Remarks (mark) must be between 0 and 100.");
       return;
     }
 
@@ -328,7 +327,6 @@ const Competition = () => {
         toast.success(
           res.data.message || "Behavioral mark submitted successfully"
         );
-        setBehavioralMark("");
         setRemarks("");
 
         if (
@@ -597,17 +595,7 @@ const Competition = () => {
                   ))}
                 </SelectDropdown>
 
-                <div className="flex flex-wrap items-center gap-3">
-                  <input
-                    type="number"
-                    min="0"
-                    max="100"
-                    step="0.5"
-                    placeholder="Mark (0-100)"
-                    value={behavioralMark}
-                    onChange={(e) => setBehavioralMark(e.target.value)}
-                    className="h-10 px-3 w-32 rounded-[10px] border border-[var(--border-brand)] bg-[var(--bg-input)] text-[var(--text-primary)] font-semibold text-sm text-center placeholder:text-[var(--placeholder-input)] outline-none focus:ring-2 focus:ring-[var(--border-brand)]/20"
-                  />
+                <div className="flex items-center gap-3">
                   <input
                     type="text"
                     placeholder="Remarks"
