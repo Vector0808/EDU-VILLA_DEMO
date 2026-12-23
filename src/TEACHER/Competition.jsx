@@ -702,7 +702,7 @@ const Competition = () => {
                 <div className="space-y-1 text-sm sm:text-base font-bold text-[var(--text-primary)]">
                   <p>Name: {selectedProgress.name}</p>
                   <p>Class: {selectedProgress.classLabel}</p>
-                  <p>Remarks: {selectedProgress.remarks || "No remarks available"}</p>
+                  
                   <p>Percentage: {selectedProgress.percentage}%</p>
                   {selectedProgress.totalTasks > 0 && (
                     <p>
