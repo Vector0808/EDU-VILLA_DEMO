@@ -82,14 +82,16 @@ const Competition = () => {
         params: { date: dateStr },
       });
       if (res.data?.success) {
-        setTasks(Array.isArray(res.data.tasks) ? res.data.tasks : []);
-        setGoalPercentage(
-          typeof res.data.percentage === "number" ? res.data.percentage : 0
-        );
-      } else {
-        setTasks([]);
-        setGoalPercentage(0);
-      }
+  console.log("TASKS:", res.data.tasks);
+
+  setTasks(
+    Array.isArray(res.data.tasks) ? res.data.tasks : []
+  );
+
+  setGoalPercentage(
+    Number(res.data.percentage || 0)
+  );
+}
     } catch (err) {
       console.error("DAILY PERFORMANCE ERROR:", err.response?.data || err.message);
       toast.error(
@@ -115,9 +117,9 @@ const Competition = () => {
     fetchStudentHeader();
   }, [fetchStudentHeader]);
 
-  useEffect(() => {
-    fetchDailyPerformance(selectedDateISO);
-  }, [fetchDailyPerformance, selectedDateISO]);
+ useEffect(() => {
+  fetchDailyPerformance(selectedDateISO);
+}, [selectedDateISO, fetchDailyPerformance]);
 
   // Smooth GSAP entrance animation for cards & task items
   useEffect(() => {
