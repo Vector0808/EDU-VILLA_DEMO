@@ -51,7 +51,7 @@ const Competition = () => {
   const [selectedProgress, setSelectedProgress] = useState({
     name: "Sakhawat",
     classLabel: "1 A",
-    mark: 71,
+    
     remarks: "",
     percentage: 25,
     completedTasks: 0,
@@ -82,7 +82,7 @@ const Competition = () => {
           id: s.id,
           name: s.name || s.fullName || `Student ${s.id}`,
           classLabel: `${clsName.replace("Class ", "")} ${s.section || "A"}`,
-          mark: s.mark ?? 75,
+         
           percentage: s.progress ?? 50,
           remarkPercentage: s.percentage ?? 75,
         }));
@@ -145,12 +145,12 @@ const Competition = () => {
         },
       });
       if (res.data?.success) {
-        const { student: stuInfo, progress, behavioral_mark } = res.data;
+        const { student: stuInfo, progress, behavioral_remarks } = res.data;
         setSelectedProgress({
           name: stuInfo?.name || "Student",
           classLabel: stuInfo?.classname || cls,
-          mark: behavioral_mark?.mark ?? "N/A",
-          remarks: behavioral_mark?.remarks || "",
+          
+          remarks: behavioral_remarks?.remarks || "",
           percentage: progress?.percentage ?? 0,
           completedTasks: progress?.completed_tasks ?? 0,
           totalTasks: progress?.total_tasks ?? 0,
@@ -303,14 +303,14 @@ const Competition = () => {
       return;
     }
 
-    const numericMark = Number(remarks.trim());
+    //const numericMark = Number(remarks.trim());
     if (
-      !remarks.trim() ||
-      Number.isNaN(numericMark) ||
-      numericMark < 0 ||
-      numericMark > 100
+      !remarks.trim() 
+      //Number.isNaN(numericMark) ||
+      //numericMark < 0 ||
+      //numericMark > 100
     ) {
-      toast.warning("Remarks (mark) must be between 0 and 100.");
+      toast.warning("Please enter remarks.");
       return;
     }
 
@@ -319,7 +319,7 @@ const Competition = () => {
       const res = await API.post("/api/teacher/behavior-mark", {
         student_id: Number(markingStudentId),
         classname: String(markingClass).trim(),
-        mark: numericMark,
+        
         remarks: remarks.trim(),
       });
 
@@ -702,7 +702,7 @@ const Competition = () => {
                 <div className="space-y-1 text-sm sm:text-base font-bold text-[var(--text-primary)]">
                   <p>Name: {selectedProgress.name}</p>
                   <p>Class: {selectedProgress.classLabel}</p>
-                  <p>Mark: {selectedProgress.mark}</p>
+                  <p>Remarks: {selectedProgress.remarks || "No remarks available"}</p>
                   <p>Percentage: {selectedProgress.percentage}%</p>
                   {selectedProgress.totalTasks > 0 && (
                     <p>
