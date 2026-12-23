@@ -6,54 +6,23 @@ import API from "../API/axiosConfig";
 import Sidemenu from "./Sidemenu";
 import ThemeToggle from "../components/ThemeToggle";
 import RefreshButton from "../components/RefreshButton";
+import ActionButtonLoader from "../components/ActionButtonLoader";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 
 const DAY_NAMES = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
-
-const INITIAL_TASKS = [
-  {
-    id: 1,
-    header: "Brush",
-    description: "Brush your teeth atleast 5 minutes",
-    completed: false,
-  },
-  {
-    id: 2,
-    header: "Bath",
-    description: "Take a cold shower",
-    completed: false,
-  },
-  {
-    id: 3,
-    header: "Breakfast",
-    description: "Prepare your meal and eat it",
-    completed: false,
-  },
-  {
-    id: 4,
-    header: "Hair",
-    description: "Brush your hair properly",
-    completed: false,
-  },
-  {
-    id: 5,
-    header: "Dress",
-    description: "Get dressed well",
-    completed: false,
-  },
-  {
-    id: 6,
-    header: "School",
-    description: "Reach school at earliest",
-    completed: false,
-  },
-];
 
 const formatDateDDMMYYYY = (dateObj) => {
   const dd = String(dateObj.getDate()).padStart(2, "0");
   const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
   const yyyy = dateObj.getFullYear();
   return `${dd}-${mm}-${yyyy}`;
+};
+
+const formatDateYYYYMMDD = (dateObj) => {
+  const dd = String(dateObj.getDate()).padStart(2, "0");
+  const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+  const yyyy = dateObj.getFullYear();
+  return `${yyyy}-${mm}-${dd}`;
 };
 
 const getWeekDays = (anchorDate) => {
@@ -81,11 +50,18 @@ const Competition = () => {
   });
 
   const [selectedDate, setSelectedDate] = useState(() => new Date());
-  const [tasks, setTasks] = useState(INITIAL_TASKS);
+  const [tasks, setTasks] = useState([]);
+  const [goalPercentage, setGoalPercentage] = useState(0);
+  const [togglingTaskId, setTogglingTaskId] = useState(null);
 
   const pageScopeRef = useRef(null);
   const goalCircleRef = useRef(null);
   const taskBtnRefs = useRef({});
+
+  const selectedDateISO = useMemo(
+    () => formatDateYYYYMMDD(selectedDate),
+    [selectedDate]
+  );
 
   const fetchStudentHeader = useCallback(async () => {
     try {
@@ -100,10 +76,36 @@ const Competition = () => {
     }
   }, []);
 
+  const fetchDailyPerformance = useCallback(async (dateStr) => {
+    try {
+      const res = await API.get("/api/student/daily-performance", {
+        params: { date: dateStr },
+      });
+      if (res.data?.success) {
+        setTasks(Array.isArray(res.data.tasks) ? res.data.tasks : []);
+        setGoalPercentage(
+          typeof res.data.percentage === "number" ? res.data.percentage : 0
+        );
+      } else {
+        setTasks([]);
+        setGoalPercentage(0);
+      }
+    } catch (err) {
+      console.error("DAILY PERFORMANCE ERROR:", err.response?.data || err.message);
+      toast.error(
+        err.response?.data?.message || "Unable to fetch daily performance"
+      );
+      setTasks([]);
+      setGoalPercentage(0);
+    }
+  }, []);
+
   const refreshGoalAndTasks = useCallback(async () => {
-    await fetchStudentHeader();
-    setTasks((prev) => [...prev]);
-  }, [fetchStudentHeader]);
+    await Promise.all([
+      fetchStudentHeader(),
+      fetchDailyPerformance(selectedDateISO),
+    ]);
+  }, [fetchStudentHeader, fetchDailyPerformance, selectedDateISO]);
 
   const { refreshCard, isRefreshing } = useCardRefresh({
     dailyGoal: refreshGoalAndTasks,
@@ -112,6 +114,10 @@ const Competition = () => {
   useEffect(() => {
     fetchStudentHeader();
   }, [fetchStudentHeader]);
+
+  useEffect(() => {
+    fetchDailyPerformance(selectedDateISO);
+  }, [fetchDailyPerformance, selectedDateISO]);
 
   // Smooth GSAP entrance animation for cards & task items
   useEffect(() => {
@@ -130,12 +136,6 @@ const Competition = () => {
   }, []);
 
   const weekDays = useMemo(() => getWeekDays(selectedDate), [selectedDate]);
-
-  const goalPercentage = useMemo(() => {
-    if (tasks.length === 0) return 0;
-    const completedCount = tasks.filter((t) => t.completed).length;
-    return Math.round((completedCount / tasks.length) * 100);
-  }, [tasks]);
 
   // Smooth GSAP ring progress update
   useEffect(() => {
@@ -160,45 +160,70 @@ const Competition = () => {
     });
   };
 
-  const handleToggleTask = (taskId) => {
+  const handleToggleTask = async (taskId) => {
+    if (togglingTaskId === taskId) return;
     const current = tasks.find((t) => t.id === taskId);
-    const nextCompleted = !current?.completed;
 
-    setTasks((prev) =>
-      prev.map((t) =>
-        t.id === taskId ? { ...t, completed: nextCompleted } : t
-      )
-    );
+    setTogglingTaskId(taskId);
+    try {
+      const res = await API.post(
+        `/api/student/daily-performance/${taskId}/complete`,
+        { date: selectedDateISO }
+      );
 
-    const btnEl = taskBtnRefs.current[taskId];
-    if (btnEl) {
-      const iconEl = btnEl.querySelector(".gsap-task-check-icon");
-      const tl = gsap.timeline();
-      if (nextCompleted) {
-        tl.fromTo(
-          btnEl,
-          { scale: 0.85 },
-          { scale: 1.15, duration: 0.18, ease: "power2.out" }
-        ).to(btnEl, { scale: 1, duration: 0.25, ease: "back.out(2.2)" });
+      if (res.data?.success) {
+        const nextCompleted = Boolean(res.data.is_completed);
 
-        if (iconEl) {
-          gsap.fromTo(
-            iconEl,
-            { rotate: -25, scale: 0.7 },
-            { rotate: 0, scale: 1, duration: 0.35, ease: "back.out(2.4)" }
-          );
+        setTasks((prev) =>
+          prev.map((t) =>
+            t.id === taskId ? { ...t, is_completed: nextCompleted } : t
+          )
+        );
+
+        if (typeof res.data.percentage === "number") {
+          setGoalPercentage(res.data.percentage);
+        }
+
+        const btnEl = taskBtnRefs.current[taskId];
+        if (btnEl) {
+          const iconEl = btnEl.querySelector(".gsap-task-check-icon");
+          const tl = gsap.timeline();
+          if (nextCompleted) {
+            tl.fromTo(
+              btnEl,
+              { scale: 0.85 },
+              { scale: 1.15, duration: 0.18, ease: "power2.out" }
+            ).to(btnEl, { scale: 1, duration: 0.25, ease: "back.out(2.2)" });
+
+            if (iconEl) {
+              gsap.fromTo(
+                iconEl,
+                { rotate: -25, scale: 0.7 },
+                { rotate: 0, scale: 1, duration: 0.35, ease: "back.out(2.4)" }
+              );
+            }
+          } else {
+            tl.fromTo(
+              btnEl,
+              { scale: 0.92 },
+              { scale: 1, duration: 0.22, ease: "power2.out" }
+            );
+          }
+        }
+
+        if (nextCompleted && current) {
+          toast.success(`${current.header} completed!`);
+        } else {
+          toast.info(res.data.message || "Task status updated");
         }
       } else {
-        tl.fromTo(
-          btnEl,
-          { scale: 0.92 },
-          { scale: 1, duration: 0.22, ease: "power2.out" }
-        );
+        toast.error(res.data?.message || "Unable to update task");
       }
-    }
-
-    if (nextCompleted && current) {
-      toast.success(`${current.header} completed!`);
+    } catch (err) {
+      console.error("TOGGLE TASK ERROR:", err.response?.data || err.message);
+      toast.error(err.response?.data?.message || "Unable to update task");
+    } finally {
+      setTogglingTaskId(null);
     }
   };
 
@@ -350,52 +375,63 @@ const Competition = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* LEFT COLUMN: Task List */}
             <div className="lg:col-span-7 space-y-3">
-              {tasks.map((task, idx) => (
-                <div
-                  key={task.id}
-                  className="gsap-student-daily flex items-center gap-3"
-                >
-                  <span className="font-bold text-base sm:text-lg text-[var(--text-primary)] w-7 shrink-0">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
+              {tasks.length > 0 ? (
+                tasks.map((task, idx) => (
+                  <div
+                    key={task.id}
+                    className="gsap-student-daily flex items-center gap-3"
+                  >
+                    <span className="font-bold text-base sm:text-lg text-[var(--text-primary)] w-7 shrink-0">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
 
-                  <div className="flex-1 flex items-center justify-between gap-4 bg-[var(--bg-card)] border border-[var(--border-card-subtle)] border-l-4 border-l-[var(--border-brand)] rounded-lg px-4 py-3 shadow-[var(--shadow-card)]">
-                    <div className="min-w-0">
-                      <p className="text-sm font-bold text-[var(--text-primary)] truncate">
-                        {task.header}
-                      </p>
-                      <p className="text-xs text-[var(--text-subtle)] truncate">
-                        {task.description}
-                      </p>
+                    <div className="flex-1 flex items-center justify-between gap-4 bg-[var(--bg-card)] border border-[var(--border-card-subtle)] border-l-4 border-l-[var(--border-brand)] rounded-lg px-4 py-3 shadow-[var(--shadow-card)]">
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-[var(--text-primary)] truncate">
+                          {task.header}
+                        </p>
+                        <p className="text-xs text-[var(--text-subtle)] truncate">
+                          {task.description}
+                        </p>
+                      </div>
+
+                      {/* Single Task Completion Button: Grey by default -> Animates & turns Blue when completed */}
+                      <button
+                        ref={(el) => {
+                          taskBtnRefs.current[task.id] = el;
+                        }}
+                        type="button"
+                        onClick={() => handleToggleTask(task.id)}
+                        disabled={togglingTaskId === task.id}
+                        aria-pressed={Boolean(task.is_completed)}
+                        aria-label={
+                          task.is_completed
+                            ? `${task.header} completed`
+                            : `Mark ${task.header} as completed`
+                        }
+                        className={`w-10 h-10 rounded-[10px] inline-flex items-center justify-center shrink-0 cursor-pointer transition-colors duration-300 disabled:opacity-70 disabled:cursor-not-allowed ${
+                          task.is_completed
+                            ? "bg-[var(--bg-btn-blue)] hover:bg-[var(--bg-btn-blue-hover)] text-white shadow-sm"
+                            : "bg-[var(--bg-btn-disabled)] text-[var(--text-btn-disabled)] hover:opacity-90"
+                        }`}
+                      >
+                        {togglingTaskId === task.id ? (
+                          <ActionButtonLoader variant="attendance" compact />
+                        ) : (
+                          <CheckCircle2
+                            size={20}
+                            className="gsap-task-check-icon"
+                          />
+                        )}
+                      </button>
                     </div>
-
-                    {/* Single Task Completion Button: Grey by default -> Animates & turns Blue when completed */}
-                    <button
-                      ref={(el) => {
-                        taskBtnRefs.current[task.id] = el;
-                      }}
-                      type="button"
-                      onClick={() => handleToggleTask(task.id)}
-                      aria-pressed={task.completed}
-                      aria-label={
-                        task.completed
-                          ? `${task.header} completed`
-                          : `Mark ${task.header} as completed`
-                      }
-                      className={`w-10 h-10 rounded-[10px] inline-flex items-center justify-center shrink-0 cursor-pointer transition-colors duration-300 ${
-                        task.completed
-                          ? "bg-[var(--bg-btn-blue)] hover:bg-[var(--bg-btn-blue-hover)] text-white shadow-sm"
-                          : "bg-[var(--bg-btn-disabled)] text-[var(--text-btn-disabled)] hover:opacity-90"
-                      }`}
-                    >
-                      <CheckCircle2
-                        size={20}
-                        className="gsap-task-check-icon"
-                      />
-                    </button>
                   </div>
+                ))
+              ) : (
+                <div className="bg-[var(--bg-card)] border border-[var(--border-card-subtle)] rounded-xl p-6 text-center text-sm text-[var(--text-faint)] shadow-[var(--shadow-card)]">
+                  No tasks found for {formatDateDDMMYYYY(selectedDate)}.
                 </div>
-              ))}
+              )}
             </div>
 
             {/* RIGHT COLUMN: Goal + Productivity & Hustle Card */}
