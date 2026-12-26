@@ -10,133 +10,102 @@ import SelectDropdown from "../components/SelectDropdown";
 import ActionButtonLoader from "../components/ActionButtonLoader";
 import { useCardRefresh } from "../hooks/useCardRefresh";
 
-const CLASS_TABS = ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5"];
-const CLASS_OPTIONS = Array.from({ length: 12 }, (_, i) => `Class ${i + 1}`);
-
-const DEFAULT_TASKS_BY_CLASS = {
-  "Class 1": [
-    {
-      id: 1,
-      header: "Brush",
-      description: "Brush your teeth atleast 5 minutes.",
-    },
-    {
-      id: 2,
-      header: "Tidy up",
-      description: "Put your toys back in their places.",
-    },
-    {
-      id: 3,
-      header: "Wash hands",
-      description: "Use soap and water before you eat.",
-    },
-    {
-      id: 4,
-      header: "Pack",
-      description: "Pack your school bag for tomorrow.",
-    },
-  ],
-  "Class 2": [
-    {
-      id: 201,
-      header: "Read 15 mins",
-      description: "Read your favorite storybook chapter aloud.",
-    },
-    {
-      id: 202,
-      header: "Organize desk",
-      description: "Arrange notebooks and stationery neatly.",
-    },
-  ],
-  "Class 3": [
-    {
-      id: 301,
-      header: "Math practice",
-      description: "Solve 5 multiplication exercises.",
-    },
-  ],
-  "Class 4": [
-    {
-      id: 401,
-      header: "Science journal",
-      description: "Write 3 observations about plants around home.",
-    },
-  ],
-  "Class 5": [
-    {
-      id: 501,
-      header: "Vocabulary",
-      description: "Learn 5 new English words and use them in sentences.",
-    },
-  ],
-};
-
-const FALLBACK_STUDENTS = [
-  { id: 1, name: "Sakhawat", classLabel: "1 A", mark: 71, percentage: 25, remarkPercentage: 70 },
-  { id: 2, name: "Alice Smith", classLabel: "1 A", mark: 84, percentage: 65, remarkPercentage: 84 },
-  { id: 3, name: "Bob Johnson", classLabel: "1 A", mark: 78, percentage: 50, remarkPercentage: 78 },
-];
-
-const Competition = () => {
+const DailyTask = () => {
   const admininfo = JSON.parse(localStorage.getItem("adminInfo")) || {
     name: "ADMIN USER",
     email: "admin@example.com",
   };
 
-  const [activeClassTab, setActiveClassTab] = useState("Class 1");
-  const [tasksByClass, setTasksByClass] = useState(DEFAULT_TASKS_BY_CLASS);
+  const [classes, setClasses] = useState([]);
+  const [activeClassTab, setActiveClassTab] = useState("");
+  const [tasks, setTasks] = useState([]);
   const [deletingTaskId, setDeletingTaskId] = useState(null);
 
   const [progressClass, setProgressClass] = useState("");
-  const [progressStudents, setProgressStudents] = useState(FALLBACK_STUDENTS);
+  const [progressStudents, setProgressStudents] = useState([]);
   const [progressStudentId, setProgressStudentId] = useState("");
-  const [selectedProgress, setSelectedProgress] = useState({
-    name: "Sakhawat",
-    classLabel: "1 A",
-    mark: 71,
-    percentage: 25,
-    remarkPercentage: 70,
-  });
+  const [selectedProgress, setSelectedProgress] = useState(null);
 
   const progressCircleRef = useRef(null);
   const pageScopeRef = useRef(null);
 
-  const loadStudentsForClass = useCallback(async (clsName) => {
-    if (!clsName) return FALLBACK_STUDENTS;
+  const fetchTasks = useCallback(async (classnameParam = "") => {
     try {
-      const res = await API.get(
-        `/api/admin/class/${encodeURIComponent(clsName)}/section/A/students`
-      );
-      const list = Array.isArray(res.data) ? res.data : res.data?.students;
-      if (Array.isArray(list) && list.length > 0) {
-        return list.map((s) => ({
-          id: s.id,
-          name: s.name || s.fullName || `Student ${s.id}`,
-          classLabel: `${clsName.replace("Class ", "")} ${s.section || "A"}`,
-          mark: s.mark ?? 75,
-          percentage: s.progress ?? 50,
-          remarkPercentage: s.percentage ?? 75,
-        }));
+      const params = {};
+      if (classnameParam) params.classname = classnameParam;
+
+      const res = await API.get("/api/admin/daily-task/tasks", { params });
+      if (res.data?.success) {
+        const fetchedClasses = Array.isArray(res.data.classes)
+          ? res.data.classes
+          : [];
+        const fetchedTasks = Array.isArray(res.data.tasks) ? res.data.tasks : [];
+
+        setClasses(fetchedClasses);
+        setTasks(fetchedTasks);
+        setActiveClassTab((prev) => {
+          if (classnameParam && fetchedClasses.includes(classnameParam)) {
+            return classnameParam;
+          }
+          if (prev && fetchedClasses.includes(prev)) return prev;
+          return fetchedClasses[0] || "";
+        });
       }
-      return FALLBACK_STUDENTS;
-    } catch {
-      return FALLBACK_STUDENTS;
+    } catch (error) {
+      console.error("Error fetching tasks:", error);
+      toast.error(error.response?.data?.message || "Unable to fetch tasks");
     }
   }, []);
 
-  const refreshTasks = useCallback(async () => {
-    await new Promise((resolve) => setTimeout(resolve, 250));
-    setTasksByClass((prev) => ({ ...prev }));
+  const fetchProgress = useCallback(async (cls, stuId = "") => {
+    if (!cls) {
+      setProgressStudents([]);
+      setSelectedProgress(null);
+      return;
+    }
+
+    try {
+      const params = { classname: cls };
+      if (stuId) params.student_id = Number(stuId);
+
+      const res = await API.get("/api/admin/daily-task/progress", { params });
+      if (res.data?.success) {
+        setProgressStudents(
+          Array.isArray(res.data.students) ? res.data.students : []
+        );
+        const progressData = res.data.progress;
+        if (progressData) {
+          setSelectedProgress({
+            name: progressData.student?.name || "Unknown",
+            classLabel: progressData.student?.classname || cls,
+            mark: progressData.mark ?? 0,
+            percentage: progressData.percentage ?? 0,
+            completedTasks: progressData.completed_tasks ?? 0,
+            totalTasks: progressData.total_tasks ?? 0,
+            pendingTasks: progressData.pending_tasks ?? 0,
+          });
+        } else {
+          setSelectedProgress(null);
+        }
+      }
+    } catch (error) {
+      console.error("Error fetching progress:", error);
+      toast.error(
+        error.response?.data?.message || "Unable to fetch student progress"
+      );
+      setSelectedProgress(null);
+    }
   }, []);
 
-  const refreshProgress = useCallback(async () => {
-    const list = await loadStudentsForClass(progressClass);
-    setProgressStudents(list);
-    if (progressStudentId) {
-      const found = list.find((s) => String(s.id) === String(progressStudentId));
-      if (found) setSelectedProgress(found);
-    }
-  }, [loadStudentsForClass, progressClass, progressStudentId]);
+  const refreshTasks = useCallback(
+    () => fetchTasks(activeClassTab),
+    [fetchTasks, activeClassTab]
+  );
+
+  const refreshProgress = useCallback(
+    () => fetchProgress(progressClass, progressStudentId),
+    [fetchProgress, progressClass, progressStudentId]
+  );
 
   const { refreshCard, isRefreshing } = useCardRefresh({
     tasks: refreshTasks,
@@ -144,14 +113,8 @@ const Competition = () => {
   });
 
   useEffect(() => {
-    let active = true;
-    loadStudentsForClass(progressClass).then((list) => {
-      if (active) setProgressStudents(list);
-    });
-    return () => {
-      active = false;
-    };
-  }, [progressClass, loadStudentsForClass]);
+    fetchTasks();
+  }, [fetchTasks]);
 
   // Smooth GSAP circular progress ring animation
   useEffect(() => {
@@ -159,7 +122,10 @@ const Competition = () => {
     if (!circle) return;
     const radius = 50;
     const circumference = 2 * Math.PI * radius;
-    const pct = Math.max(0, Math.min(100, Number(selectedProgress.percentage) || 0));
+    const pct = Math.max(
+      0,
+      Math.min(100, Number(selectedProgress?.percentage) || 0)
+    );
     const targetOffset = circumference - (pct / 100) * circumference;
 
     gsap.to(circle, {
@@ -167,7 +133,7 @@ const Competition = () => {
       duration: 0.75,
       ease: "power2.out",
     });
-  }, [selectedProgress.percentage]);
+  }, [selectedProgress]);
 
   // Smooth GSAP card entrance animation
   useEffect(() => {
@@ -184,34 +150,48 @@ const Competition = () => {
     return () => ctx.revert();
   }, []);
 
+  const handleSelectClassTab = (cls) => {
+    setActiveClassTab(cls);
+    fetchTasks(cls);
+  };
+
   const handleDeleteTask = async (taskId) => {
     setDeletingTaskId(taskId);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 200));
-      setTasksByClass((prev) => ({
-        ...prev,
-        [activeClassTab]: (prev[activeClassTab] || []).filter((t) => t.id !== taskId),
-      }));
-      toast.success("Task deleted!");
+      const res = await API.delete(`/api/admin/daily-task/task/${taskId}`);
+      if (res.data?.success) {
+        setTasks((prev) => prev.filter((t) => t.id !== taskId));
+        toast.success(res.data?.message || "Task deleted successfully");
+      } else {
+        toast.error(res.data?.message || "Unable to delete task");
+      }
+    } catch (error) {
+      console.error("Error deleting task:", error);
+      toast.error(error.response?.data?.message || "Unable to delete task");
     } finally {
       setDeletingTaskId(null);
     }
   };
 
-  const handleProgressStudentChange = (studentId) => {
-    setProgressStudentId(studentId);
-    const found = progressStudents.find((s) => String(s.id) === String(studentId));
-    if (found) {
-      setSelectedProgress({
-        ...found,
-        classLabel: progressClass
-          ? `${progressClass.replace("Class ", "")} A`
-          : found.classLabel,
-      });
-    }
+  const handleProgressClassChange = (cls) => {
+    setProgressClass(cls);
+    setProgressStudentId("");
+    setSelectedProgress(null);
+    fetchProgress(cls, "");
   };
 
-  const activeTasks = tasksByClass[activeClassTab] || [];
+  const handleProgressStudentChange = (studentId) => {
+    setProgressStudentId(studentId);
+    if (!studentId) {
+      setSelectedProgress(null);
+      return;
+    }
+    fetchProgress(progressClass, studentId);
+  };
+
+  const activeTasks = activeClassTab
+    ? tasks.filter((t) => (t.classname || "") === activeClassTab)
+    : tasks;
   const radius = 50;
   const circumference = 2 * Math.PI * radius;
 
@@ -260,11 +240,11 @@ const Competition = () => {
                 {/* Tabs Row */}
                 <div className="flex items-center justify-between gap-2 bg-[var(--bg-app-alt)] pt-3 px-4 border-b border-[var(--border-card-strong)]">
                   <div className="flex flex-1 min-w-0 overflow-x-auto no-scrollbar gap-1.5">
-                    {CLASS_TABS.map((cls) => (
+                    {classes.map((cls) => (
                       <button
                         key={cls}
                         type="button"
-                        onClick={() => setActiveClassTab(cls)}
+                        onClick={() => handleSelectClassTab(cls)}
                         className={`px-5 py-2 font-bold text-[13px] border border-[var(--border-card-strong)] border-b-0 rounded-t-md whitespace-nowrap transition-colors cursor-pointer ${
                           activeClassTab === cls
                             ? "bg-[var(--bg-card)] text-[var(--text-primary)] translate-y-[1px] pb-[9px]"
@@ -323,7 +303,9 @@ const Competition = () => {
                       ))
                     ) : (
                       <p className="text-sm text-[var(--text-faint)] text-center py-8">
-                        No daily tasks found for {activeClassTab}.
+                        {activeClassTab
+                          ? `No daily tasks found for ${activeClassTab}.`
+                          : "No daily tasks found."}
                       </p>
                     )}
                   </div>
@@ -352,13 +334,10 @@ const Competition = () => {
                     size="sm"
                     wrapperClassName="w-full"
                     value={progressClass}
-                    onChange={(e) => {
-                      setProgressClass(e.target.value);
-                      setProgressStudentId("");
-                    }}
+                    onChange={(e) => handleProgressClassChange(e.target.value)}
                   >
                     <option value="">Select Class</option>
-                    {CLASS_OPTIONS.map((cls) => (
+                    {classes.map((cls) => (
                       <option key={cls} value={cls}>
                         {cls}
                       </option>
@@ -369,6 +348,7 @@ const Competition = () => {
                     size="sm"
                     wrapperClassName="w-full"
                     value={progressStudentId}
+                    disabled={!progressClass}
                     onChange={(e) => handleProgressStudentChange(e.target.value)}
                   >
                     <option value="">Select Student</option>
@@ -405,16 +385,21 @@ const Competition = () => {
                     />
                   </svg>
                   <span className="absolute text-2xl font-semibold text-[var(--text-primary)]">
-                    {selectedProgress.percentage}%
+                    {selectedProgress?.percentage ?? 0}%
                   </span>
                 </div>
 
                 {/* Student Metrics */}
                 <div className="space-y-1 text-sm sm:text-base font-bold text-[var(--text-primary)]">
-                  <p>Name: {selectedProgress.name}</p>
-                  <p>Class: {selectedProgress.classLabel}</p>
-                  <p>Mark: {selectedProgress.mark}</p>
-                  <p>Percentage: {selectedProgress.remarkPercentage}%</p>
+                  <p>Name: {selectedProgress?.name || "—"}</p>
+                  <p>Class: {selectedProgress?.classLabel || "—"}</p>
+                  <p>
+                    Tasks Completed:{" "}
+                    {selectedProgress
+                      ? `${selectedProgress.completedTasks} / ${selectedProgress.totalTasks}`
+                      : "—"}
+                  </p>
+                  <p>Percentage: {selectedProgress?.percentage ?? 0}%</p>
                 </div>
               </div>
 
@@ -476,4 +461,4 @@ const Competition = () => {
   );
 };
 
-export default Competition;
+export default DailyTask;

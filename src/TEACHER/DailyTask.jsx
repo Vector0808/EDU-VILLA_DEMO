@@ -18,7 +18,7 @@ const FALLBACK_STUDENTS = [
   { id: 3, name: "Bob Johnson", classLabel: "1 A", mark: 78, percentage: 50, remarkPercentage: 78 },
 ];
 
-const Competition = () => {
+const DailyTask = () => {
   const [teacher, setTeacher] = useState({
     name: "",
     phone: "",
@@ -774,5 +774,5 @@ const Competition = () => {
   );
 };
 
-export default Competition;
+export default DailyTask;
 

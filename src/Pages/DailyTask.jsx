@@ -37,7 +37,7 @@ const getWeekDays = (anchorDate) => {
   });
 };
 
-const Competition = () => {
+const DailyTask = () => {
   const [student, setStudent] = useState({
     id: "",
     name: "",
@@ -544,5 +544,5 @@ const Competition = () => {
   );
 };
 
-export default Competition;
+export default DailyTask;
 

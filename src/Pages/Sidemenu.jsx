@@ -1,6 +1,6 @@
 /* eslint-disable no-unused-vars */
 import React, { useState } from "react";
-import { FaSignOutAlt, FaTrophy } from "react-icons/fa";
+import { FaSignOutAlt, FaTasks } from "react-icons/fa";
 import Academic from "../assets/Academic.svg";
 import { Link } from "react-router";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -118,10 +118,10 @@ const Sidemenu = () => {
           />
           <NavItem
             img={
-              <FaTrophy className="h-7 w-7 text-[var(--bg-brand)] mx-1 bg-[var(--bg-card)] p-1 rounded-full" />
+              <FaTasks className="h-7 w-7 text-[var(--bg-brand)] mx-1 bg-[var(--bg-card)] p-1 rounded-full" />
             }
-            label="Competition"
-            to="/student/competition"
+            label="Daily Task"
+            to="/student/dailytask"
           />
         </div>
 
@@ -155,9 +155,9 @@ const Sidemenu = () => {
           <MobileIcon to="/academic" img={<img src = {Academic} alt="" className="h-[50px] w-[50px] " />}  label="Academic" />
           <MobileIcon to="/payment1" img= { <img src = "/money-transfer-78 1.svg" alt="" className="h-[50px] w-[50px] " />} label="Payments" />
           <MobileIcon
-            to="/student/competition"
-            img={<FaTrophy className="w-[24px] h-[24px] text-white mb-1" />}
-            label="Competition"
+            to="/student/dailytask"
+            img={<FaTasks className="w-[24px] h-[24px] text-white mb-1" />}
+            label="Daily Task"
           />
         </div>
 

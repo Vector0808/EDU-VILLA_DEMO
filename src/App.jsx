@@ -27,7 +27,7 @@ const Addashboard = lazy(() => import("./ADMIN/Addashboard"));
 const UpdateStudent = lazy(() => import("./ADMIN/UpdateStudent"));
 const UpdateTeacher = lazy(() => import("./ADMIN/UpdateTeacher"));
 const Notices = lazy(() => import("./ADMIN/Notices"));
-const Competition = lazy(() => import("./ADMIN/Competition"));
+const DailyTask = lazy(() => import("./ADMIN/DailyTask"));
 const DailyPerformance = lazy(() => import("./ADMIN/DailyPerformance"));
 const AssignmentSupervision = lazy(() => import("./ADMIN/AssignmentSupervision"));
 
@@ -40,7 +40,7 @@ const TeacherSelfat = lazy(() => import("./TEACHER/TeacherSelfat"));
 const Tsidemenu = lazy(() => import("./TEACHER/TSidemenu"));
 const Teacher = lazy(() => import("./TEACHER/Teacher"));
 const Submission = lazy(() => import("./TEACHER/Submission"));
-const TeacherCompetition = lazy(() => import("./TEACHER/Competition"));
+const TeacherDailyTask = lazy(() => import("./TEACHER/DailyTask"));
 
 // Student routes
 const Academic = lazy(() => import("./Pages/Academic"));
@@ -52,7 +52,7 @@ const Payments2 = lazy(() => import("./Pages/Payments2"));
 const Sidemenu = lazy(() => import("./Pages/Sidemenu"));
 const Students = lazy(() => import("./Pages/Students"));
 const StudentSubmit = lazy(() => import("./Pages/studentSubmit"));
-const StudentCompetition = lazy(() => import("./Pages/Competition"));
+const StudentDailyTask = lazy(() => import("./Pages/DailyTask"));
 
 function App() {
   const { theme } = useTheme();
@@ -225,10 +225,10 @@ function App() {
           }
         />
         <Route
-          path="/competition"
+          path="/dailytask"
           element={
             <ProtectedRoutes allowedRoles={["admin"]}>
-              <Competition />
+              <DailyTask />
             </ProtectedRoutes>
           }
         />
@@ -314,10 +314,10 @@ function App() {
           }
         />
         <Route
-          path="/teacher/competition"
+          path="/teacher/dailytask"
           element={
             <ProtectedRoutes allowedRoles={["staff"]}>
-              <TeacherCompetition />
+              <TeacherDailyTask />
             </ProtectedRoutes>
           }
         />
@@ -395,10 +395,10 @@ function App() {
           }
         />
         <Route
-          path="/student/competition"
+          path="/student/dailytask"
           element={
             <ProtectedRoutes allowedRoles={["student"]}>
-              <StudentCompetition />
+              <StudentDailyTask />
             </ProtectedRoutes>
           }
         />
