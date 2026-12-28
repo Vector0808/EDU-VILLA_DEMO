@@ -138,7 +138,7 @@ const Teacher = () => {
 
     const fetchProfile = useCallback(async () => {
       try {
-        const res = await API.get("/api/teachers/profile");
+        const res = await API.get("/api/teachers/dashboard/");
         setTeacher(res.data);
       } catch (error) {
         console.log("Error fetching profile", error);
