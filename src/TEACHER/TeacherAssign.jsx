@@ -87,7 +87,7 @@ const TeacherAssign = () => {
   useEffect(() => {
     const fetchTeacherProfile = async () => {
       try {
-        const res = await API.get("/api/teachers/profile"); // your backend route
+        const res = await API.get("/api/teachers/assignment/view"); 
         // console.log("Teacher profile:", res.data);
         setteacher(res.data);
       } catch (error) {
