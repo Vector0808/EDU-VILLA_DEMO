@@ -137,9 +137,11 @@ const Teacher = () => {
     };
 
     const fetchProfile = useCallback(async () => {
+      const id = localStorage.getItem("teacher_Id");
+      if (!id) return;
       try {
-        const res = await API.get("/api/teachers/dashboard/");
-        setTeacher(res.data);
+        const res = await API.get(`/api/teachers/dashboard/${id}`);
+        setTeacher(res.data || {});
       } catch (error) {
         console.log("Error fetching profile", error);
       }
